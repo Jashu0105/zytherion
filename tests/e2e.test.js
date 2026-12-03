@@ -142,16 +142,23 @@ async function runTests() {
 
     // 5. Model Registry, Remote Catalog Caching & Agents
     const modelsRes = await axios.get(`${base}/api/models`, auth1);
-    assert(modelsRes.data.models.length >= 10);
-    assert(modelsRes.data.availableCategories.length >= 3);
-    const geminiModel = modelsRes.data.models.find(
-      (m) => m.providerKey === "openrouter" && m.modelIdentifier === "google/gemini-4-hydrogen"
+    assert(modelsRes.data.models.length >= 8, "Expected 8 working configured OpenRouter models");
+    assert(
+      modelsRes.data.models.every((m) => m.providerKey === "openrouter"),
+      "User-facing /api/models selector must exclude unconfigured direct providers"
     );
-    assert(geminiModel && geminiModel.availabilityStatus === "available", "Expected live-verified OpenRouter model to be available");
-    const directOpenAI = modelsRes.data.models.find(
+    assert(modelsRes.data.availableCategories.length >= 3);
+    const gemmaFreeModel = modelsRes.data.models.find(
+      (m) => m.providerKey === "openrouter" && m.modelIdentifier === "google/gemma-4-31b-it:free"
+    );
+    assert(gemmaFreeModel && gemmaFreeModel.availabilityStatus === "available", "Expected live-verified OpenRouter free model to be available");
+
+    const allModelsAdminRes = await axios.get(`${base}/api/models?includeAll=true`, auth1);
+    assert(allModelsAdminRes.data.models.length >= 10);
+    const directOpenAI = allModelsAdminRes.data.models.find(
       (m) => m.providerKey === "openai" && m.modelIdentifier === "gpt-4o"
     );
-    assert(directOpenAI && directOpenAI.availabilityStatus === "unavailable", "Expected unconfigured direct OpenAI model to be unavailable");
+    assert(directOpenAI && directOpenAI.availabilityStatus === "unavailable", "Expected unconfigured direct OpenAI model to be unavailable in admin view");
 
     // Verify remote catalog TTL cache populated
     const { getRemoteCatalogCacheStats, clearRemoteCatalogCache } = require("../src/providers/modelRegistry");
@@ -283,22 +290,22 @@ async function runTests() {
         conversationId: convId,
         agentId: codeAgent.id,
         providerKey: "openrouter",
-        modelId: "google/gemini-4-hydrogen",
-        message: "Reply with 'GEMINI_DIRECT_OK' only.",
+        modelId: "openrouter/free",
+        message: "Reply with 'FREE_ROUTER_OK' only.",
       },
       auth1
     );
     assert.strictEqual(directGem.status, 200);
-    assert.strictEqual(directGem.data.requestedModelId, "google/gemini-4-hydrogen");
+    assert.strictEqual(directGem.data.requestedModelId, "openrouter/free");
     const isCreditLimitFallback = (reason = "") =>
       /insufficient_credits|exceed your available credits|402/i.test(String(reason));
 
     if (directGem.data.fallbackUsed && isCreditLimitFallback(directGem.data.fallbackReason)) {
       console.warn(
-        "⚠️ WARN Suite 6: OpenRouter HTTP 402 credit limit hit for google/gemini-4-hydrogen; skipping strict primary-model lock check."
+        "⚠️ WARN Suite 6: OpenRouter HTTP 402 credit limit hit for openrouter/free; skipping strict primary-model lock check."
       );
     } else {
-      assert.strictEqual(directGem.data.modelId, "google/gemini-4-hydrogen");
+      assert.strictEqual(directGem.data.modelId, "openrouter/free");
       assert.strictEqual(directGem.data.fallbackUsed, false);
     }
 
@@ -312,7 +319,7 @@ async function runTests() {
         conversationId: convId,
         agentId: codeAgent.id,
         providerKey: "openrouter",
-        modelId: "google/gemini-4-hydrogen",
+        modelId: "openrouter/free",
         message: "Say 'STREAM_OK' and nothing else.",
       }),
     });
@@ -324,13 +331,13 @@ async function runTests() {
     const doneMatch = sseText.match(/event: done\ndata: (.+)\n/);
     assert(doneMatch, "Expected parseable SSE done JSON payload");
     const donePayload = JSON.parse(doneMatch[1]);
-    assert.strictEqual(donePayload.requestedModelId, "google/gemini-4-hydrogen");
+    assert.strictEqual(donePayload.requestedModelId, "openrouter/free");
     if (donePayload.fallbackUsed && isCreditLimitFallback(donePayload.fallbackReason)) {
       console.warn(
-        "⚠️ WARN Suite 6 (SSE): OpenRouter HTTP 402 credit limit hit for google/gemini-4-hydrogen; verified graceful fallback instead."
+        "⚠️ WARN Suite 6 (SSE): OpenRouter HTTP 402 credit limit hit for openrouter/free; verified graceful fallback instead."
       );
     } else {
-      assert.strictEqual(donePayload.modelId, "google/gemini-4-hydrogen", "Actual modelId must match requested live model");
+      assert.strictEqual(donePayload.modelId, "openrouter/free", "Actual modelId must match requested live model");
       assert.strictEqual(donePayload.fallbackUsed, false, "Verified live model must not trigger fallback");
     }
     console.log("PASS 6: SSE streaming & verified mid-conversation model switching");
@@ -452,12 +459,12 @@ async function runTests() {
     // 12. Phase 2 Regression: Default Model Persistence, Project & Agent CRUD, Safe Account Deletion
     const setDefRes = await axios.post(
       `${base}/api/models/default`,
-      { providerKey: "openrouter", modelId: "openai/gpt-4o" },
+      { providerKey: "openrouter", modelId: "google/gemma-4-31b-it:free" },
       auth1
     );
-    assert.strictEqual(setDefRes.data.defaultModelId, "openai/gpt-4o");
+    assert.strictEqual(setDefRes.data.defaultModelId, "google/gemma-4-31b-it:free");
     const modelsAfterDef = await axios.get(`${base}/api/models`, auth1);
-    assert.strictEqual(modelsAfterDef.data.defaults.userDefaultModelId, "openai/gpt-4o");
+    assert.strictEqual(modelsAfterDef.data.defaults.userDefaultModelId, "google/gemma-4-31b-it:free");
 
     // Project CRUD (create, update with sharedKnowledgeNotes, delete)
     const projCreate = await axios.post(
@@ -854,9 +861,13 @@ async function runTests() {
     const devOrg = await axios.get(`${base}/api/org`, devAuth);
     assert.strictEqual(devOrg.data.permissions.canManageProviders, false);
 
-    // Regular user /api/models omits providerStatus, credentialSource, maskedKey, and raw keys
+    // Regular user /api/models omits providerStatus, credentialSource, maskedKey, raw keys & unconfigured providers
     const userModelsRes = await axios.get(`${base}/api/models`, regAuth);
     const userModelsJson = JSON.stringify(userModelsRes.data.models);
+    assert(
+      userModelsRes.data.models.every((m) => m.providerKey === "openrouter"),
+      "Regular user /api/models must exclude unconfigured direct providers"
+    );
     assert(!userModelsJson.includes("providerStatus"), "Regular user /api/models must omit providerStatus");
     assert(!userModelsJson.includes("credentialSource"), "Regular user /api/models must omit credentialSource");
     assert(!userModelsJson.includes("maskedKey"), "Regular user /api/models must omit maskedKey");
@@ -942,7 +953,7 @@ async function runTests() {
         body: JSON.stringify({
           conversationId: userConvRes.data.conversation.id,
           providerKey: "openrouter",
-          modelId: "google/gemini-4-hydrogen",
+          modelId: "openrouter/free",
           message: "Write a detailed 300 word essay about distributed databases.",
         }),
       });
@@ -1141,8 +1152,8 @@ async function runTests() {
       MAX_COMPACTION_SUMMARY_CHARS,
     } = require("../src/agents/contextCompactor");
 
-    // 17a. Model registry reflects native tool parity on direct Anthropic & Gemini models
-    const catalogAfterPhase3 = await axios.get(`${base}/api/models`, auth1);
+    // 17a. Model registry reflects native tool parity on direct Anthropic & Gemini models (admin view)
+    const catalogAfterPhase3 = await axios.get(`${base}/api/models?includeAll=true`, auth1);
     const claudeDirect = catalogAfterPhase3.data.models.find(
       (m) => m.providerKey === "anthropic" && m.modelIdentifier === "claude-3-5-sonnet-latest"
     );

@@ -1712,10 +1712,11 @@ function renderModelModal() {
   const allowAdmin = canManageProviders();
   const q = state.modelSearchQuery.trim().toLowerCase();
   const filtered = state.models.filter((m) => {
+    const isWorking = m.availabilityStatus === "available" || m.availabilityStatus === "unverified";
+    if (!isWorking) return false;
     const catMatch =
       state.activeModelCategory === "all" ||
-      ((m.availabilityStatus === "available" || m.availabilityStatus === "unverified") &&
-        (m.categories || []).includes(state.activeModelCategory));
+      (m.categories || []).includes(state.activeModelCategory);
     if (!catMatch) return false;
     if (!q) return true;
     const searchable = allowAdmin

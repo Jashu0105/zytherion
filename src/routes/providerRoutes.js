@@ -101,7 +101,7 @@ router.post(
 );
 
 function sanitizeModelForRegularUser(model) {
-  const { providerStatus, ...rest } = model;
+  const { providerStatus, providerConfigured, ...rest } = model;
   let safeNote = "";
   if (model.availabilityStatus === "available") {
     safeNote = "Available";
@@ -126,8 +126,9 @@ router.get("/models", async (req, res) => {
       });
     }
     const forceRefresh = req.query.refresh === "true" && Boolean(req.isPlatformAdmin);
+    const includeUnavailable = Boolean(req.isPlatformAdmin && req.query.includeAll === "true");
     const rawModels = await listModels(req.organizationId, {
-      includeUnavailable: true,
+      includeUnavailable,
       forceRefresh,
     });
     const models = req.isPlatformAdmin

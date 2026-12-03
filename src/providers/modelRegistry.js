@@ -18,15 +18,24 @@ const DEPRECATED_OPENROUTER_MODEL_IDS = new Set([
   "anthropic/claude-3.5-sonnet",
   "google/gemini-2.0-flash-001",
   "deepseek/deepseek-r1",
+  "recursive/flint-v1.0:free",
+]);
+
+const LEGACY_HIGH_COST_OPENROUTER_MODEL_IDS = new Set([
+  "openai/gpt-4o",
+  "anthropic/claude-sonnet-5.5",
+  "google/gemini-4-hydrogen",
+  "deepseek/deepseek-v4-pro",
+  "meta-llama/llama-3.3-70b-instruct",
 ]);
 
 const DEFAULT_MODEL_CATALOG = [
-  // OpenRouter verified multi-provider models
+  // OpenRouter working budget & $0 free models
   {
     providerKey: "openrouter",
     modelIdentifier: "openai/gpt-4o-mini",
     displayName: "GPT-4o Mini (via OpenRouter)",
-    description: "Fast, cost-efficient general and coding model with vision and tool support.",
+    description: "Fast, budget-safe general and coding model with vision and tool support.",
     categories: ["general", "fast", "coding", "multimodal"],
     capabilities: { streaming: true, tools: true, vision: true, reasoning: false, jsonMode: true },
     contextWindow: 128000,
@@ -37,63 +46,87 @@ const DEFAULT_MODEL_CATALOG = [
   },
   {
     providerKey: "openrouter",
-    modelIdentifier: "openai/gpt-4o",
-    displayName: "GPT-4o (via OpenRouter)",
-    description: "Flagship multimodal model for complex synthesis, coding, and tool orchestration.",
+    modelIdentifier: "openrouter/free",
+    displayName: "OpenRouter Free Auto-Router",
+    description: "Automatically routes to a working $0 free OpenRouter model with tool/vision support.",
+    categories: ["general", "fast", "coding", "research", "reasoning", "multimodal"],
+    capabilities: { streaming: true, tools: true, vision: true, reasoning: true, jsonMode: true },
+    contextWindow: 200000,
+    maxOutputTokens: 8192,
+    pricing: { inputPer1M: 0, outputPer1M: 0, source: "configured" },
+    sortOrder: 10,
+  },
+  {
+    providerKey: "openrouter",
+    modelIdentifier: "google/gemma-4-31b-it:free",
+    displayName: "Google Gemma 4 31B (Free)",
+    description: "Free multimodal Gemma 4 31B model with vision, tool use, and 262K context.",
     categories: ["general", "coding", "research", "multimodal"],
     capabilities: { streaming: true, tools: true, vision: true, reasoning: false, jsonMode: true },
-    contextWindow: 128000,
-    maxOutputTokens: 16384,
-    pricing: { inputPer1M: 2.5, outputPer1M: 10.0, source: "configured" },
+    contextWindow: 262144,
+    maxOutputTokens: 8192,
+    pricing: { inputPer1M: 0, outputPer1M: 0, source: "configured" },
     sortOrder: 20,
   },
   {
     providerKey: "openrouter",
-    modelIdentifier: "anthropic/claude-sonnet-5.5",
-    displayName: "Claude Sonnet 5.5 (via OpenRouter)",
-    description: "High-precision writing, software engineering, and analytical synthesis model.",
-    categories: ["general", "coding", "research", "reasoning", "multimodal"],
-    capabilities: { streaming: true, tools: true, vision: true, reasoning: true, jsonMode: false },
-    contextWindow: 1000000,
-    maxOutputTokens: 16384,
-    pricing: { inputPer1M: 2.0, outputPer1M: 10.0, source: "configured" },
+    modelIdentifier: "google/gemma-4-26b-a4b-it:free",
+    displayName: "Google Gemma 4 26B A4B (Free)",
+    description: "Fast $0 MoE Gemma 4 model supporting vision, tool calls, and 262K context.",
+    categories: ["general", "fast", "coding", "multimodal"],
+    capabilities: { streaming: true, tools: true, vision: true, reasoning: false, jsonMode: true },
+    contextWindow: 262144,
+    maxOutputTokens: 8192,
+    pricing: { inputPer1M: 0, outputPer1M: 0, source: "configured" },
     sortOrder: 30,
   },
   {
     providerKey: "openrouter",
-    modelIdentifier: "google/gemini-4-hydrogen",
-    displayName: "Gemini 4 Hydrogen (via OpenRouter)",
-    description: "High-speed large-context multimodal model built for research and analysis.",
-    categories: ["general", "fast", "research", "multimodal"],
-    capabilities: { streaming: true, tools: true, vision: true, reasoning: true, jsonMode: true },
-    contextWindow: 1048576,
-    maxOutputTokens: 16384,
-    pricing: { inputPer1M: 1.5, outputPer1M: 7.5, source: "configured" },
+    modelIdentifier: "nvidia/nemotron-3-ultra-550b-a55b:free",
+    displayName: "NVIDIA Nemotron 3 Ultra (Free)",
+    description: "Free 1M-context reasoning and agent orchestration model from NVIDIA.",
+    categories: ["reasoning", "research", "coding"],
+    capabilities: { streaming: true, tools: true, vision: false, reasoning: true, jsonMode: true },
+    contextWindow: 1000000,
+    maxOutputTokens: 8192,
+    pricing: { inputPer1M: 0, outputPer1M: 0, source: "configured" },
     sortOrder: 40,
   },
   {
     providerKey: "openrouter",
-    modelIdentifier: "deepseek/deepseek-v4-pro",
-    displayName: "DeepSeek V4 Pro (via OpenRouter)",
-    description: "Dedicated deep-reasoning model for math, architecture, and complex logic.",
-    categories: ["reasoning", "coding", "research"],
-    capabilities: { streaming: true, tools: true, vision: false, reasoning: true, jsonMode: true },
-    contextWindow: 1048576,
-    maxOutputTokens: 16384,
-    pricing: { inputPer1M: 0.89, outputPer1M: 1.51, source: "configured" },
+    modelIdentifier: "nvidia/nemotron-3.5-lightning:free",
+    displayName: "NVIDIA Nemotron 3.5 Lightning (Free)",
+    description: "High-speed $0 1M-context model tuned for responsive agent and tool workflows.",
+    categories: ["general", "fast", "coding"],
+    capabilities: { streaming: true, tools: true, vision: false, reasoning: false, jsonMode: true },
+    contextWindow: 1000000,
+    maxOutputTokens: 8192,
+    pricing: { inputPer1M: 0, outputPer1M: 0, source: "configured" },
     sortOrder: 50,
   },
   {
     providerKey: "openrouter",
-    modelIdentifier: "meta-llama/llama-3.3-70b-instruct",
-    displayName: "Llama 3.3 70B Instruct (via OpenRouter)",
-    description: "Open-weight 70B model balanced for general instruction following and drafting.",
-    categories: ["general", "fast"],
-    capabilities: { streaming: true, tools: true, vision: false, reasoning: false, jsonMode: true },
-    contextWindow: 131072,
+    modelIdentifier: "baidu/ernie-5.5-flash-preview:free",
+    displayName: "Baidu ERNIE 5.5 Flash (Free)",
+    description: "Free 1M-context coding, research, and fast synthesis model with tool calling.",
+    categories: ["coding", "research", "general", "fast"],
+    capabilities: { streaming: true, tools: true, vision: false, reasoning: true, jsonMode: true },
+    contextWindow: 1024000,
     maxOutputTokens: 8192,
-    pricing: { inputPer1M: 0.12, outputPer1M: 0.3, source: "configured" },
+    pricing: { inputPer1M: 0, outputPer1M: 0, source: "configured" },
     sortOrder: 60,
+  },
+  {
+    providerKey: "openrouter",
+    modelIdentifier: "recursive/flint-v1.1:free",
+    displayName: "Recursive Flint (Free)",
+    description: "Free 262K-context agentic coding and tool-use specialist model.",
+    categories: ["coding", "reasoning", "general"],
+    capabilities: { streaming: true, tools: true, vision: false, reasoning: true, jsonMode: true },
+    contextWindow: 262144,
+    maxOutputTokens: 8192,
+    pricing: { inputPer1M: 0, outputPer1M: 0, source: "configured" },
+    sortOrder: 70,
   },
 
   // Direct OpenAI models
@@ -285,13 +318,22 @@ async function ensureOrganizationModels(organizationId, options = {}) {
   const repo = db.repo("AIModel");
   const existing = await repo.find({ organizationId: String(organizationId) });
 
-  // Cleanly remove deprecated seeded OpenRouter model IDs from earlier catalog versions
+  const highCreditTier = process.env.OPENROUTER_HIGH_CREDIT_ENABLED === "true";
+
+  // Cleanly remove deprecated seeded OpenRouter model IDs and disable high-cost legacy models on low-balance keys
   for (const m of existing) {
-    if (
-      m.providerKey === "openrouter" &&
-      DEPRECATED_OPENROUTER_MODEL_IDS.has(m.modelIdentifier)
-    ) {
+    if (m.providerKey !== "openrouter") continue;
+    if (DEPRECATED_OPENROUTER_MODEL_IDS.has(m.modelIdentifier)) {
       await repo.deleteOne({ _id: m._id });
+    } else if (
+      !highCreditTier &&
+      LEGACY_HIGH_COST_OPENROUTER_MODEL_IDS.has(m.modelIdentifier) &&
+      m.enabled !== false
+    ) {
+      await repo.updateOne(
+        { _id: m._id },
+        { enabled: false, availabilityStatus: "disabled", availabilityNote: "Disabled on low-balance tier" }
+      );
     }
   }
 
@@ -311,11 +353,21 @@ async function ensureOrganizationModels(organizationId, options = {}) {
         availabilityStatus: "unverified",
         availabilityNote: "",
       });
-    } else if (spec.capabilities?.tools && !existingDoc.capabilities?.tools) {
-      await repo.updateOne(
-        { _id: existingDoc._id },
-        { capabilities: { ...(existingDoc.capabilities || {}), tools: true } }
-      );
+    } else {
+      const patch = {};
+      if (spec.capabilities?.tools && !existingDoc.capabilities?.tools) {
+        patch.capabilities = { ...(existingDoc.capabilities || {}), tools: true };
+      }
+      if (
+        spec.providerKey === "openrouter" &&
+        spec.pricing?.inputPer1M === 0 &&
+        existingDoc.enabled === false
+      ) {
+        patch.enabled = true;
+      }
+      if (Object.keys(patch).length > 0) {
+        await repo.updateOne({ _id: existingDoc._id }, patch);
+      }
     }
   }
 
@@ -396,19 +448,26 @@ async function syncModelAvailability(
     }
   }
 
-  return models.map((m) => ({
-    ...m,
-    id: String(m._id),
-    providerName: providerMap.get(m.providerKey)?.displayName || m.providerKey,
-    providerStatus: providerMap.get(m.providerKey)?.status || "unknown",
-  }));
+  return models.map((m) => {
+    const prov = providerMap.get(m.providerKey);
+    return {
+      ...m,
+      id: String(m._id),
+      providerName: prov?.displayName || m.providerKey,
+      providerStatus: prov?.status || "unknown",
+      providerConfigured: Boolean(prov && prov.enabled && prov.hasCredentials),
+    };
+  });
 }
 
 async function listModels(organizationId, { includeUnavailable = true, forceRefresh = false } = {}) {
   const models = await ensureOrganizationModels(organizationId, { forceRefresh });
   if (includeUnavailable) return models;
   return models.filter(
-    (m) => m.availabilityStatus === "available" || m.availabilityStatus === "unverified"
+    (m) =>
+      m.enabled !== false &&
+      m.providerConfigured !== false &&
+      (m.availabilityStatus === "available" || m.availabilityStatus === "unverified")
   );
 }
 

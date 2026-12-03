@@ -749,7 +749,7 @@
       renderModelsSection();
       return;
     }
-    const [provRes, modelRes] = await Promise.all([apiJson("/api/providers"), apiJson("/api/models")]);
+    const [provRes, modelRes] = await Promise.all([apiJson("/api/providers"), apiJson("/api/models?includeAll=true")]);
     state.providers = provRes.providers || [];
     state.models = modelRes.models || [];
     state.modelDefaults = modelRes.defaults || {};
@@ -775,16 +775,21 @@
         orgRes?.permissions?.canManageProviders ?? profileRes?.permissions?.canManageProviders
       );
       let provRes = { providers: [] };
+      let adminAllModelsRes = null;
       if (providerAdminAllowed) {
-        provRes = await apiJson("/api/providers");
+        [provRes, adminAllModelsRes] = await Promise.all([
+          apiJson("/api/providers"),
+          apiJson("/api/models?includeAll=true"),
+        ]);
       }
 
       state.profile = profileRes;
       state.settings = setRes.settings || {};
       state.orgData = orgRes;
       state.providers = provRes.providers || [];
-      state.models = modelRes.models || [];
-      state.modelDefaults = modelRes.defaults || {};
+      const effectiveModelsPayload = adminAllModelsRes || modelRes;
+      state.models = effectiveModelsPayload.models || [];
+      state.modelDefaults = effectiveModelsPayload.defaults || {};
       state.agents = agentRes.agents || [];
       state.prompts = promptRes.prompts || [];
       state.usageSummary = usageRes;
@@ -1001,7 +1006,7 @@
       const btn = e.currentTarget;
       btn.disabled = true;
       try {
-        const endpoint = canManageProviders() ? "/api/models?refresh=true" : "/api/models";
+        const endpoint = canManageProviders() ? "/api/models?refresh=true&includeAll=true" : "/api/models";
         const fresh = await apiJson(endpoint);
         state.models = fresh.models || [];
         state.modelDefaults = fresh.defaults || state.modelDefaults;

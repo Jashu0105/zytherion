@@ -68,8 +68,8 @@ async function ensureOrgSeedResources(organizationId, ownerUserId) {
       defaultModelId: "openai/gpt-4o-mini",
       fallbackEnabled: true,
       fallbackChain: [
-        { providerKey: "openrouter", modelId: "google/gemini-4-hydrogen" },
-        { providerKey: "openrouter", modelId: "anthropic/claude-sonnet-5.5" },
+        { providerKey: "openrouter", modelId: "openrouter/free" },
+        { providerKey: "openrouter", modelId: "google/gemma-4-31b-it:free" },
       ],
       allowCustomAgents: true,
       allowExternalWebSearch: true,
@@ -78,9 +78,11 @@ async function ensureOrgSeedResources(organizationId, ownerUserId) {
     });
   } else if (Array.isArray(settings.fallbackChain)) {
     const replacements = {
-      "google/gemini-2.0-flash-001": "google/gemini-4-hydrogen",
-      "anthropic/claude-3.5-sonnet": "anthropic/claude-sonnet-5.5",
-      "deepseek/deepseek-r1": "deepseek/deepseek-v4-pro",
+      "google/gemini-2.0-flash-001": "google/gemma-4-31b-it:free",
+      "google/gemini-4-hydrogen": "openrouter/free",
+      "anthropic/claude-3.5-sonnet": "google/gemma-4-31b-it:free",
+      "anthropic/claude-sonnet-5.5": "google/gemma-4-31b-it:free",
+      "deepseek/deepseek-r1": "nvidia/nemotron-3-ultra-550b-a55b:free",
     };
     let changed = false;
     const nextChain = settings.fallbackChain.map((item) => {
