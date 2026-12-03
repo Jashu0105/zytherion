@@ -92,7 +92,7 @@ function normalizeOpenAIUsage(rawUsage) {
 function resolveBoundedMaxTokens(requestedMaxTokens, providerKey) {
   const parsed = Number(requestedMaxTokens);
   const base = Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : 1500;
-  return providerKey === "openrouter" ? Math.min(base, 2048) : base;
+  return providerKey === "openrouter" ? Math.min(base, 1500) : base;
 }
 
 async function openAICompatibleGenerate({

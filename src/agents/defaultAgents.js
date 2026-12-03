@@ -58,7 +58,7 @@ const DEFAULT_AGENT_SPECS = [
     contextSettings: {
       maxHistoryMessages: 18,
       temperature: 0.3,
-      maxTokens: 2048,
+      maxTokens: 1500,
       includeProjectContext: true,
     },
     executionConfig: {
@@ -91,7 +91,7 @@ const DEFAULT_AGENT_SPECS = [
     contextSettings: {
       maxHistoryMessages: 20,
       temperature: 0.2,
-      maxTokens: 2048,
+      maxTokens: 1500,
       includeProjectContext: true,
     },
     executionConfig: {
@@ -157,7 +157,7 @@ const DEFAULT_AGENT_SPECS = [
     contextSettings: {
       maxHistoryMessages: 16,
       temperature: 0.25,
-      maxTokens: 2048,
+      maxTokens: 1500,
       includeProjectContext: true,
     },
     executionConfig: {
@@ -302,7 +302,7 @@ async function ensureOrganizationAgents(organizationId, ownerUserId) {
       }
       if (
         typeof found.contextSettings?.maxTokens === "number" &&
-        found.contextSettings.maxTokens > 2048
+        found.contextSettings.maxTokens > 1500
       ) {
         updates.contextSettings = {
           ...(found.contextSettings || {}),

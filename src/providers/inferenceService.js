@@ -82,7 +82,7 @@ async function resolveTargetModels({
     requiresTools,
     requiresReasoning,
     estimatedPromptTokens,
-    preferLowCost: (agent?.category || "general") === "general" && !requiresReasoning,
+    preferLowCost: !requiresReasoning,
   };
 
   if (selectionMode === "auto" || requestedModelId === "auto") {
@@ -212,9 +212,13 @@ async function executeInference({
   const estimatedPromptTokens = Math.ceil(
     (JSON.stringify(messages || []).length + String(systemPrompt || "").length) / 4
   );
+  const lastUserContent =
+    [...(messages || [])].reverse().find((m) => m?.role === "user")?.content || "";
+  const hasExplicitDeepReasoningPrompt =
+    typeof lastUserContent === "string" &&
+    /\b(formal proof|mathematical proof|theorem|step-by-step derivation)\b/i.test(lastUserContent);
   const requiresReasoning =
-    agent?.category === "reasoning" ||
-    (Array.isArray(agent?.capabilities) && agent.capabilities.includes("reasoning"));
+    agent?.category === "reasoning" && hasExplicitDeepReasoningPrompt;
 
   const { primary, candidates, fallbackEnabled: allowFallback } =
     await resolveTargetModels({
@@ -330,7 +334,7 @@ async function executeInference({
         : 1500;
     const boundedMaxTokens =
       candidate.providerKey === "openrouter"
-        ? Math.min(baseMaxTokens, 2048)
+        ? Math.min(baseMaxTokens, 1500)
         : baseMaxTokens;
 
     const requestPayload = {
