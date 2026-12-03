@@ -33,7 +33,7 @@ const DEFAULT_MODEL_CATALOG = [
     maxOutputTokens: 16384,
     pricing: { inputPer1M: 0.15, outputPer1M: 0.6, source: "configured" },
     isDefault: true,
-    sortOrder: 10,
+    sortOrder: 5,
   },
   {
     providerKey: "openrouter",
@@ -562,13 +562,21 @@ function scoreModelCandidate(
   const blended = getBlendedRatePer1M(model);
   if (blended !== null) {
     if (preferLowCost || preferredCategory === "fast" || !isHeavyTask) {
-      score += Math.max(0, 25 - blended * 3);
+      score += Math.max(-20, 30 - blended * 8);
     } else {
       score += Math.max(0, 10 - blended * 0.8);
     }
   }
 
-  if (model.isDefault) score += 5;
+  if (model.isDefault) {
+    score += preferLowCost || !isHeavyTask ? 12 : 5;
+  }
+  if (
+    (preferLowCost || !isHeavyTask) &&
+    model.modelIdentifier === "openai/gpt-4o-mini"
+  ) {
+    score += 6;
+  }
 
   // 4. Rolling in-memory latency / reliability penalty or bonus (zero DB queries)
   const perf =
@@ -627,7 +635,19 @@ async function selectAutomaticModel(
     return null;
   }
 
-  const ranked = [...filtered].sort((a, b) => {
+  // When preferLowCost is requested for simple non-reasoning prompts, keep high-cost models out of selection
+  let candidatesPool = filtered;
+  if (preferLowCost && !requiresReasoning) {
+    const budgetMatches = filtered.filter((m) => {
+      const rate = getBlendedRatePer1M(m);
+      return rate !== null && rate <= 1.0;
+    });
+    if (budgetMatches.length > 0) {
+      candidatesPool = budgetMatches;
+    }
+  }
+
+  const ranked = [...candidatesPool].sort((a, b) => {
     const scoreDiff =
       scoreModelCandidate(b, {
         preferredCategory,

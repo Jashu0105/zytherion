@@ -1939,7 +1939,9 @@ async function runTests() {
       enabled: true,
       sortOrder: 1,
     });
-    // Mark all other models in compactOrgId as lower priority / larger context or disabled for clean auto selection
+    // Seed default catalog for compactOrgId first, then disable all other models for clean auto-routing isolation
+    const { listModels: listCompactModels } = require("../src/providers/modelRegistry");
+    await listCompactModels(compactOrgId);
     const org2Models = await runtimeDb.repo("AIModel").find({ organizationId: compactOrgId });
     for (const mod of org2Models) {
       if (mod.modelIdentifier !== "tiny-context-auto-model") {

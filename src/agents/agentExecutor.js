@@ -354,7 +354,7 @@ async function executeAgentTurn({
       images: step === 0 ? images : [],
       tools: isLastPossibleStep ? [] : toolDefs,
       temperature: conversation?.contextSettings?.temperature ?? agent.contextSettings?.temperature ?? 0.6,
-      maxTokens: agent.contextSettings?.maxTokens ?? 2048,
+      maxTokens: agent.contextSettings?.maxTokens ?? 1500,
       stream: stream,
       fallbackEnabled: conversation?.contextSettings?.fallbackEnabled !== false,
       signal,

@@ -82,7 +82,7 @@ async function resolveTargetModels({
     requiresTools,
     requiresReasoning,
     estimatedPromptTokens,
-    preferLowCost: (agent?.category || "general") === "general" && !requiresTools && !requiresReasoning,
+    preferLowCost: (agent?.category || "general") === "general" && !requiresReasoning,
   };
 
   if (selectionMode === "auto" || requestedModelId === "auto") {
@@ -197,7 +197,7 @@ async function executeInference({
   images = [],
   tools = [],
   temperature = 0.6,
-  maxTokens = 2048,
+  maxTokens = 1500,
   stream = false,
   fallbackEnabled = true,
   signal = null,
@@ -323,6 +323,16 @@ async function executeInference({
       });
     }
 
+    const parsedMaxTokens = Number(maxTokens);
+    const baseMaxTokens =
+      Number.isFinite(parsedMaxTokens) && parsedMaxTokens > 0
+        ? Math.floor(parsedMaxTokens)
+        : 1500;
+    const boundedMaxTokens =
+      candidate.providerKey === "openrouter"
+        ? Math.min(baseMaxTokens, 2048)
+        : baseMaxTokens;
+
     const requestPayload = {
       modelIdentifier: candidate.modelIdentifier,
       systemPrompt,
@@ -331,7 +341,7 @@ async function executeInference({
       tools,
       useTools: capCheck.toolsSupported && tools.length > 0,
       temperature,
-      maxTokens,
+      maxTokens: boundedMaxTokens,
       signal,
     };
 

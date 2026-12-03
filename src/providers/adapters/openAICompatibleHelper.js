@@ -89,6 +89,12 @@ function normalizeOpenAIUsage(rawUsage) {
   };
 }
 
+function resolveBoundedMaxTokens(requestedMaxTokens, providerKey) {
+  const parsed = Number(requestedMaxTokens);
+  const base = Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : 1500;
+  return providerKey === "openrouter" ? Math.min(base, 2048) : base;
+}
+
 async function openAICompatibleGenerate({
   providerKey,
   baseUrl,
@@ -100,7 +106,7 @@ async function openAICompatibleGenerate({
     model: request.modelIdentifier,
     messages: buildOpenAIMessages(request),
     temperature: request.temperature ?? 0.6,
-    max_tokens: request.maxTokens ?? 2048,
+    max_tokens: resolveBoundedMaxTokens(request.maxTokens, providerKey),
     stream: false,
   };
   if (request.tools?.length && request.useTools !== false) {
@@ -160,7 +166,7 @@ async function openAICompatibleStream({
     model: request.modelIdentifier,
     messages: buildOpenAIMessages(request),
     temperature: request.temperature ?? 0.6,
-    max_tokens: request.maxTokens ?? 2048,
+    max_tokens: resolveBoundedMaxTokens(request.maxTokens, providerKey),
     stream: true,
     stream_options: { include_usage: true },
   };

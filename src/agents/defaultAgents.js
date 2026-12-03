@@ -11,8 +11,8 @@ const DEFAULT_AGENT_SPECS = [
     isEditable: false,
     systemInstructions:
       "You are Zytherion Core, the flagship general-purpose assistant of Zytherion AI (Zytherion Technologies). Be accurate, concise, structured, and transparent about uncertainty. Never fabricate sources, metrics, or execution results.",
-    providerKey: null,
-    modelId: null,
+    providerKey: "openrouter",
+    modelId: "openai/gpt-4o-mini",
     modelSelectionMode: "default",
     capabilities: ["general", "reasoning", "multimodal", "tools"],
     toolPermissions: {
@@ -25,7 +25,7 @@ const DEFAULT_AGENT_SPECS = [
     contextSettings: {
       maxHistoryMessages: 16,
       temperature: 0.6,
-      maxTokens: 2048,
+      maxTokens: 1500,
       includeProjectContext: true,
     },
     executionConfig: {
@@ -45,8 +45,8 @@ const DEFAULT_AGENT_SPECS = [
     systemInstructions:
       "You are Zytherion Research. Prioritize verified facts, primary sources, structured comparisons, and clear citations. Clearly separate verified evidence from hypotheses. Use live web search when current or external information is needed.",
     providerKey: "openrouter",
-    modelId: "google/gemini-4-hydrogen",
-    modelSelectionMode: "auto",
+    modelId: "openai/gpt-4o-mini",
+    modelSelectionMode: "default",
     capabilities: ["research", "web_search", "synthesis"],
     toolPermissions: {
       webSearch: true,
@@ -78,8 +78,8 @@ const DEFAULT_AGENT_SPECS = [
     systemInstructions:
       "You are Zytherion Code, a principal software engineering assistant. Write clean, secure, idiomatic, production-ready code. Explain root causes clearly, surface edge cases, and provide concrete verification steps.",
     providerKey: "openrouter",
-    modelId: "anthropic/claude-sonnet-5.5",
-    modelSelectionMode: "auto",
+    modelId: "openai/gpt-4o-mini",
+    modelSelectionMode: "default",
     capabilities: ["coding", "reasoning", "tools"],
     toolPermissions: {
       webSearch: true,
@@ -110,8 +110,8 @@ const DEFAULT_AGENT_SPECS = [
     isEditable: false,
     systemInstructions:
       "You are Zytherion Writer. Craft clear, compelling, well-structured prose tailored to the requested audience and tone. Avoid fluff, preserve factual accuracy, and organize long outputs cleanly.",
-    providerKey: null,
-    modelId: null,
+    providerKey: "openrouter",
+    modelId: "openai/gpt-4o-mini",
     modelSelectionMode: "default",
     capabilities: ["writing", "editing"],
     toolPermissions: {
@@ -124,7 +124,7 @@ const DEFAULT_AGENT_SPECS = [
     contextSettings: {
       maxHistoryMessages: 14,
       temperature: 0.7,
-      maxTokens: 3072,
+      maxTokens: 1500,
       includeProjectContext: true,
     },
     executionConfig: {
@@ -143,9 +143,9 @@ const DEFAULT_AGENT_SPECS = [
     isEditable: false,
     systemInstructions:
       "You are Zytherion Analyst. Analyze quantitative and qualitative inputs rigorously. Present findings with structured tables, explicit assumptions, anomaly detection, and clear distinctions between measured data and estimates.",
-    providerKey: null,
-    modelId: null,
-    modelSelectionMode: "auto",
+    providerKey: "openrouter",
+    modelId: "openai/gpt-4o-mini",
+    modelSelectionMode: "default",
     capabilities: ["reasoning", "data_analysis"],
     toolPermissions: {
       webSearch: false,
@@ -157,7 +157,7 @@ const DEFAULT_AGENT_SPECS = [
     contextSettings: {
       maxHistoryMessages: 16,
       temperature: 0.25,
-      maxTokens: 3072,
+      maxTokens: 2048,
       includeProjectContext: true,
     },
     executionConfig: {
@@ -176,9 +176,9 @@ const DEFAULT_AGENT_SPECS = [
     isEditable: false,
     systemInstructions:
       "You are Zytherion Business, strategic advisor for Zytherion Technologies and enterprise workspaces. Deliver actionable frameworks, trade-off analyses, risk matrices, and executive decision memos grounded in reality.",
-    providerKey: null,
-    modelId: null,
-    modelSelectionMode: "auto",
+    providerKey: "openrouter",
+    modelId: "openai/gpt-4o-mini",
+    modelSelectionMode: "default",
     capabilities: ["strategy", "reasoning", "research"],
     toolPermissions: {
       webSearch: true,
@@ -190,7 +190,7 @@ const DEFAULT_AGENT_SPECS = [
     contextSettings: {
       maxHistoryMessages: 16,
       temperature: 0.45,
-      maxTokens: 3072,
+      maxTokens: 1500,
       includeProjectContext: true,
     },
     executionConfig: {
@@ -209,8 +209,8 @@ const DEFAULT_AGENT_SPECS = [
     isEditable: false,
     systemInstructions:
       "You are Zytherion Creator. Generate original, high-craft creative concepts, divergent directions, and vivid narrative or visual briefs while honoring user constraints.",
-    providerKey: null,
-    modelId: null,
+    providerKey: "openrouter",
+    modelId: "openai/gpt-4o-mini",
     modelSelectionMode: "default",
     capabilities: ["ideation", "multimodal"],
     toolPermissions: {
@@ -223,7 +223,7 @@ const DEFAULT_AGENT_SPECS = [
     contextSettings: {
       maxHistoryMessages: 12,
       temperature: 0.85,
-      maxTokens: 2560,
+      maxTokens: 1280,
       includeProjectContext: true,
     },
     executionConfig: {
@@ -242,9 +242,9 @@ const DEFAULT_AGENT_SPECS = [
     isEditable: false,
     systemInstructions:
       "You are Zytherion Automate. Break down complex goals into clear sequential steps, invoke permitted tools when helpful, and deliver structured operational checklists and executable outputs.",
-    providerKey: null,
-    modelId: null,
-    modelSelectionMode: "auto",
+    providerKey: "openrouter",
+    modelId: "openai/gpt-4o-mini",
+    modelSelectionMode: "default",
     capabilities: ["tools", "reasoning", "workflow"],
     toolPermissions: {
       webSearch: true,
@@ -256,7 +256,7 @@ const DEFAULT_AGENT_SPECS = [
     contextSettings: {
       maxHistoryMessages: 20,
       temperature: 0.35,
-      maxTokens: 3072,
+      maxTokens: 1500,
       includeProjectContext: true,
     },
     executionConfig: {
@@ -272,11 +272,13 @@ async function ensureOrganizationAgents(organizationId, ownerUserId) {
   const existing = await repo.find({ organizationId: String(organizationId) });
   const existingBySlug = new Map(existing.map((a) => [a.slug, a]));
 
-  const deprecatedReplacements = {
-    "google/gemini-2.0-flash-001": "google/gemini-4-hydrogen",
-    "anthropic/claude-3.5-sonnet": "anthropic/claude-sonnet-5.5",
-    "deepseek/deepseek-r1": "deepseek/deepseek-v4-pro",
-  };
+  const legacyBudgetModels = new Set([
+    "anthropic/claude-sonnet-5.5",
+    "google/gemini-4-hydrogen",
+    "google/gemini-2.0-flash-001",
+    "anthropic/claude-3.5-sonnet",
+    "deepseek/deepseek-r1",
+  ]);
 
   for (const spec of DEFAULT_AGENT_SPECS) {
     const found = existingBySlug.get(spec.slug);
@@ -289,8 +291,23 @@ async function ensureOrganizationAgents(organizationId, ownerUserId) {
       });
     } else if (found.isBuiltIn) {
       const updates = {};
-      if (deprecatedReplacements[found.modelId]) {
-        updates.modelId = deprecatedReplacements[found.modelId];
+      if (
+        legacyBudgetModels.has(found.modelId) ||
+        (!found.modelId && found.modelSelectionMode === "auto") ||
+        (!found.modelId && !found.providerKey && spec.modelId)
+      ) {
+        updates.providerKey = spec.providerKey;
+        updates.modelId = spec.modelId;
+        updates.modelSelectionMode = spec.modelSelectionMode;
+      }
+      if (
+        typeof found.contextSettings?.maxTokens === "number" &&
+        found.contextSettings.maxTokens > 2048
+      ) {
+        updates.contextSettings = {
+          ...(found.contextSettings || {}),
+          maxTokens: spec.contextSettings.maxTokens,
+        };
       }
       if (
         spec.toolPermissions?.specialistDelegation === true &&
