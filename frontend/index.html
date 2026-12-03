@@ -1,577 +1,404 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zytherion AI</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script>
-        // LOAD THEME IMMEDIATELY BEFORE RENDERING
-        (function() {
-            const savedTheme = localStorage.getItem("theme") || "dark";
-            document.documentElement.setAttribute("data-theme", savedTheme);
-        })();
-    </script>
-    <style>
-        :root {
-            --bg-gradient: linear-gradient(135deg, #070a13 0%, #02040a 100%);
-            --glass-bg: rgba(15, 23, 42, 0.6);
-            --glass-border: rgba(255, 255, 255, 0.05);
-            --text-main: #f8fafc;
-            --text-muted: #64748b;
-            --accent: #d1a85c;
-            --accent-glow: rgba(209, 168, 92, 0.15);
-            --chat-user-bg: rgba(209, 168, 92, 0.12);
-            --chat-bot-bg: rgba(255, 255, 255, 0.02);
-            --sidebar-bg: rgba(10, 15, 30, 0.7);
-        }
-
-        [data-theme="light"] {
-            --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-            --glass-bg: rgba(255, 255, 255, 0.7);
-            --glass-border: rgba(15, 23, 42, 0.06);
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --accent: #b89146;
-            --accent-glow: rgba(184, 145, 70, 0.08);
-            --chat-user-bg: rgba(184, 145, 70, 0.12);
-            --chat-bot-bg: rgba(15, 23, 42, 0.03);
-            --sidebar-bg: rgba(241, 245, 249, 0.8);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Inter', sans-serif;
-            transition: background 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease, color 0.2s ease;
-        }
-
-        body {
-            background: var(--bg-gradient);
-            background-attachment: fixed;
-            color: var(--text-main);
-            height: 100vh;
-            display: flex;
-            overflow: hidden;
-        }
-
-        .sidebar {
-            width: 260px;
-            background: var(--sidebar-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-right: 1px solid var(--glass-border);
-            display: flex;
-            flex-direction: column;
-            padding: 24px 16px;
-            z-index: 10;
-        }
-
-        .sidebar-header {
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--text-muted);
-            padding-left: 12px;
-            margin-bottom: 16px;
-        }
-
-        .local-history-container {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            overflow-y: auto;
-            padding-right: 4px;
-        }
-
-        .local-history-container::-webkit-scrollbar {
-            width: 4px;
-        }
-        .local-history-container::-webkit-scrollbar-thumb {
-            background: var(--glass-border);
-            border-radius: 2px;
-        }
-
-        .history-item {
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 13px;
-            color: var(--text-main);
-            cursor: pointer;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            background: transparent;
-            border: 1px solid transparent;
-        }
-
-        .history-item:hover {
-            background: var(--glass-bg);
-            border-color: var(--glass-border);
-        }
-
-        .main-workspace {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            height: 100%;
-        }
-
-        .top-bar {
-            height: 70px;
-            padding: 0 40px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid var(--glass-border);
-        }
-
-        .brand-title {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 19px;
-            font-weight: 600;
-            letter-spacing: -0.3px;
-            user-select: none;
-        }
-
-        .brand-title img {
-            display: block;
-            width: 28px;
-            height: 28px;
-        }
-
-        .brand-title span {
-            color: var(--text-main);
-        }
-
-        .brand-title span em {
-            font-style: normal;
-            color: var(--accent);
-        }
-
-        .ui-btn {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            color: var(--text-main);
-            padding: 8px 16px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-            white-space: nowrap;
-            transition: all 0.2s ease;
-        }
-
-        .ui-btn:hover {
-            border-color: var(--accent);
-            box-shadow: 0 0 12px var(--accent-glow);
-            color: var(--text-main);
-        }
-
-        .chat-viewports {
-            flex: 1;
-            overflow-y: auto;
-            padding: 40px 60px;
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-        }
-
-        .chat-viewports::-webkit-scrollbar {
-            width: 6px;
-        }
-        .chat-viewports::-webkit-scrollbar-thumb {
-            background: var(--glass-border);
-            border-radius: 3px;
-        }
-
-        .message {
-            max-width: 80%;
-            padding: 16px 22px;
-            border-radius: 16px;
-            font-size: 15px;
-            line-height: 1.6;
-            word-wrap: break-word;
-            animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-        }
-
-        .message.user {
-            background: var(--chat-user-bg);
-            border: 1px solid var(--glass-border);
-            align-self: flex-end;
-            border-bottom-right-radius: 4px;
-        }
-
-        .message.bot {
-            background: var(--chat-bot-bg);
-            border: 1px solid var(--glass-border);
-            align-self: flex-start;
-            border-bottom-left-radius: 4px;
-        }
-
-        .input-dock {
-            padding: 20px 60px 10px 60px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .input-wrapper {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 14px;
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            display: flex;
-            align-items: flex-end;
-            padding: 8px;
-            gap: 8px;
-            position: relative;
-        }
-
-        .input-wrapper:focus-within {
-            border-color: var(--accent);
-            box-shadow: 0 0 20px var(--accent-glow);
-        }
-
-        .textarea-container {
-            flex: 1;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            min-height: 44px;
-        }
-
-        .input-wrapper textarea {
-            flex: 1;
-            background: transparent;
-            border: none;
-            outline: none;
-            color: var(--text-main);
-            padding: 12px 16px;
-            font-size: 15px;
-            font-family: inherit;
-            resize: none;
-            min-height: 44px;
-            max-height: 120px;
-            overflow-y: auto;
-        }
-
-        .input-wrapper textarea::-webkit-scrollbar {
-            width: 4px;
-        }
-
-        .input-wrapper textarea::-webkit-scrollbar-thumb {
-            background: var(--glass-border);
-            border-radius: 2px;
-        }
-
-        .char-counter {
-            position: absolute;
-            bottom: 8px;
-            right: 16px;
-            font-size: 12px;
-            color: var(--text-muted);
-            pointer-events: none;
-            user-select: none;
-        }
-
-        .send-action-btn {
-            background: var(--accent);
-            color: #02040a;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 14px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            height: 44px;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        .send-action-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-
-        .send-action-btn:active {
-            transform: translateY(0);
-        }
-
-        .workspace-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 4px 12px 4px;
-            font-size: 12px;
-            color: var(--text-muted);
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .support-channels {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .support-icon-link {
-            color: var(--text-muted);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            transition: color 0.2s ease, transform 0.2s ease;
-        }
-
-        .support-icon-link:hover {
-            color: var(--accent);
-            transform: translateY(-1px);
-        }
-
-        .disclaimer-tag {
-            font-weight: 400;
-            letter-spacing: 0.2px;
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @media (max-width: 1024px) {
-            .sidebar {
-                width: 220px;
-                padding: 16px 12px;
-            }
-
-            .top-bar {
-                padding: 0 24px;
-            }
-
-            .chat-viewports {
-                padding: 24px 32px;
-            }
-
-            .input-dock {
-                padding: 16px 32px 8px 32px;
-            }
-
-            .message {
-                max-width: 90%;
-            }
-        }
-
-        @media (max-width: 768px) {
-            body {
-                flex-direction: column;
-            }
-
-            .sidebar {
-                width: 100%;
-                height: auto;
-                max-height: 120px;
-                border-right: none;
-                border-bottom: 1px solid var(--glass-border);
-                flex-direction: row;
-                padding: 12px;
-                gap: 12px;
-            }
-
-            .sidebar-header {
-                display: none;
-            }
-
-            .local-history-container {
-                flex-direction: row;
-                overflow-x: auto;
-                overflow-y: hidden;
-                gap: 8px;
-                flex: 1;
-            }
-
-            .history-item {
-                min-width: 120px;
-                white-space: normal;
-            }
-
-            .main-workspace {
-                height: 100%;
-            }
-
-            .top-bar {
-                height: 60px;
-                padding: 0 16px;
-            }
-
-            .brand-title {
-                font-size: 16px;
-            }
-
-            .brand-title img {
-                width: 24px;
-                height: 24px;
-            }
-
-            .ui-btn {
-                padding: 6px 12px;
-                font-size: 12px;
-            }
-
-            .chat-viewports {
-                padding: 16px;
-                gap: 16px;
-            }
-
-            .message {
-                max-width: 95%;
-                padding: 12px 16px;
-                font-size: 14px;
-            }
-
-            .input-dock {
-                padding: 12px 16px 8px 16px;
-            }
-
-            .input-wrapper {
-                padding: 6px;
-                border-radius: 10px;
-            }
-
-            .input-wrapper textarea {
-                padding: 10px 12px;
-                font-size: 14px;
-                min-height: 40px;
-                max-height: 100px;
-            }
-
-            .send-action-btn {
-                padding: 10px 16px;
-                font-size: 13px;
-                height: 40px;
-            }
-
-            .char-counter {
-                bottom: 6px;
-                right: 12px;
-                font-size: 11px;
-            }
-
-            .workspace-footer {
-                padding: 0 4px 8px 4px;
-                font-size: 11px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .sidebar {
-                max-height: 100px;
-            }
-
-            .top-bar {
-                height: auto;
-                min-height: 50px;
-                padding: 12px;
-            }
-
-            .brand-title {
-                font-size: 14px;
-            }
-
-            .chat-viewports {
-                padding: 12px;
-                gap: 12px;
-            }
-
-            .message {
-                max-width: 100%;
-                padding: 10px 12px;
-                font-size: 13px;
-            }
-
-            .input-dock {
-                padding: 10px 12px 6px 12px;
-            }
-
-            .input-wrapper textarea {
-                padding: 8px 10px;
-                font-size: 13px;
-            }
-
-            .send-action-btn {
-                padding: 8px 12px;
-                font-size: 12px;
-                height: 36px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zytherion AI — Workspace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="zytherion-theme.css">
+  <link rel="stylesheet" href="workspace.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="theme-init.js"></script>
 </head>
 <body>
 
-  <div class="sidebar">       
-        <div class="sidebar-header">Local Workspaces</div>
-        
-        <button class="ui-btn" id="newChatBtn" style="justify-content: center; margin-bottom: 16px; font-weight: 600; border-color: var(--accent);">
-            + New Chat
-        </button>
-
-        <div class="local-history-container" id="localHistory"></div>
-        <button class="ui-btn" id="clearLogsBtn" style="margin-top: auto; justify-content: center; font-size: 12px;">
-            Clear Local Logs
-        </button>
-    </div>
-    
-    <div class="main-workspace">
-        <div class="top-bar">
-            <div class="brand-title">
-                <img src="logo.jpeg" alt="Zytherion Logo">
-                <span>Zytherion <em>AI</em></span>
-            </div>
-            <a href="settings.html" class="ui-btn" title="Settings & Tools">⚙️ Settings</a>
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+    <div class="brand-block">
+      <div class="brand-left">
+        <img src="logo.jpeg" alt="Zytherion Logo">
+        <div>
+          <div class="brand-name">Zytherion <span>AI</span></div>
+          <div class="brand-tagline">Intelligence. Without Limits.</div>
         </div>
-
-        <div class="chat-viewports" id="chat-container"></div>
-
-        <div class="input-dock">
-            <div class="input-wrapper">
-                <div class="textarea-container">
-                    <textarea 
-                        id="user-input" 
-                        placeholder="Ask Zytherion AI..." 
-                        autocomplete="off"
-                        rows="1"
-                    ></textarea>
-                    <span class="char-counter" id="char-count">0/5000</span>
-                </div>
-                <button class="send-action-btn" id="send-btn">Send</button>
-            </div>
-            
-            <div class="workspace-footer">
-                <div class="support-channels">
-                    <a href="mailto:zytherionai@gmail.com" class="support-icon-link" title="Email Support">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                    </a>
-                    <a href="https://www.instagram.com/zytherionai" target="_blank" rel="noopener noreferrer" class="support-icon-link" title="Instagram">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-                    </a>
-                </div>
-                <div class="disclaimer-tag">Zytherion AI is an AI and may make mistakes.</div>
-            </div>
-        </div>
+      </div>
+      <button class="z-icon-btn sm mobile-menu-btn" id="closeSidebarBtn" type="button" aria-label="Close sidebar">✕</button>
     </div>
 
-    <script src="script.js"></script>
+    <div class="experience-switch" role="group" aria-label="Workspace experience mode">
+      <button class="exp-btn active" id="expPersonalBtn" data-mode="personal" type="button">Personal</button>
+      <button class="exp-btn" id="expBusinessBtn" data-mode="business" type="button">Business</button>
+    </div>
+
+    <div class="sidebar-row">
+      <button class="z-btn z-btn-primary sidebar-new-btn" id="newChatBtn" type="button">+ New Conversation</button>
+    </div>
+
+    <div class="sidebar-row">
+      <select class="z-select sidebar-proj-select" id="projectFilterSelect" title="Filter by Project" aria-label="Filter by Project">
+        <option value="">All Projects</option>
+      </select>
+      <button class="z-icon-btn" id="manageProjectBtn" type="button" title="Edit Selected Project" aria-label="Edit selected project" hidden>✎</button>
+      <button class="z-icon-btn" id="projectMenuBtn" type="button" title="Project actions" aria-label="Project actions" aria-haspopup="menu" aria-expanded="false"></button>
+      <button class="z-btn z-btn-sm" id="newProjectBtn" type="button" title="Create Project" aria-label="Create Project">+</button>
+    </div>
+
+    <div class="z-search-field">
+      <span class="z-search-icon" id="sidebarSearchIcon"></span>
+      <input type="search" class="z-input" id="convSearchInput" placeholder="Search conversations..." aria-label="Search conversations">
+      <button type="button" class="z-search-clear" id="clearConvFilterBtn" aria-label="Clear conversation search">✕</button>
+    </div>
+    <div class="pill-sub search-status-line" id="convSearchStatus" aria-live="polite"></div>
+
+    <div class="conversation-list" id="conversationList" role="list"></div>
+
+    <div class="sidebar-footer">
+      <button class="z-btn z-btn-sm" id="openPromptsBtn" type="button">Prompts</button>
+      <button class="z-btn z-btn-sm" id="openConsoleBtn" type="button">Console</button>
+      <a href="settings.html" class="z-btn z-btn-sm">Settings</a>
+      <a href="profile.html" class="z-btn z-btn-sm">Profile</a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="main-workspace">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button class="z-icon-btn mobile-menu-btn" id="openSidebarBtn" type="button" aria-label="Open navigation sidebar">☰</button>
+
+        <button class="selector-pill" id="openModelModalBtn" type="button" title="Select AI Model">
+          <span class="status-dot" id="activeModelDot"></span>
+          <div class="pill-copy">
+            <div class="pill-title" id="activeModelLabel">Loading models...</div>
+            <div class="pill-sub" id="activeProviderLabel">Provider</div>
+          </div>
+        </button>
+
+        <button class="selector-pill" id="openAgentModalBtn" type="button" title="Select or Build Agent">
+          <div class="pill-copy">
+            <div class="pill-title" id="activeAgentLabel">Zytherion Core</div>
+            <div class="pill-sub" id="activeAgentCatLabel">General Assistant</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="top-bar-right">
+        <span class="z-badge" id="orgWorkspaceBadge">Zytherion Technologies</span>
+        <button class="z-btn z-btn-sm" id="openContextModalBtn" type="button">Context &amp; Export</button>
+        <a href="settings.html#ai-models" class="z-btn z-btn-sm topbar-settings-link">Settings</a>
+      </div>
+    </header>
+
+    <section class="chat-viewport" id="chat-container" aria-live="polite"></section>
+
+    <footer class="input-dock">
+      <div class="dock-inner">
+        <div class="editing-banner" id="editingBanner" role="status">
+          <span>Editing message — send to update history and regenerate response.</span>
+          <button class="z-btn z-btn-sm" id="cancelEditBtn" type="button">Cancel Edit</button>
+        </div>
+        <div class="attachment-strip" id="attachmentStrip"></div>
+
+        <div class="input-box-card">
+          <textarea
+            id="user-input"
+            placeholder="Message Zytherion AI..."
+            rows="1"
+            autocomplete="off"
+          ></textarea>
+          <input type="file" id="fileInput" hidden multiple accept=".txt,.md,.markdown,.json,.csv,.tsv,.js,.ts,.jsx,.tsx,.py,.java,.go,.rs,.c,.cpp,.h,.html,.css,.sql,.log,.yml,.yaml,.xml,image/*">
+
+          <div class="input-toolbar">
+            <div class="input-tools-left">
+              <button class="z-btn z-btn-sm" id="attachFileBtn" type="button">+ Attach File</button>
+              <button class="z-btn z-btn-sm" id="quickPromptBtn" type="button">Saved Prompts</button>
+              <span class="z-badge" id="activeProjectPill" hidden></span>
+            </div>
+            <div class="input-tools-right">
+              <span class="char-counter" id="char-count">0/12000</span>
+              <button class="z-btn z-btn-sm z-btn-danger" id="stop-btn" type="button" hidden>Stop</button>
+              <button class="z-btn z-btn-primary" id="send-btn" type="button">Send</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="workspace-footer">
+          <span id="footerOrgStatus">Zytherion Technologies • Multi-Provider AI Architecture</span>
+          <span>Responses reflect real model output; verify critical outputs.</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODEL SELECTOR MODAL -->
+  <div class="modal-backdrop" id="modelModal" role="dialog" aria-modal="true" aria-labelledby="modelModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="modelModalTitle">Select AI Model</h3>
+          <div class="pill-sub">Choose an available AI model for this conversation</div>
+        </div>
+        <button class="z-btn z-btn-sm" type="button" data-close-modal="modelModal">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-search-bar">
+          <div class="z-search-field">
+            <span class="z-search-icon" id="modelSearchIcon"></span>
+            <input type="search" class="z-input" id="modelSearchInput" placeholder="Search models by name or capability...">
+            <button type="button" class="z-search-clear" id="clearModelSearchBtn" aria-label="Clear model search">✕</button>
+          </div>
+          <a href="settings.html#providers" id="modelConfigureProvidersLink" class="z-btn z-btn-sm" data-admin-only="true" hidden>Configure Providers →</a>
+        </div>
+        <div class="category-tabs" id="modelCategoryTabs"></div>
+        <div class="select-card auto-model-card" id="autoModelCard">
+          <div>
+            <div class="auto-model-title">Automatic Model Selection</div>
+            <div class="pill-sub">Automatically picks the optimal available model for the active agent and request capabilities.</div>
+          </div>
+          <div class="modal-inline-actions">
+            <button class="z-btn z-btn-primary z-btn-sm" id="useAutoModelBtn" type="button">Use Auto</button>
+            <button class="z-btn z-btn-sm" id="setAutoDefaultBtn" type="button">Set Default</button>
+          </div>
+        </div>
+        <div class="card-grid" id="modelCardsGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AGENT SELECTOR & BUILDER MODAL -->
+  <div class="modal-backdrop" id="agentModal" role="dialog" aria-modal="true" aria-labelledby="agentModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="agentModalTitle">Zytherion Agents &amp; Custom Builder</h3>
+          <div class="pill-sub">Each agent carries specialized instructions, model preferences, and tool permissions</div>
+        </div>
+        <div class="modal-inline-actions">
+          <button class="z-btn z-btn-primary z-btn-sm" id="toggleAgentBuilderBtn" type="button">+ Create Agent</button>
+          <button class="z-btn z-btn-sm" type="button" data-close-modal="agentModal">Close</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="z-search-field">
+          <span class="z-search-icon" id="agentSearchIcon"></span>
+          <input type="search" class="z-input" id="agentSearchInput" placeholder="Search agents by name, category, or capability...">
+          <button type="button" class="z-search-clear" id="clearAgentSearchBtn" aria-label="Clear agent search">✕</button>
+        </div>
+        <div id="agentBuilderForm" class="builder-panel" hidden>
+          <h4 id="agentBuilderTitle" class="builder-panel-title">Custom Agent Builder</h4>
+          <div class="form-grid">
+            <div>
+              <label class="field-label" for="builderName">Agent Name</label>
+              <input class="z-input" id="builderName" placeholder="e.g., Security Auditor">
+            </div>
+            <div>
+              <label class="field-label" for="builderCategory">Category</label>
+              <select class="z-select" id="builderCategory">
+                <option value="general">General purpose</option>
+                <option value="coding">Coding</option>
+                <option value="research">Research</option>
+                <option value="reasoning">Reasoning</option>
+                <option value="fast">Fast responses</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="builderScope">Experience Scope</label>
+              <select class="z-select" id="builderScope">
+                <option value="personal">Personal Agent</option>
+                <option value="business">Business Workspace Agent</option>
+                <option value="shared">Shared (Both)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="builderModelSelect">Preferred Model</label>
+              <select class="z-select" id="builderModelSelect">
+                <option value="default">Inherit Workspace Default</option>
+                <option value="auto">Automatic Selection</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="builderDescription">Description</label>
+            <input class="z-input" id="builderDescription" placeholder="Short summary of what this agent does">
+          </div>
+          <div>
+            <label class="field-label" for="builderInstructions">System Instructions</label>
+            <textarea class="z-textarea" id="builderInstructions" rows="4" placeholder="Define the agent's role, methodology, constraints, and formatting standards..."></textarea>
+          </div>
+          <div class="builder-perms-row">
+            <label class="z-check-label"><input type="checkbox" id="builderPermWeb"> Web Search</label>
+            <label class="z-check-label"><input type="checkbox" id="builderPermFiles" checked> Attachment Reader</label>
+            <label class="z-check-label"><input type="checkbox" id="builderPermProject" checked> Project Context</label>
+            <label class="z-check-label"><input type="checkbox" id="builderPermMetrics"> Workspace Metrics</label>
+          </div>
+          <div class="builder-actions-row">
+            <button class="z-btn z-btn-sm" id="cancelAgentBuilderBtn" type="button">Cancel</button>
+            <button class="z-btn z-btn-primary z-btn-sm" id="saveCustomAgentBtn" type="button">Save Custom Agent</button>
+          </div>
+        </div>
+        <div class="card-grid" id="agentCardsGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEVELOPER & ORG CONSOLE MODAL -->
+  <div class="modal-backdrop" id="consoleModal" role="dialog" aria-modal="true" aria-labelledby="consoleModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="consoleModalTitle">Zytherion Developer &amp; Organization Console</h3>
+          <div class="pill-sub" id="consoleOrgTitle">Zytherion Technologies</div>
+        </div>
+        <div class="modal-inline-actions">
+          <a href="settings.html#ai-models" id="consoleFullSettingsLink" class="z-btn z-btn-sm">Full Settings →</a>
+          <button class="z-btn z-btn-sm" type="button" data-close-modal="consoleModal">Close</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="category-tabs" id="consoleTabs">
+          <button class="cat-tab" data-tab="providers" data-admin-only="true" hidden type="button">AI Providers</button>
+          <button class="cat-tab" data-tab="models" type="button">Model Registry</button>
+          <button class="cat-tab" data-tab="usage" type="button">Usage &amp; Costs</button>
+          <button class="cat-tab" data-tab="organization" type="button">Organization &amp; Audit</button>
+        </div>
+
+        <div id="consoleTabProviders" data-admin-only="true" hidden></div>
+        <div id="consoleTabModels" hidden></div>
+        <div id="consoleTabUsage" hidden></div>
+        <div id="consoleTabOrganization" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTEXT & EXPORT MODAL -->
+  <div class="modal-backdrop" id="contextModal" role="dialog" aria-modal="true" aria-labelledby="contextModalTitle">
+    <div class="modal-card narrow">
+      <div class="modal-header">
+        <h3 id="contextModalTitle">Conversation Context, Files &amp; Export</h3>
+        <button class="z-btn z-btn-sm" type="button" data-close-modal="contextModal">Close</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <label class="field-label" for="ctxProjectSelect">Assign Project</label>
+          <select class="z-select" id="ctxProjectSelect">
+            <option value="">No Project</option>
+          </select>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="ctxHistoryRange">Context History Window (<span id="ctxHistoryVal">16</span> msgs)</label>
+            <input type="range" class="z-range" id="ctxHistoryRange" min="4" max="32" value="16">
+          </div>
+          <div>
+            <label class="field-label" for="ctxTempRange">Temperature (<span id="ctxTempVal">0.6</span>)</label>
+            <input type="range" class="z-range" id="ctxTempRange" min="0" max="1.2" step="0.1" value="0.6">
+          </div>
+        </div>
+        <div class="switch-row-list">
+          <label class="context-switch-row">
+            <span>Enable live web search when needed</span>
+            <span class="z-switch">
+              <input type="checkbox" id="ctxWebSearchToggle" role="switch" checked>
+              <span class="z-switch-track"></span>
+            </span>
+          </label>
+          <label class="context-switch-row">
+            <span>Enable automatic fallback on recoverable failure</span>
+            <span class="z-switch">
+              <input type="checkbox" id="ctxFallbackToggle" role="switch" checked>
+              <span class="z-switch-track"></span>
+            </span>
+          </label>
+        </div>
+        <button class="z-btn z-btn-primary" id="saveContextSettingsBtn" type="button">Apply Context Settings</button>
+
+        <hr class="modal-divider">
+        <div>
+          <label class="field-label">Attached Files in Conversation</label>
+          <div id="convAttachmentsBox" class="pill-sub">Select a conversation to inspect its attached files.</div>
+        </div>
+
+        <hr class="modal-divider">
+        <div>
+          <label class="field-label">Export Current Conversation</label>
+          <div class="modal-inline-actions">
+            <button class="z-btn z-btn-sm" id="exportJsonBtn" type="button">Export JSON</button>
+            <button class="z-btn z-btn-sm" id="exportTxtBtn" type="button">Export TXT</button>
+            <button class="z-btn z-btn-sm" id="exportPdfBtn" type="button">Export PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT MODAL -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="modal-card narrow">
+      <div class="modal-header">
+        <h3 id="projectModalTitle">Create Workspace Project</h3>
+        <button class="z-btn z-btn-sm" type="button" data-close-modal="projectModal">Close</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <label class="field-label" for="projNameInput">Project Name</label>
+          <input class="z-input" id="projNameInput" placeholder="e.g., Q4 Architecture">
+        </div>
+        <div>
+          <label class="field-label" for="projModeSelect">Experience Mode</label>
+          <select class="z-select" id="projModeSelect">
+            <option value="personal">Personal Project</option>
+            <option value="business">Business Project (Zytherion Technologies)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="projDescInput">Description</label>
+          <input class="z-input" id="projDescInput" placeholder="Project scope and goals">
+        </div>
+        <div>
+          <label class="field-label" for="projInstrInput">Project System Instructions</label>
+          <textarea class="z-textarea" id="projInstrInput" rows="3" placeholder="Persistent instructions injected into conversations in this project..."></textarea>
+        </div>
+        <div>
+          <label class="field-label" for="projNotesInput">Shared Knowledge Notes</label>
+          <textarea class="z-textarea" id="projNotesInput" rows="3" placeholder="Reference notes shared across conversations in this project..."></textarea>
+        </div>
+        <div class="project-modal-actions">
+          <button class="z-btn z-btn-danger z-btn-sm" id="deleteProjectBtn" type="button" hidden>Delete Project</button>
+          <div class="modal-inline-actions">
+            <button class="z-btn z-btn-sm" id="duplicateProjectBtn" type="button" hidden>Duplicate</button>
+            <button class="z-btn z-btn-primary z-btn-sm" id="saveProjectBtn" type="button">Create Project</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAVED PROMPTS MODAL -->
+  <div class="modal-backdrop" id="promptsModal" role="dialog" aria-modal="true" aria-labelledby="promptsModalTitle">
+    <div class="modal-card narrow">
+      <div class="modal-header">
+        <h3 id="promptsModalTitle">Saved Prompts</h3>
+        <button class="z-btn z-btn-sm" type="button" data-close-modal="promptsModal">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="z-search-field">
+          <span class="z-search-icon" id="promptSearchIcon"></span>
+          <input type="search" class="z-input" id="promptSearchInput" placeholder="Search saved prompts...">
+          <button type="button" class="z-search-clear" id="clearPromptSearchBtn" aria-label="Clear prompt search">✕</button>
+        </div>
+        <div class="prompt-create-box">
+          <input class="z-input" id="newPromptTitle" placeholder="Prompt title">
+          <textarea class="z-textarea" id="newPromptContent" rows="2" placeholder="Prompt template..."></textarea>
+          <button class="z-btn z-btn-primary z-btn-sm" id="saveNewPromptBtn" type="button">Save Prompt</button>
+        </div>
+        <div id="savedPromptsList" class="prompts-stack"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="ui.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

@@ -1,471 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile - Zytherion AI</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <script>
-        (function() {
-            const savedTheme = localStorage.getItem("theme") || "dark";
-            document.documentElement.setAttribute("data-theme", savedTheme);
-        })();
-    </script>
-    <style>
-        :root {
-            --bg-gradient: linear-gradient(135deg, #070a13 0%, #02040a 100%);
-            --glass-bg: rgba(15, 23, 42, 0.6);
-            --glass-border: rgba(255, 255, 255, 0.05);
-            --text-main: #f8fafc;
-            --text-muted: #64748b;
-            --accent: #d1a85c;
-            --accent-glow: rgba(209, 168, 92, 0.15);
-        }
-
-        [data-theme="light"] {
-            --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-            --glass-bg: rgba(255, 255, 255, 0.7);
-            --glass-border: rgba(15, 23, 42, 0.06);
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --accent: #b89146;
-            --accent-glow: rgba(184, 145, 70, 0.08);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-        }
-
-        body {
-            background: var(--bg-gradient);
-            background-attachment: fixed;
-            color: var(--text-main);
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 40px;
-            padding: 20px;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 15px;
-            backdrop-filter: blur(20px);
-        }
-
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .header h1 {
-            font-size: 28px;
-            font-weight: 700;
-        }
-
-        .header-buttons {
-            display: flex;
-            gap: 10px;
-        }
-
-        .btn {
-            padding: 10px 20px;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            color: var(--text-main);
-            border-radius: 8px;
-            cursor: pointer;
-            text-decoration: none;
-            transition: all 0.2s;
-            font-weight: 600;
-            font-size: 13px;
-        }
-
-        .btn:hover {
-            border-color: var(--accent);
-            box-shadow: 0 0 12px var(--accent-glow);
-        }
-
-        .btn-danger {
-            color: #ef4444;
-            border-color: rgba(239, 68, 68, 0.3);
-        }
-
-        .btn-danger:hover {
-            border-color: #ef4444;
-            background: rgba(239, 68, 68, 0.1);
-        }
-
-        .profile-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 15px;
-            padding: 30px;
-            backdrop-filter: blur(20px);
-            margin-bottom: 20px;
-        }
-
-        .profile-section {
-            margin-bottom: 30px;
-        }
-
-        .profile-section:last-child {
-            margin-bottom: 0;
-        }
-
-        .section-title {
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--accent);
-            margin-bottom: 20px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .profile-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid var(--glass-border);
-            border-radius: 10px;
-            margin-bottom: 12px;
-        }
-
-        .profile-item label {
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--text-muted);
-        }
-
-        .profile-item value {
-            font-size: 14px;
-            color: var(--text-main);
-            font-weight: 600;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .form-group input {
-            width: 100%;
-            padding: 12px 16px;
-            background: rgba(4, 6, 10, 0.6);
-            border: 1px solid var(--glass-border);
-            color: var(--text-main);
-            border-radius: 8px;
-            font-size: 14px;
-        }
-
-        .form-group input:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 12px var(--accent-glow);
-        }
-
-        .button-group {
-            display: flex;
-            gap: 12px;
-            margin-top: 20px;
-        }
-
-        .btn-submit {
-            flex: 1;
-            padding: 14px 24px;
-            background: linear-gradient(135deg, var(--accent) 0%, #9a7836 100%);
-            border: none;
-            color: #02040a;
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 14px;
-            transition: all 0.2s;
-        }
-
-        .btn-submit:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-
-        .btn-clear {
-            flex: 1;
-            padding: 14px 24px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: var(--text-main);
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 14px;
-            transition: all 0.2s;
-        }
-
-        .btn-clear:hover {
-            background: rgba(255, 255, 255, 0.15);
-        }
-
-        .notification {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: rgba(16, 185, 129, 0.2);
-            border: 1px solid rgba(16, 185, 129, 0.5);
-            color: #10b981;
-            padding: 12px 20px;
-            border-radius: 8px;
-            z-index: 9999;
-            animation: slideIn 0.3s ease;
-        }
-
-        @keyframes slideIn {
-            from {
-                transform: translateX(400px);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .header {
-                flex-direction: column;
-                gap: 15px;
-                text-align: center;
-            }
-
-            .header-left {
-                flex-direction: column;
-                width: 100%;
-            }
-
-            .header-buttons {
-                width: 100%;
-                justify-content: center;
-            }
-
-            .profile-card {
-                padding: 20px;
-            }
-
-            .profile-item {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 10px;
-            }
-
-            .button-group {
-                flex-direction: column;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — Zytherion AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="zytherion-theme.css">
+  <link rel="stylesheet" href="account-pages.css">
+  <script src="theme-init.js"></script>
 </head>
 <body>
-
-<div class="container">
-    <div class="header">
-        <div class="header-left">
-            <h1>👤 Your Profile</h1>
+  <div class="container">
+    <header class="header-card">
+      <div class="brand-mini">
+        <img src="logo.jpeg" alt="Zytherion AI">
+        <div>
+          <h1 class="page-title">Account &amp; Organization Profile</h1>
+          <div class="page-subtitle">Zytherion AI • Identity &amp; Access</div>
         </div>
-        <div class="header-buttons">
-            <a href="index.html" class="btn">← Back to Chat</a>
-            <button class="btn" id="themeBtn">🌓 Theme</button>
-            <button class="btn btn-danger" onclick="logoutUser()">Logout</button>
+      </div>
+      <nav class="topbar-actions" aria-label="Profile navigation">
+        <a href="index.html" class="z-btn">← Workspace</a>
+        <a href="settings.html#account" class="z-btn">Settings</a>
+        <button class="z-btn z-btn-danger" id="logoutBtn" type="button">Sign Out</button>
+      </nav>
+    </header>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Identity &amp; Workspace Membership</h2>
+          <p>Verified profile details linked to your active organization context.</p>
         </div>
-    </div>
+        <span class="z-badge" id="verifiedBadge">Checking...</span>
+      </div>
+      <div class="kv-row"><span class="kv-label">Display Name</span><span class="kv-val" id="nameVal">Loading...</span></div>
+      <div class="kv-row">
+        <span class="kv-label">Email</span>
+        <span class="stack-row">
+          <span class="kv-val" id="emailVal">Loading...</span>
+          <button type="button" class="z-btn z-btn-sm" id="copyProfileEmailBtn">Copy</button>
+        </span>
+      </div>
+      <div class="kv-row"><span class="kv-label">Organization</span><span class="kv-val" id="orgVal">Loading...</span></div>
+      <div class="kv-row"><span class="kv-label">Organization Role</span><span class="kv-val" id="roleVal">Loading...</span></div>
+      <div class="kv-row"><span class="kv-label">Account Age</span><span class="kv-val" id="ageVal">Loading...</span></div>
+      <div class="kv-row"><span class="kv-label">Last Login</span><span class="kv-val" id="loginVal">Loading...</span></div>
+    </section>
 
-    <!-- ACCOUNT INFORMATION -->
-    <div class="profile-card">
-        <div class="profile-section">
-            <div class="section-title">📋 Account Information</div>
-            
-            <div class="profile-item">
-                <label>Email</label>
-                <value id="emailValue">Not logged in</value>
-            </div>
-
-            <div class="profile-item">
-                <label>Status</label>
-                <value id="statusValue">Guest User</value>
-            </div>
-
-            <div class="profile-item">
-                <label>Member Since</label>
-                <value id="memberSinceValue">Today</value>
-            </div>
-
-            <div class="profile-item">
-                <label>Account Type</label>
-                <value id="accountTypeValue">Free</value>
-            </div>
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Security — Change Password</h2>
+          <p>Minimum 8 characters with uppercase letter, number, and symbol.</p>
         </div>
-    </div>
+        <a href="settings.html#providers" id="profileManageProvidersLink" class="z-btn z-btn-sm" data-admin-only="true" hidden>Manage API Keys →</a>
+      </div>
+      <div class="z-password-field">
+        <input class="z-input" type="password" id="currentPassword" placeholder="Current password" autocomplete="current-password">
+        <button type="button" class="z-icon-btn sm z-password-toggle" data-toggle-password="currentPassword"></button>
+      </div>
+      <div class="z-password-field">
+        <input class="z-input" type="password" id="newPassword" placeholder="New password (min 8 chars, uppercase + number + symbol)" autocomplete="new-password">
+        <button type="button" class="z-icon-btn sm z-password-toggle" data-toggle-password="newPassword"></button>
+      </div>
+      <div class="z-password-field">
+        <input class="z-input" type="password" id="confirmPassword" placeholder="Confirm new password" autocomplete="new-password">
+        <button type="button" class="z-icon-btn sm z-password-toggle" data-toggle-password="confirmPassword"></button>
+      </div>
+      <button class="z-btn z-btn-primary align-end" id="updatePasswordBtn" type="button">Update Password</button>
+    </section>
+  </div>
 
-    <!-- CHANGE PASSWORD -->
-    <div class="profile-card">
-        <div class="profile-section">
-            <div class="section-title">🔒 Change Password</div>
-            
-            <div class="form-group">
-                <label>Current Password</label>
-                <input type="password" id="currentPassword" placeholder="Enter your current password">
-            </div>
-
-            <div class="form-group">
-                <label>New Password</label>
-                <input type="password" id="newPassword" placeholder="Enter new password (min 8 characters)">
-                <small style="color: var(--text-muted); display: block; margin-top: 8px;">
-                    Must contain: uppercase letter, number, special character
-                </small>
-            </div>
-
-            <div class="form-group">
-                <label>Confirm New Password</label>
-                <input type="password" id="confirmPassword" placeholder="Confirm new password">
-            </div>
-
-            <div class="button-group">
-                <button class="btn-submit" onclick="changePassword()">Update Password</button>
-                <button class="btn-clear" onclick="clearPasswordForm()">Clear</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- SECURITY SETTINGS -->
-    <div class="profile-card">
-        <div class="profile-section">
-            <div class="section-title">🔐 Security</div>
-            
-            <button class="btn" onclick="logoutAllDevices()" style="width: 100%; padding: 14px; margin-bottom: 10px; color: #ef4444; border-color: rgba(239, 68, 68, 0.3);">
-                Logout from All Devices
-            </button>
-            <p style="color: var(--text-muted); font-size: 13px;">
-                This will log you out from all active sessions and require you to login again.
-            </p>
-        </div>
-    </div>
-</div>
-
-<script>
-    // Load profile data
-    function loadProfile() {
-        const user = JSON.parse(localStorage.getItem("user") || '{}');
-        const email = user.email || localStorage.getItem("userEmail") || "guest@zytherion.local";
-        const joinDate = localStorage.getItem("joinDate") || new Date().toLocaleDateString();
-
-        document.getElementById("emailValue").textContent = email;
-        document.getElementById("statusValue").textContent = user.email ? "Active" : "Guest User";
-        document.getElementById("memberSinceValue").textContent = joinDate;
-        document.getElementById("accountTypeValue").textContent = "Free";
-
-        // Load theme
-        const theme = localStorage.getItem("theme") || "dark";
-        document.documentElement.setAttribute("data-theme", theme);
-        document.getElementById("themeBtn").textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
-    }
-
-    // Change theme
-    document.getElementById("themeBtn").addEventListener("click", function() {
-        const currentTheme = document.documentElement.getAttribute("data-theme");
-        const newTheme = currentTheme === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", newTheme);
-        localStorage.setItem("theme", newTheme);
-        document.getElementById("themeBtn").textContent = newTheme === "dark" ? "☀️ Light" : "🌙 Dark";
-        showNotification("✓ Theme changed to " + (newTheme === "dark" ? "Dark Mode" : "Light Mode"));
-    });
-
-    // Change password
-    function changePassword() {
-        const current = document.getElementById("currentPassword").value;
-        const newPass = document.getElementById("newPassword").value;
-        const confirm = document.getElementById("confirmPassword").value;
-
-        if (!current || !newPass || !confirm) {
-            showNotification("❌ Please fill all fields");
-            return;
-        }
-
-        if (newPass.length < 8) {
-            showNotification("❌ Password must be at least 8 characters");
-            return;
-        }
-
-        if (!/[A-Z]/.test(newPass) || !/[0-9]/.test(newPass) || !/[!@#$%^&*]/.test(newPass)) {
-            showNotification("❌ Password must contain uppercase, number, and special character");
-            return;
-        }
-
-        if (newPass !== confirm) {
-            showNotification("❌ Passwords don't match");
-            return;
-        }
-
-        // Save to localStorage (for local testing)
-        const user = JSON.parse(localStorage.getItem("user") || '{}');
-        user.password = btoa(newPass); // Simple encoding (not secure for production)
-        localStorage.setItem("user", JSON.stringify(user));
-
-        showNotification("✓ Password changed successfully");
-        clearPasswordForm();
-    }
-
-    function clearPasswordForm() {
-        document.getElementById("currentPassword").value = "";
-        document.getElementById("newPassword").value = "";
-        document.getElementById("confirmPassword").value = "";
-    }
-
-    // Logout all devices
-    function logoutAllDevices() {
-        if (confirm("Are you sure? You'll be logged out from all devices.")) {
-            localStorage.clear();
-            window.location.href = "login.html";
-        }
-    }
-
-    // Logout user
-    function logoutUser() {
-        localStorage.removeItem("token");
-        localStorage.removeItem("refreshToken");
-        window.location.href = "login.html";
-    }
-
-    function showNotification(msg) {
-        const notif = document.createElement('div');
-        notif.className = 'notification';
-        notif.textContent = msg;
-        document.body.appendChild(notif);
-        setTimeout(() => notif.remove(), 3000);
-    }
-
-    // Initialize
-    loadProfile();
-</script>
-
+  <script src="api.js"></script>
+  <script src="ui.js"></script>
+  <script src="profile.js"></script>
 </body>
 </html>

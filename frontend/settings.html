@@ -1,751 +1,483 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Settings - Zytherion AI</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <style>
-        :root {
-            --bg-gradient: linear-gradient(135deg, #070a13 0%, #02040a 100%);
-            --glass-bg: rgba(15, 23, 42, 0.6);
-            --glass-border: rgba(255, 255, 255, 0.05);
-            --text-main: #f8fafc;
-            --text-muted: #64748b;
-            --accent: #d1a85c;
-            --accent-glow: rgba(209, 168, 92, 0.15);
-        }
-
-        [data-theme="light"] {
-            --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-            --glass-bg: rgba(255, 255, 255, 0.7);
-            --glass-border: rgba(15, 23, 42, 0.06);
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --accent: #b89146;
-            --accent-glow: rgba(184, 145, 70, 0.08);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-        }
-
-        body {
-            background: var(--bg-gradient);
-            background-attachment: fixed;
-            color: var(--text-main);
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 40px;
-            padding: 20px;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 15px;
-            backdrop-filter: blur(20px);
-        }
-
-        .header h1 {
-            font-size: 28px;
-            font-weight: 700;
-        }
-
-        .back-btn {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            color: var(--text-main);
-            padding: 10px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
-
-        .back-btn:hover {
-            border-color: var(--accent);
-            box-shadow: 0 0 12px var(--accent-glow);
-        }
-
-        .tabs {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 30px;
-            border-bottom: 1px solid var(--glass-border);
-            overflow-x: auto;
-            padding-bottom: 0;
-        }
-
-        .tab-btn {
-            padding: 12px 20px;
-            background: transparent;
-            border: none;
-            border-bottom: 2px solid transparent;
-            color: var(--text-muted);
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.2s;
-            white-space: nowrap;
-        }
-
-        .tab-btn.active {
-            color: var(--accent);
-            border-bottom-color: var(--accent);
-        }
-
-        .tab-btn:hover {
-            color: var(--text-main);
-        }
-
-        .tab-content {
-            display: none;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 15px;
-            padding: 30px;
-            backdrop-filter: blur(20px);
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        .settings-group {
-            margin-bottom: 30px;
-        }
-
-        .settings-group:last-child {
-            margin-bottom: 0;
-        }
-
-        .settings-title {
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--accent);
-            margin-bottom: 16px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .setting-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid var(--glass-border);
-            border-radius: 10px;
-            margin-bottom: 12px;
-        }
-
-        .setting-item label {
-            font-size: 14px;
-            font-weight: 500;
-        }
-
-        .setting-item select,
-        .setting-item input[type="number"] {
-            background: rgba(4, 6, 10, 0.6);
-            border: 1px solid var(--glass-border);
-            color: var(--text-main);
-            padding: 8px 12px;
-            border-radius: 6px;
-            font-size: 14px;
-            cursor: pointer;
-        }
-
-        .setting-item input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            cursor: pointer;
-        }
-
-        .button-group {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            flex: 1;
-            min-width: 150px;
-            padding: 14px 24px;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 600;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--accent) 0%, #9a7836 100%);
-            color: #02040a;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: var(--text-main);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.15);
-            border-color: var(--accent);
-        }
-
-        .btn-danger {
-            background: rgba(239, 68, 68, 0.15);
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            color: #ef4444;
-        }
-
-        .btn-danger:hover {
-            background: rgba(239, 68, 68, 0.25);
-            border-color: #ef4444;
-        }
-
-        .info-box {
-            background: rgba(99, 102, 241, 0.1);
-            border: 1px solid rgba(99, 102, 241, 0.3);
-            border-radius: 10px;
-            padding: 16px;
-            margin-bottom: 20px;
-            font-size: 13px;
-            color: var(--text-main);
-            line-height: 1.6;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 12px 16px;
-            background: rgba(4, 6, 10, 0.6);
-            border: 1px solid var(--glass-border);
-            color: var(--text-main);
-            border-radius: 8px;
-            font-size: 14px;
-            margin-bottom: 15px;
-        }
-
-        .search-results {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid var(--glass-border);
-            border-radius: 10px;
-            padding: 16px;
-            max-height: 400px;
-            overflow-y: auto;
-            margin-top: 20px;
-            display: none;
-        }
-
-        .search-results.show {
-            display: block;
-        }
-
-        .result-item {
-            background: rgba(209, 168, 92, 0.08);
-            border: 1px solid rgba(209, 168, 92, 0.15);
-            border-radius: 8px;
-            padding: 12px;
-            margin-bottom: 10px;
-            font-size: 13px;
-            line-height: 1.5;
-        }
-
-        .notification {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: rgba(16, 185, 129, 0.2);
-            border: 1px solid rgba(16, 185, 129, 0.5);
-            color: #10b981;
-            padding: 12px 20px;
-            border-radius: 8px;
-            z-index: 9999;
-            animation: slideIn 0.3s ease;
-        }
-
-        @keyframes slideIn {
-            from {
-                transform: translateX(400px);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .header {
-                flex-direction: column;
-                gap: 15px;
-                text-align: center;
-            }
-
-            .tab-btn {
-                padding: 10px 16px;
-                font-size: 12px;
-            }
-
-            .tab-content {
-                padding: 20px;
-            }
-
-            .setting-item {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 10px;
-            }
-
-            .button-group {
-                flex-direction: column;
-            }
-
-            .btn {
-                width: 100%;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Zytherion AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="zytherion-theme.css">
+  <link rel="stylesheet" href="account-pages.css">
+  <script src="theme-init.js"></script>
 </head>
 <body>
+  <div class="page-shell">
+    <header class="topbar-card">
+      <div class="brand-mini">
+        <img src="logo.jpeg" alt="Zytherion AI">
+        <div>
+          <h1 class="page-title">Settings &amp; Controls</h1>
+          <div class="page-subtitle" id="orgSubtitle">Loading workspace configuration...</div>
+        </div>
+      </div>
+      <nav class="topbar-actions" aria-label="Workspace navigation">
+        <a href="index.html" class="z-btn">← Workspace</a>
+        <a href="profile.html" class="z-btn">Profile</a>
+        <button type="button" class="z-btn z-btn-danger" id="topLogoutBtn">Sign Out</button>
+      </nav>
+    </header>
 
-<div class="container">
-    <div class="header">
-        <h1>⚙️ Settings & Tools</h1>
-        <a href="index.html" class="back-btn">← Back to Chat</a>
-    </div>
+    <div class="settings-layout">
+      <!-- Category Sidebar -->
+      <aside class="settings-nav-panel" aria-label="Settings categories">
+        <div class="z-search-field">
+          <span class="z-search-icon" id="settingsSearchIcon"></span>
+          <input
+            type="search"
+            class="z-input"
+            id="settingsSearchInput"
+            placeholder="Search settings..."
+            aria-label="Search settings"
+          >
+          <button type="button" class="z-search-clear" id="clearSettingsSearchBtn" aria-label="Clear search">✕</button>
+        </div>
+        <div class="page-subtitle" id="settingsSearchMeta" aria-live="polite"></div>
 
-    <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('preferences')">Preferences</button>
-        <button class="tab-btn" onclick="switchTab('tools')">Tools</button>
-        <button class="tab-btn" onclick="switchTab('account')">Account</button>
-    </div>
+        <nav class="settings-nav-list" id="settingsNavList">
+          <div class="settings-nav-group">Identity &amp; Workspace</div>
+          <button type="button" class="settings-nav-item active" data-section="account">Account &amp; Security</button>
+          <button type="button" class="settings-nav-item" data-section="appearance">Preferences &amp; Appearance</button>
 
-    <!-- PREFERENCES TAB -->
-    <div id="preferences" class="tab-content active">
-        <div class="settings-group">
-            <div class="settings-title">Display</div>
-            
-            <div class="setting-item">
-                <label>Theme</label>
-                <select id="themeSelect" onchange="changeThemeAndApply(this.value)">
-                    <option value="dark">🌙 Dark Mode</option>
-                    <option value="light">☀️ Light Mode</option>
-                </select>
-            </div>
+          <div class="settings-nav-group">AI &amp; Intelligence</div>
+          <button type="button" class="settings-nav-item" data-section="ai-models">AI Models &amp; Routing</button>
+          <button type="button" class="settings-nav-item" data-section="providers" data-admin-only="true" hidden>Providers &amp; API Keys</button>
+          <button type="button" class="settings-nav-item" data-section="agents">Agents &amp; Capabilities</button>
+          <button type="button" class="settings-nav-item" data-section="prompts">Personalization &amp; Prompts</button>
 
-            <div class="setting-item">
-                <label>Language</label>
-                <select id="languageSelect" onchange="changeLanguage(this.value)">
-                    <option value="en">🇬🇧 English</option>
-                    <option value="es">🇪🇸 Spanish</option>
-                    <option value="fr">🇫🇷 French</option>
-                    <option value="de">🇩🇪 German</option>
-                    <option value="hi">🇮🇳 Hindi</option>
-                </select>
-            </div>
+          <div class="settings-nav-group">Governance &amp; Data</div>
+          <button type="button" class="settings-nav-item" data-section="data-privacy">Data Controls &amp; Search</button>
+          <button type="button" class="settings-nav-item" data-section="organization">Workspace &amp; Organization</button>
+          <button type="button" class="settings-nav-item" data-section="usage">Usage &amp; Telemetry</button>
+        </nav>
+      </aside>
+
+      <!-- Main Settings Sections -->
+      <main class="settings-content" id="settingsContent">
+        <div id="settingsSearchEmpty" class="z-empty" hidden>
+          <div class="z-empty-title">No settings matched your query</div>
+          <div>Try keywords like <em>theme</em>, <em>fallback</em>, <em>models</em>, or <em>export</em>.</div>
+          <button type="button" class="z-btn z-btn-sm" id="resetSettingsSearchBtn">Clear Search</button>
         </div>
 
-        <div class="settings-group">
-            <div class="settings-title">Chat Behavior</div>
-            
-            <div class="setting-item">
-                <label>Enable Notifications</label>
-                <input type="checkbox" id="notificationsToggle" onchange="saveSettings()">
+        <!-- 1. ACCOUNT & SECURITY -->
+        <section class="settings-section active" id="section-account" data-keywords="account profile email verified password security logout delete">
+          <div class="section-head">
+            <div>
+              <h2>Account &amp; Security</h2>
+              <p>Identity summary, password management, active sessions, and irreversible account actions.</p>
             </div>
+            <span class="z-badge" id="accountRoleBadge">Loading role...</span>
+          </div>
 
-            <div class="setting-item">
-                <label>Auto-Delete Chat History</label>
-                <input type="checkbox" id="autoDeleteToggle" onchange="saveSettings(); updateDeleteSection()">
+          <div class="kv-row">
+            <div class="setting-info">
+              <div class="setting-title">Email Identity <span class="z-badge" id="verifiedBadge">Checking...</span></div>
+              <div class="setting-desc" id="accountEmailText">Loading account email...</div>
             </div>
+            <button type="button" class="z-btn z-btn-sm" id="copyEmailBtn">Copy Email</button>
+          </div>
 
-            <div class="setting-item" id="deleteAfterDaysSection" style="display: none;">
-                <label>Delete After (days)</label>
-                <input type="number" id="deleteAfterDays" min="7" max="365" value="30" onchange="saveSettings()">
+          <div class="kv-row">
+            <div class="setting-info">
+              <div class="setting-title">Account History</div>
+              <div class="setting-desc" id="accountMetaText">Loading account age and last sign-in...</div>
             </div>
-        </div>
-    </div>
+            <a href="profile.html" class="z-btn z-btn-sm">Full Profile View</a>
+          </div>
 
-    <!-- TOOLS TAB -->
-    <div id="tools" class="tab-content">
-        <div class="settings-group">
-            <div class="settings-title">📥 Export Chat</div>
-            <div class="info-box">Download your conversation in JSON, TXT, or PDF format.</div>
-            
-            <div class="button-group">
-                <button class="btn btn-primary" onclick="exportAsJSON()">📄 JSON</button>
-                <button class="btn btn-primary" onclick="exportAsTXT()">📝 TXT</button>
-                <button class="btn btn-primary" onclick="exportAsPDF()">🔴 PDF</button>
+          <div class="resource-card">
+            <div class="resource-card-head">
+              <div>
+                <div class="setting-title">Change Password</div>
+                <div class="setting-desc">Minimum 8 characters with uppercase letter, number, and symbol.</div>
+              </div>
             </div>
-        </div>
-
-        <div class="settings-group">
-            <div class="settings-title">🔍 Search Current Chat</div>
-            <div class="info-box">Search through your current conversation.</div>
-            
-            <input type="text" id="searchCurrentKeyword" class="search-input" placeholder="Enter keyword to search...">
-            
-            <div class="button-group">
-                <button class="btn btn-secondary" onclick="executeSearchCurrent()">🔍 Search</button>
-            </div>
-
-            <div id="currentSearchResults" class="search-results">
-                <div id="currentResultsContent"></div>
-            </div>
-        </div>
-
-        <div class="settings-group">
-            <div class="settings-title">🔎 Search All Chats</div>
-            <div class="info-box">Search across all your conversations.</div>
-            
-            <input type="text" id="searchAllKeyword" class="search-input" placeholder="Enter keyword to search...">
-            
-            <div class="button-group">
-                <button class="btn btn-secondary" onclick="executeSearchAll()">🔎 Search All</button>
-            </div>
-
-            <div id="allSearchResults" class="search-results">
-                <div id="allResultsContent"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ACCOUNT TAB -->
-    <div id="account" class="tab-content">
-        <div class="settings-group">
-            <div class="settings-title">👤 Profile</div>
-            
-            <div class="button-group">
-                <button class="btn btn-secondary" onclick="window.location.href='profile.html'">View Full Profile</button>
-                <button class="btn btn-secondary" onclick="changePasswordModal()">Change Password</button>
-            </div>
-        </div>
-
-        <div class="settings-group">
-            <div class="settings-title">🔐 Security</div>
-            
-            <div class="button-group">
-                <button class="btn btn-secondary" onclick="logoutAllDevices()">Logout All Devices</button>
-            </div>
-        </div>
-
-        <div class="settings-group">
-            <div class="settings-title">⚠️ Danger Zone</div>
-            <div class="info-box">These actions are permanent and cannot be undone.</div>
-            
-            <div class="button-group">
-                <button class="btn btn-danger" onclick="deleteAccountModal()">🗑️ Delete Account</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<script>
-    // Load theme and settings on page load
-    function loadSettings() {
-        const theme = localStorage.getItem("theme") || "dark";
-        document.documentElement.setAttribute("data-theme", theme);
-        document.getElementById("themeSelect").value = theme;
-
-        const settings = JSON.parse(localStorage.getItem("userSettings") || '{}');
-        document.getElementById("languageSelect").value = settings.language || "en";
-        document.getElementById("notificationsToggle").checked = settings.notifications !== false;
-        document.getElementById("autoDeleteToggle").checked = settings.autoDelete === true;
-        document.getElementById("deleteAfterDays").value = settings.deleteAfterDays || 30;
-        
-        updateDeleteSection();
-    }
-
-    function switchTab(tabName) {
-        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-        document.getElementById(tabName).classList.add('active');
-        event.target.classList.add('active');
-    }
-
-    function changeThemeAndApply(theme) {
-        document.documentElement.setAttribute("data-theme", theme);
-        localStorage.setItem("theme", theme);
-        showNotification("✓ Theme changed to " + (theme === "dark" ? "Dark Mode" : "Light Mode"));
-    }
-
-    function changeLanguage(lang) {
-        const settings = JSON.parse(localStorage.getItem("userSettings") || '{}');
-        settings.language = lang;
-        localStorage.setItem("userSettings", JSON.stringify(settings));
-        const langs = {en: "English", es: "Spanish", fr: "French", de: "German", hi: "Hindi"};
-        showNotification("✓ Language changed to " + langs[lang]);
-    }
-
-    function saveSettings() {
-        const settings = {
-            language: document.getElementById("languageSelect").value,
-            notifications: document.getElementById("notificationsToggle").checked,
-            autoDelete: document.getElementById("autoDeleteToggle").checked,
-            deleteAfterDays: parseInt(document.getElementById("deleteAfterDays").value) || 30
-        };
-        localStorage.setItem("userSettings", JSON.stringify(settings));
-        showNotification("✓ Settings saved");
-    }
-
-    function updateDeleteSection() {
-        const isChecked = document.getElementById("autoDeleteToggle").checked;
-        document.getElementById("deleteAfterDaysSection").style.display = isChecked ? "flex" : "none";
-    }
-
-    function showNotification(msg) {
-        const notif = document.createElement('div');
-        notif.className = 'notification';
-        notif.textContent = msg;
-        document.body.appendChild(notif);
-        setTimeout(() => notif.remove(), 3000);
-    }
-
-    // SEARCH CURRENT CHAT
-    function executeSearchCurrent() {
-        const keyword = document.getElementById("searchCurrentKeyword").value.trim();
-        if (!keyword) {
-            showNotification("❌ Please enter a keyword");
-            return;
-        }
-
-        const chats = JSON.parse(localStorage.getItem("zytherion_sessions") || '[]');
-        if (chats.length === 0) {
-            showNotification("❌ No chats found");
-            return;
-        }
-
-        const lastChat = chats[chats.length - 1];
-        const results = lastChat.messages.filter(msg => 
-            msg.text.toLowerCase().includes(keyword.toLowerCase())
-        );
-
-        const resultsDiv = document.getElementById("currentSearchResults");
-        const resultsContent = document.getElementById("currentResultsContent");
-        resultsContent.innerHTML = '';
-
-        if (results.length === 0) {
-            resultsContent.innerHTML = `<p style="color: #64748b; text-align: center;">No results found</p>`;
-            resultsDiv.classList.add('show');
-            return;
-        }
-
-        let html = `<p style="color: #d1a85c; margin-bottom: 15px; font-weight: 600;">Found ${results.length} result(s)</p>`;
-        
-        results.forEach((msg, index) => {
-            const sender = msg.sender === 'user' ? '👤 You' : '🤖 AI';
-            let displayText = msg.text;
-            const regex = new RegExp(`(${keyword})`, 'gi');
-            displayText = displayText.replace(regex, '<span style="background: rgba(209, 168, 92, 0.5); color: #fff; padding: 2px 4px; border-radius: 3px;">$1</span>');
-            
-            html += `
-                <div class="result-item">
-                    <p style="color: #d1a85c; font-weight: 600; margin-bottom: 6px;">${sender}</p>
-                    <p>${displayText}</p>
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label" for="secCurrentPw">Current Password</label>
+                <div class="z-password-field">
+                  <input type="password" class="z-input" id="secCurrentPw" autocomplete="current-password" placeholder="Enter current password">
+                  <button type="button" class="z-icon-btn sm z-password-toggle" data-toggle-password="secCurrentPw"></button>
                 </div>
-            `;
-        });
-        
-        resultsContent.innerHTML = html;
-        resultsDiv.classList.add('show');
-        showNotification(`✓ Found ${results.length} result(s)`);
-    }
+              </div>
+              <div>
+                <label class="field-label" for="secNewPw">New Password</label>
+                <div class="z-password-field">
+                  <input type="password" class="z-input" id="secNewPw" autocomplete="new-password" placeholder="Strong new password">
+                  <button type="button" class="z-icon-btn sm z-password-toggle" data-toggle-password="secNewPw"></button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="secConfirmPw">Confirm New Password</label>
+              <div class="z-password-field">
+                <input type="password" class="z-input" id="secConfirmPw" autocomplete="new-password" placeholder="Re-enter new password">
+                <button type="button" class="z-icon-btn sm z-password-toggle" data-toggle-password="secConfirmPw"></button>
+              </div>
+            </div>
+            <button type="button" class="z-btn z-btn-primary align-end" id="changePwBtn">Update Password</button>
+          </div>
 
-    // SEARCH ALL CHATS
-    function executeSearchAll() {
-        const keyword = document.getElementById("searchAllKeyword").value.trim();
-        if (!keyword) {
-            showNotification("❌ Please enter a keyword");
-            return;
-        }
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Logout All Devices</div>
+              <div class="setting-desc">Revokes active refresh tokens across every browser session immediately.</div>
+            </div>
+            <button type="button" class="z-btn" id="logoutAllBtn">Logout All Devices</button>
+          </div>
 
-        const chats = JSON.parse(localStorage.getItem("zytherion_sessions") || '[]');
-        if (chats.length === 0) {
-            showNotification("❌ No chats found");
-            return;
-        }
+          <div class="setting-row danger-zone">
+            <div class="setting-info">
+              <div class="setting-title danger-text">Delete Account Permanently</div>
+              <div class="setting-desc">Removes your profile and personal workspace history after password confirmation.</div>
+            </div>
+            <button type="button" class="z-btn z-btn-danger" id="deleteAccountBtn">Delete Account</button>
+          </div>
+        </section>
 
-        const allResults = [];
-        chats.forEach(chat => {
-            const matches = chat.messages.filter(msg => 
-                msg.text.toLowerCase().includes(keyword.toLowerCase())
-            );
-            if (matches.length > 0) {
-                allResults.push({
-                    sessionTitle: chat.title,
-                    messages: matches
-                });
-            }
-        });
+        <!-- 2. PREFERENCES & APPEARANCE -->
+        <section class="settings-section" id="section-appearance" data-keywords="appearance theme dark midnight navy light language locale general experience personal business notifications">
+          <div class="section-head">
+            <div>
+              <h2>Preferences &amp; Appearance</h2>
+              <p>Visual theme, localization, default workspace mode, and completion alert preferences.</p>
+            </div>
+          </div>
 
-        const resultsDiv = document.getElementById("allSearchResults");
-        const resultsContent = document.getElementById("allResultsContent");
-        resultsContent.innerHTML = '';
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Color Theme</div>
+              <div class="setting-desc">Switch between Midnight Navy Dark Mode and Light Mode. Select an option and save preferences to apply.</div>
+            </div>
+            <div class="setting-control setting-control-wide">
+              <select class="z-select" id="themeSelect" aria-label="Color Theme">
+                <option value="dark">Dark (Midnight Navy)</option>
+                <option value="light">Light Mode</option>
+              </select>
+            </div>
+          </div>
 
-        if (allResults.length === 0) {
-            resultsContent.innerHTML = `<p style="color: #64748b; text-align: center;">No results found in any chat</p>`;
-            resultsDiv.classList.add('show');
-            return;
-        }
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Interface Language</div>
+              <div class="setting-desc">Preferred workspace locale saved to your profile (en, es, fr, de, hi).</div>
+            </div>
+            <div class="setting-control setting-control-wide">
+              <select class="z-select" id="languageSelect" aria-label="Interface Language">
+                <option value="en">English (en)</option>
+                <option value="es">Spanish (es)</option>
+                <option value="fr">French (fr)</option>
+                <option value="de">German (de)</option>
+                <option value="hi">Hindi (hi)</option>
+              </select>
+            </div>
+          </div>
 
-        let html = `<p style="color: #d1a85c; margin-bottom: 15px; font-weight: 600;">Found in ${allResults.length} chat(s)</p>`;
-        
-        allResults.forEach(result => {
-            html += `<h3 style="color: #d1a85c; font-size: 13px; margin: 15px 0 10px 0; font-weight: 600;">📌 ${result.sessionTitle}</h3>`;
-            
-            result.messages.forEach(msg => {
-                const sender = msg.sender === 'user' ? '👤' : '🤖';
-                let displayText = msg.text;
-                const regex = new RegExp(`(${keyword})`, 'gi');
-                displayText = displayText.replace(regex, '<span style="background: rgba(209, 168, 92, 0.5); color: #fff; padding: 2px 4px; border-radius: 3px;">$1</span>');
-                
-                html += `<div class="result-item">${sender} ${displayText}</div>`;
-            });
-        });
-        
-        resultsContent.innerHTML = html;
-        resultsDiv.classList.add('show');
-        showNotification(`✓ Found in ${allResults.length} chat(s)`);
-    }
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Default Experience Mode</div>
+              <div class="setting-desc">Select whether the workspace opens in Personal or Business view.</div>
+            </div>
+            <div class="setting-control setting-control-wide">
+              <select class="z-select" id="expModeSelect" aria-label="Default Experience Mode">
+                <option value="personal">Personal</option>
+                <option value="business">Business (Enterprise)</option>
+              </select>
+            </div>
+          </div>
 
-    // EXPORT FUNCTIONS
-    function exportAsJSON() {
-        const chats = JSON.parse(localStorage.getItem("zytherion_sessions") || '[]');
-        if (chats.length === 0) {
-            showNotification("❌ No chats to export");
-            return;
-        }
-        const json = JSON.stringify(chats, null, 2);
-        const blob = new Blob([json], {type: 'application/json'});
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `zytherion-chats-${Date.now()}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showNotification("✓ Exported as JSON");
-    }
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Workspace Notifications</div>
+              <div class="setting-desc">Show non-error status and completion toasts inside the active workspace.</div>
+            </div>
+            <label class="z-switch">
+              <input type="checkbox" id="notificationsToggle" role="switch" checked aria-label="Enable Workspace Notifications">
+              <span class="z-switch-track"></span>
+            </label>
+          </div>
+        </section>
 
-    function exportAsTXT() {
-        const chats = JSON.parse(localStorage.getItem("zytherion_sessions") || '[]');
-        if (chats.length === 0) {
-            showNotification("❌ No chats to export");
-            return;
-        }
-        let txt = `ZYTHERION AI - CHAT EXPORT\nDate: ${new Date().toLocaleString()}\n\n`;
-        chats.forEach((chat, i) => {
-            txt += `=== CHAT ${i + 1}: ${chat.title} ===\n`;
-            chat.messages.forEach(msg => {
-                txt += `[${msg.sender.toUpperCase()}] ${msg.text}\n`;
-            });
-            txt += '\n';
-        });
-        const blob = new Blob([txt], {type: 'text/plain'});
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `zytherion-chats-${Date.now()}.txt`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showNotification("✓ Exported as TXT");
-    }
+        <!-- 4. AI MODELS & ROUTING -->
+        <section class="settings-section" id="section-ai-models" data-keywords="models routing fallback automatic selection default model">
+          <div class="section-head">
+            <div>
+              <h2>AI Models &amp; Routing</h2>
+              <p>Control your default model selection, automatic routing, and recoverable fallback behavior.</p>
+            </div>
+            <button type="button" class="z-btn z-btn-sm" id="refreshModelsBtn">Refresh Availability</button>
+          </div>
 
-    function exportAsPDF() {
-        const chats = JSON.parse(localStorage.getItem("zytherion_sessions") || '[]');
-        if (chats.length === 0) {
-            showNotification("❌ No chats to export");
-            return;
-        }
-        if (typeof jspdf === 'undefined') {
-            showNotification("❌ PDF library loading...");
-            return;
-        }
-        try {
-            const { jsPDF } = jspdf;
-            const doc = new jsPDF();
-            let yPos = 20;
-            
-            doc.setFontSize(16);
-            doc.text("Zytherion AI - Chat Export", 10, yPos);
-            yPos += 15;
-            
-            chats.forEach((chat, i) => {
-                if (yPos > 250) {
-                    doc.addPage();
-                    yPos = 20;
-                }
-                doc.setFontSize(12);
-                doc.text(`Chat ${i + 1}: ${chat.title}`, 10, yPos);
-                yPos += 8;
-                
-                doc.setFontSize(9);
-                chat.messages.forEach(msg => {
-                    if (yPos > 270) {
-                        doc.addPage();
-                        yPos = 20;
-                    }
-                    const lines = doc.splitTextToSize(`[${msg.sender}] ${msg.text}`, 190);
-                    doc.text(lines, 10, yPos);
-                    yPos += lines.length * 4 + 2;
-                });
-                yPos += 5;
-            });
-            
-            doc.save(`zytherion-chats-${Date.now()}.pdf`);
-            showNotification("✓ Exported as PDF");
-        } catch (error) {
-            showNotification("❌ PDF export failed");
-        }
-    }
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Automatic Model Selection</div>
+              <div class="setting-desc">Allow Zytherion AI to route requests to the best available model for each agent.</div>
+            </div>
+            <label class="z-switch">
+              <input type="checkbox" id="autoModelToggle" role="switch" aria-label="Automatic Model Selection">
+              <span class="z-switch-track"></span>
+            </label>
+          </div>
 
-    function changePasswordModal() {
-        showNotification("Open profile.html to change password");
-    }
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Default Specific Model</div>
+              <div class="setting-desc">Used when Automatic Model Selection is turned off. Reflects live available models.</div>
+            </div>
+            <div class="setting-control setting-control-wide">
+              <select class="z-select" id="defaultModelSelect" aria-label="Default Specific Model">
+                <option value="">Loading models...</option>
+              </select>
+            </div>
+          </div>
 
-    function logoutAllDevices() {
-        if (confirm("Are you sure? You'll be logged out from all devices.")) {
-            localStorage.removeItem("token");
-            localStorage.removeItem("refreshToken");
-            window.location.href = "login.html";
-        }
-    }
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Automatic Model Fallback</div>
+              <div class="setting-desc">Automatically fall back to backup models if the primary provider fails recoverably.</div>
+            </div>
+            <label class="z-switch">
+              <input type="checkbox" id="fallbackToggle" role="switch" checked aria-label="Automatic Model Fallback">
+              <span class="z-switch-track"></span>
+            </label>
+          </div>
 
-    function deleteAccountModal() {
-        if (confirm("⚠️ This will permanently delete your account and all data. Continue?")) {
-            if (prompt("Type 'DELETE' to confirm:") === "DELETE") {
-                localStorage.clear();
-                window.location.href = "login.html";
-            }
-        }
-    }
+          <div class="resource-card" id="orgFallbackChainCard" data-admin-only="true" hidden>
+            <div class="setting-title">Organization Fallback Chain</div>
+            <div class="setting-desc" id="fallbackChainList">Loading configured fallback models...</div>
+          </div>
+        </section>
 
-    // Initialize on load
-    loadSettings();
-</script>
+        <!-- 5. PROVIDERS & API KEYS (ADMIN ONLY) -->
+        <section class="settings-section" id="section-providers" data-admin-only="true" hidden data-keywords="providers api keys openrouter openai anthropic gemini compatible credentials">
+          <div class="section-head">
+            <div>
+              <h2>Providers &amp; API Keys</h2>
+              <p>Manage provider endpoints and write-only AES-256-GCM encrypted credentials. Keys are never displayed after saving.</p>
+            </div>
+            <span class="z-badge neutral" id="providerRbacBadge">Checking permissions...</span>
+          </div>
+          <div id="providersContainer" class="subcard-grid"></div>
+        </section>
 
+        <!-- 6. AGENTS & CAPABILITIES -->
+        <section class="settings-section" id="section-agents" data-keywords="agents custom duplicate instructions capabilities permissions">
+          <div class="section-head">
+            <div>
+              <h2>Agents &amp; Capabilities</h2>
+              <p>Inspect Core and Custom agents, duplicate configurations into customizable copies, or manage owned custom agents.</p>
+            </div>
+            <a href="index.html" class="z-btn z-btn-sm">Open Builder in Workspace</a>
+          </div>
+          <div id="settingsAgentsList" class="subcard-grid"></div>
+        </section>
+
+        <!-- 7. PERSONALIZATION & PROMPTS -->
+        <section class="settings-section" id="section-prompts" data-keywords="personalization saved prompts templates duplicate copy">
+          <div class="section-head">
+            <div>
+              <h2>Personalization &amp; Saved Prompts</h2>
+              <p>Create reusable prompt templates, copy them cleanly, duplicate variations, or remove outdated items.</p>
+            </div>
+          </div>
+
+          <div class="resource-card">
+            <div class="setting-title">Create Prompt Template</div>
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label" for="promptTitleInput">Title</label>
+                <input type="text" class="z-input" id="promptTitleInput" placeholder="e.g., Security Threat Model">
+              </div>
+              <div>
+                <label class="field-label" for="promptCategoryInput">Category</label>
+                <select class="z-select" id="promptCategoryInput">
+                  <option value="general">General</option>
+                  <option value="coding">Coding</option>
+                  <option value="research">Research</option>
+                  <option value="business">Business</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="promptContentInput">Prompt Content</label>
+              <textarea class="z-textarea" id="promptContentInput" rows="3" placeholder="Reusable instructions or prompt template..."></textarea>
+            </div>
+            <button type="button" class="z-btn z-btn-primary align-end" id="createPromptBtn">Save Prompt</button>
+          </div>
+
+          <div id="settingsPromptsList" class="subcard-grid"></div>
+        </section>
+
+        <!-- 8. DATA CONTROLS & SEARCH -->
+        <section class="settings-section" id="section-data-privacy" data-keywords="data controls privacy export auto delete retention search conversations">
+          <div class="section-head">
+            <div>
+              <h2>Data Controls &amp; Search</h2>
+              <p>Export permissions, automatic cleanup preferences, and full-text search across your persisted conversations.</p>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Allow Conversation Exports</div>
+              <div class="setting-desc">Enable exporting conversation transcripts as JSON, TXT, and PDF from the workspace.</div>
+            </div>
+            <label class="z-switch">
+              <input type="checkbox" id="enableExportToggle" role="switch" checked aria-label="Allow Conversation Exports">
+              <span class="z-switch-track"></span>
+            </label>
+          </div>
+
+          <div class="resource-card">
+            <div class="setting-title">Search Persisted Conversations</div>
+            <div class="setting-desc">Searches conversation titles and persisted message text within your active organization.</div>
+            <div class="stack-row">
+              <div class="z-search-field">
+                <span class="z-search-icon" id="convSearchIconSettings"></span>
+                <input
+                  type="search"
+                  class="z-input"
+                  id="searchQueryInput"
+                  placeholder="Search conversations by title or message content..."
+                  aria-label="Search persisted conversations"
+                >
+                <button type="button" class="z-search-clear" id="clearConvSearchBtn" aria-label="Clear search">✕</button>
+              </div>
+              <button type="button" class="z-btn z-btn-primary" id="runSearchBtn">Search</button>
+            </div>
+            <div id="searchResultsBox" class="subcard-grid"></div>
+          </div>
+        </section>
+
+        <!-- 9. WORKSPACE & ORGANIZATION -->
+        <section class="settings-section" id="section-organization" data-keywords="organization workspace policy audit logs rbac retention">
+          <div class="section-head">
+            <div>
+              <h2>Workspace &amp; Organization</h2>
+              <p>Organization governance policies, retention controls, and administrative audit trail.</p>
+            </div>
+            <span class="z-badge available" id="orgStatusBadge">Active</span>
+          </div>
+
+          <div class="kv-row">
+            <div class="setting-info">
+              <div class="setting-title" id="orgNameTitle">Zytherion Technologies</div>
+              <div class="setting-desc" id="orgCollabNote">Loading organization policy metadata...</div>
+            </div>
+            <span class="z-badge" id="orgMembersBadge">1 member</span>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Organization Fallback Policy</div>
+              <div class="setting-desc">Allow recoverable fallback routing across the organization.</div>
+            </div>
+            <label class="z-switch">
+              <input type="checkbox" id="orgFallbackToggle" role="switch" checked aria-label="Organization Fallback Policy">
+              <span class="z-switch-track"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Allow External Web Search</div>
+              <div class="setting-desc">Permit agents with Web Search permission to query configured search tools.</div>
+            </div>
+            <label class="z-switch">
+              <input type="checkbox" id="orgWebSearchToggle" role="switch" checked aria-label="Allow External Web Search">
+              <span class="z-switch-track"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">Allow Custom Agents</div>
+              <div class="setting-desc">Permit organization members to create custom agents in Agent Builder.</div>
+            </div>
+            <label class="z-switch">
+              <input type="checkbox" id="orgCustomAgentsToggle" role="switch" checked aria-label="Allow Custom Agents">
+              <span class="z-switch-track"></span>
+            </label>
+          </div>
+
+          <div class="stack-row">
+            <button type="button" class="z-btn z-btn-primary align-end" id="saveOrgPolicyBtn">Save Organization Policies</button>
+          </div>
+
+          <div class="resource-card">
+            <div class="resource-card-head">
+              <div>
+                <div class="setting-title">Administrative Audit Log</div>
+                <div class="setting-desc">Recent recorded security, provider, organization, and agent events.</div>
+              </div>
+              <div class="z-search-field setting-control-wide">
+                <span class="z-search-icon" id="auditSearchIcon"></span>
+                <input type="search" class="z-input" id="auditFilterInput" placeholder="Filter audit log...">
+                <button type="button" class="z-search-clear" id="clearAuditFilterBtn" aria-label="Clear filter">✕</button>
+              </div>
+            </div>
+            <div id="auditLogsList"></div>
+          </div>
+        </section>
+
+        <!-- 10. USAGE & TELEMETRY -->
+        <section class="settings-section" id="section-usage" data-keywords="usage telemetry tokens cost latency requests billing">
+          <div class="section-head">
+            <div>
+              <h2>Usage &amp; Telemetry</h2>
+              <p>Real measured inference requests, token reports, latency, and rate-card cost estimates (not billing invoices).</p>
+            </div>
+            <select class="z-select setting-control-wide" id="usageDaysSelect" aria-label="Usage period">
+              <option value="7">Last 7 days</option>
+              <option value="30" selected>Last 30 days</option>
+              <option value="90">Last 90 days</option>
+            </select>
+          </div>
+          <div id="usageTelemetryBox"></div>
+        </section>
+
+        <!-- Sticky Unsaved Changes Bar for User Preferences -->
+        <div class="save-bar" id="prefsSaveBar" role="region" aria-label="Unsaved preference changes">
+          <div>
+            <strong>Unsaved Preference Changes</strong>
+            <span class="page-subtitle"> — Save to sync Preferences, Model Routing, and Data controls.</span>
+          </div>
+          <div class="stack-row">
+            <button type="button" class="z-btn" id="discardPrefsBtn">Discard</button>
+            <button type="button" class="z-btn z-btn-primary" id="saveSettingsBtn">Save Preferences</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Password Confirmation Modal for Permanent Account Deletion -->
+  <div class="modal-backdrop" id="deleteAccountModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="z-dialog danger">
+      <h3 class="z-dialog-title" id="deleteModalTitle">Confirm Permanent Account Deletion</h3>
+      <p class="z-dialog-desc">Enter your account password to confirm permanent deletion of your profile and personal conversations. This cannot be undone.</p>
+      <div class="z-password-field">
+        <input class="z-input" type="password" id="deleteConfirmPassword" placeholder="Enter your password" autocomplete="current-password">
+        <button type="button" class="z-icon-btn sm z-password-toggle" data-toggle-password="deleteConfirmPassword"></button>
+      </div>
+      <div class="z-dialog-actions">
+        <button class="z-btn" type="button" id="cancelDeleteModalBtn">Cancel</button>
+        <button class="z-btn z-btn-danger" type="button" id="confirmDeleteAccountBtn">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="ui.js"></script>
+  <script src="settings.js"></script>
 </body>
 </html>
