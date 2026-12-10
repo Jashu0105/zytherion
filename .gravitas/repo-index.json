@@ -4890,16 +4890,16 @@
     "rust/crates/zytherion-subagent/Cargo.toml"
    ],
    "co_changed": [
-    ".gitignore",
-    ".gravitas/.repo-index.json.ghvgulkh",
     ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-c68101ced0501e80d1cee88e/contract.json",
+    ".gravitas/sessions/conversation-c68101ced0501e80d1cee88e/evidence.jsonl",
+    ".gravitas/sessions/conversation-c68101ced0501e80d1cee88e/stop_gate.log",
+    ".gitignore",
+    ".gravitas/.repo-index.json.481vss80",
+    ".gravitas/.repo-index.json.ghvgulkh",
     ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
     ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
-    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
-    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
-    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
-    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
-    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json"
    ]
   },
   "rust/crates/zytherion-subagent/tests/subagent_tests.rs": {
