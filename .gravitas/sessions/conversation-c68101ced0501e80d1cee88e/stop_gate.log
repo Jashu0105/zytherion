@@ -66,3 +66,7 @@
 {"timestamp": "2026-12-10T09:38:06.094609+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
 {"timestamp": "2026-12-10T09:38:34.246979+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
 {"timestamp": "2026-12-10T09:38:56.216686+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T09:41:33.567501+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T09:44:40.837731+00:00", "decision": "allow-unverified", "reason": "Completion gate circuit breaker: 3+ verification cycles. Terminating as UNVERIFIED, not as completion: AC1 (PENDING); AC2 (PENDING); AC3 (PENDING)"}
+{"timestamp": "2026-12-10T09:49:06.057210+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T09:51:52.940066+00:00", "decision": "continue", "reason": "Completion gate: host reports idle; reconciled uncertain native operations. Run the required validators again."}

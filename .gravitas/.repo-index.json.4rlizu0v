@@ -76,11 +76,11 @@
    "imports": [],
    "test": false,
    "fingerprint": [
-    1796239536877278306,
-    3804
+    1796886573722827441,
+    3996
    ],
-   "content_sha256": "aaca0334874e1e2d29241321ddd9c741640e248f1f9c1f6292ee5e1e5ef9f26f",
-   "line_count": 101,
+   "content_sha256": "05378d24a5a9382ddc915ccdba468fe529e8a0dcb3f91d23b294d11edcc47436",
+   "line_count": 105,
    "imported_by": [],
    "callers": [
     "frontend/forgot-password.js",
@@ -91,16 +91,16 @@
     "package.json"
    ],
    "co_changed": [
-    ".gitignore",
-    "docs/ARCHITECTURE_EVOLUTION.md",
     "frontend/account-pages.css",
-    "frontend/api.js",
     "frontend/auth-pages.css",
     "frontend/forgot-password.html",
-    "frontend/forgot-password.js",
     "frontend/index.html",
     "frontend/login.html",
-    "frontend/profile.html"
+    "frontend/profile.html",
+    "frontend/reset-password.html",
+    "frontend/script.js",
+    "frontend/settings.html",
+    "frontend/ui.js"
    ]
   },
   "frontend/profile.js": {
@@ -176,6 +176,7 @@
     "formatMarkdown",
     "openModal",
     "closeModal",
+    "initAdjustableSidebar",
     "initStaticIcons",
     "openSidebar",
     "closeSidebar",
@@ -217,11 +218,11 @@
    "imports": [],
    "test": false,
    "fingerprint": [
-    1796306329659489673,
-    107008
+    1796893592984179569,
+    109396
    ],
-   "content_sha256": "748f9364640195c646a4f0fa4ac42d2817388e87f746504d85dd7d1aceb3fb63",
-   "line_count": 2781,
+   "content_sha256": "56d84e0b6027d30570e6121204f7a91ecdb9a33902335fcbee749a62c20a0d22",
+   "line_count": 2859,
    "imported_by": [],
    "callers": [
     "frontend/dashboard.js",
@@ -244,15 +245,15 @@
    ],
    "co_changed": [
     "frontend/index.html",
+    "tests/e2e.test.js",
     "frontend/login.html",
     "frontend/settings.html",
-    "frontend/settings.js",
-    "package-lock.json",
-    "package.json",
+    "frontend/ui.js",
+    "frontend/workspace.css",
     "server.js",
-    "src/providers/modelRegistry.js",
-    "src/routes/providerRoutes.js",
-    "src/services/orgBootstrap.js"
+    "frontend/account-pages.css",
+    "frontend/auth-pages.css",
+    "frontend/dashboard.html"
    ]
   },
   "frontend/settings.js": {
@@ -364,11 +365,11 @@
    "imports": [],
    "test": false,
    "fingerprint": [
-    1796239392335130574,
-    18037
+    1796892734794507383,
+    20094
    ],
-   "content_sha256": "2cb941ae24b689548b8c2f5ef8780231d95cc71cb9ef373e70caeea24137671f",
-   "line_count": 469,
+   "content_sha256": "9386cb48dd130dd52165df3d523bb4fdf0426b2c34c79ae7f5a92414eef491b7",
+   "line_count": 485,
    "imported_by": [],
    "callers": [
     "frontend/dashboard.js",
@@ -376,23 +377,26 @@
     "frontend/profile.js",
     "frontend/reset-password.js",
     "frontend/script.js",
-    "frontend/settings.js"
+    "frontend/settings.js",
+    "tests/dashboard.test.js"
    ],
-   "tested_by": [],
+   "tested_by": [
+    "tests/dashboard.test.js"
+   ],
    "configured_by": [
     "package.json"
    ],
    "co_changed": [
-    ".gitignore",
-    "docs/ARCHITECTURE_EVOLUTION.md",
-    "frontend/account-pages.css",
-    "frontend/api.js",
-    "frontend/auth-pages.css",
-    "frontend/forgot-password.html",
-    "frontend/forgot-password.js",
     "frontend/index.html",
-    "frontend/login.html",
-    "frontend/login.js"
+    "frontend/script.js",
+    "frontend/workspace.css",
+    "tests/e2e.test.js",
+    "frontend/account-pages.css",
+    "frontend/auth-pages.css",
+    "frontend/dashboard.html",
+    "frontend/dashboard.js",
+    "frontend/forgot-password.html",
+    "frontend/login.html"
    ]
   },
   "rust/crates/zytherion-agent/src/lib.rs": {
@@ -492,10 +496,12 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
     "src/agents/defaultAgents.js",
+    "src/capabilities/plugins/publicApisCatalog.js",
     "src/capabilities/plugins/webSearch.js",
     "src/capabilities/plugins/workspaceMetrics.js",
     "src/capabilities/registry.js",
@@ -517,6 +523,7 @@
     "src/routes/providerRoutes.js",
     "src/routes/userRoutes.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -547,7 +554,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-agent/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-agent/tests/agent_tests.rs": {
    "symbols": [],
@@ -580,7 +598,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-agent/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-agent/tests/eval_parity_tests.rs": {
    "symbols": [
@@ -658,6 +687,7 @@
     "rust/crates/zytherion-web/src/pages_account.rs",
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
+    "scripts/sync-public-apis.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
     "src/agents/defaultAgents.js",
@@ -665,6 +695,7 @@
     "src/capabilities/plugins/attachmentReader.js",
     "src/capabilities/plugins/delegateSpecialist.js",
     "src/capabilities/plugins/projectContext.js",
+    "src/capabilities/plugins/publicApisCatalog.js",
     "src/capabilities/plugins/webSearch.js",
     "src/capabilities/plugins/workspaceMetrics.js",
     "src/capabilities/registry.js",
@@ -683,10 +714,12 @@
     "src/routes/conversationRoutes.js",
     "src/routes/orgRoutes.js",
     "src/routes/providerRoutes.js",
+    "src/routes/publicApisRoutes.js",
     "src/routes/usageRoutes.js",
     "src/routes/userRoutes.js",
     "src/security/auth.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
     "tests/e2e_rust_gate.test.js",
@@ -715,7 +748,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-agent/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-db/examples/atlas_diag.rs": {
    "symbols": [
@@ -755,7 +799,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-db/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-db/src/bootstrap.rs": {
    "symbols": [
@@ -783,7 +838,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-db/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-db/src/lib.rs": {
    "symbols": [
@@ -866,7 +932,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-db/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-db/tests/bson_compat_tests.rs": {
    "symbols": [
@@ -892,7 +969,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-db/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-db/tests/db_tests.rs": {
    "symbols": [],
@@ -917,7 +1005,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-db/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-kernel/src/bundle.rs": {
    "symbols": [
@@ -1002,6 +1101,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -1025,6 +1125,7 @@
     "src/routes/conversationRoutes.js",
     "src/routes/userRoutes.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -1054,7 +1155,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-kernel/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-kernel/src/context.rs": {
    "symbols": [
@@ -1171,6 +1283,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -1198,11 +1311,13 @@
     "src/routes/conversationRoutes.js",
     "src/routes/orgRoutes.js",
     "src/routes/providerRoutes.js",
+    "src/routes/publicApisRoutes.js",
     "src/routes/usageRoutes.js",
     "src/routes/userRoutes.js",
     "src/security/auth.js",
     "src/security/crypto.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -1234,7 +1349,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-kernel/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-kernel/src/error.rs": {
    "symbols": [
@@ -1267,7 +1393,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-kernel/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-kernel/src/events.rs": {
    "symbols": [
@@ -1360,6 +1497,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -1383,6 +1521,7 @@
     "src/routes/conversationRoutes.js",
     "src/routes/userRoutes.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -1412,7 +1551,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-kernel/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-kernel/src/fiber.rs": {
    "symbols": [
@@ -1504,6 +1654,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -1512,6 +1663,7 @@
     "src/capabilities/plugins/attachmentReader.js",
     "src/capabilities/plugins/delegateSpecialist.js",
     "src/capabilities/plugins/projectContext.js",
+    "src/capabilities/plugins/publicApisCatalog.js",
     "src/capabilities/plugins/webSearch.js",
     "src/capabilities/plugins/workspaceMetrics.js",
     "src/capabilities/registry.js",
@@ -1536,6 +1688,7 @@
     "src/routes/userRoutes.js",
     "src/security/auth.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -1568,7 +1721,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-kernel/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-kernel/src/lib.rs": {
    "symbols": [],
@@ -1588,7 +1752,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-kernel/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-kernel/src/plugin.rs": {
    "symbols": [
@@ -1627,7 +1802,6 @@
    "callers": [
     "frontend/api.js",
     "frontend/dashboard.js",
-    "frontend/login.js",
     "frontend/profile.js",
     "frontend/reset-password.js",
     "frontend/script.js",
@@ -1680,12 +1854,14 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
     "src/agents/defaultAgents.js",
     "src/agents/tools.js",
     "src/capabilities/plugins/delegateSpecialist.js",
+    "src/capabilities/plugins/publicApisCatalog.js",
     "src/capabilities/plugins/webSearch.js",
     "src/capabilities/registry.js",
     "src/capabilities/toolPipeline.js",
@@ -1708,12 +1884,14 @@
     "src/routes/conversationRoutes.js",
     "src/routes/orgRoutes.js",
     "src/routes/providerRoutes.js",
+    "src/routes/publicApisRoutes.js",
     "src/routes/usageRoutes.js",
     "src/routes/userRoutes.js",
     "src/security/auth.js",
     "src/security/crypto.js",
     "src/services/credentialMigration.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -1743,7 +1921,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-kernel/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-kernel/tests/kernel_tests.rs": {
    "symbols": [
@@ -1780,7 +1969,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-kernel/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-llm/src/adapters.rs": {
    "symbols": [
@@ -1879,10 +2079,12 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
     "src/agents/defaultAgents.js",
+    "src/capabilities/plugins/publicApisCatalog.js",
     "src/capabilities/plugins/webSearch.js",
     "src/capabilities/plugins/workspaceMetrics.js",
     "src/capabilities/registry.js",
@@ -1907,6 +2109,7 @@
     "src/routes/providerRoutes.js",
     "src/routes/userRoutes.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -1937,7 +2140,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-llm/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-llm/src/assembler.rs": {
    "symbols": [
@@ -2016,6 +2230,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -2041,6 +2256,7 @@
     "src/routes/userRoutes.js",
     "src/security/passwordPolicy.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -2070,7 +2286,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-llm/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-llm/src/catalog.rs": {
    "symbols": [
@@ -2110,7 +2337,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-llm/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-llm/src/error.rs": {
    "symbols": [
@@ -2190,6 +2428,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -2213,6 +2452,7 @@
     "src/routes/conversationRoutes.js",
     "src/routes/userRoutes.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -2242,7 +2482,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-llm/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-llm/src/lib.rs": {
    "symbols": [],
@@ -2262,7 +2513,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-llm/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-llm/src/runtime.rs": {
    "symbols": [
@@ -2353,6 +2615,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -2377,6 +2640,7 @@
     "src/routes/userRoutes.js",
     "src/security/auth.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "src/utils/email.js",
     "tests/dashboard.test.js",
@@ -2407,7 +2671,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-llm/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-llm/src/types.rs": {
    "symbols": [
@@ -2458,7 +2733,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-llm/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-llm/tests/llm_tests.rs": {
    "symbols": [
@@ -2488,7 +2774,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-llm/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-platform/src/lib.rs": {
    "symbols": [
@@ -2579,6 +2876,7 @@
     "scripts/migrate-local-to-mongo.js",
     "src/agents/agentExecutor.js",
     "src/agents/defaultAgents.js",
+    "src/capabilities/plugins/publicApisCatalog.js",
     "src/capabilities/plugins/workspaceMetrics.js",
     "src/capabilities/toolPipeline.js",
     "src/config/env.js",
@@ -2595,6 +2893,7 @@
     "src/routes/providerRoutes.js",
     "src/security/crypto.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
     "tests/e2e_rust_gate.test.js",
@@ -2619,7 +2918,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-platform/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-platform/tests/platform_tests.rs": {
    "symbols": [],
@@ -2644,7 +2954,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-platform/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-prompt/src/lib.rs": {
    "symbols": [
@@ -2736,6 +3057,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -2759,6 +3081,7 @@
     "src/routes/conversationRoutes.js",
     "src/routes/userRoutes.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -2788,7 +3111,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-prompt/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-prompt/tests/prompt_tests.rs": {
    "symbols": [],
@@ -2814,7 +3148,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-prompt/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-security/src/lib.rs": {
    "symbols": [
@@ -2899,7 +3244,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-security/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-security/tests/security_tests.rs": {
    "symbols": [
@@ -2931,7 +3287,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-security/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-server/src/lib.rs": {
    "symbols": [
@@ -2964,7 +3331,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-server/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-server/src/main.rs": {
    "symbols": [
@@ -3005,7 +3383,18 @@
     "rust/Cargo.toml",
     "rust/crates/zytherion-server/Cargo.toml"
    ],
-   "co_changed": []
+   "co_changed": [
+    ".gitignore",
+    ".gravitas/.repo-index.json.ghvgulkh",
+    ".gravitas/repo-index.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.evidence.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/.state.lock",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/contract.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/coverage.json",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/evidence.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/failures.jsonl",
+    ".gravitas/sessions/conversation-4c708bc4dd2da641714ea5bb/state.json"
+   ]
   },
   "rust/crates/zytherion-server/src/middleware.rs": {
    "symbols": [
@@ -3051,644 +3440,4 @@
     "rust/crates/zytherion-db/src/lib.rs",
     "rust/crates/zytherion-db/tests/bson_compat_tests.rs",
     "rust/crates/zytherion-db/tests/db_tests.rs",
-    "rust/crates/zytherion-kernel/src/bundle.rs",
-    "rust/crates/zytherion-kernel/src/context.rs",
-    "rust/crates/zytherion-kernel/src/events.rs",
-    "rust/crates/zytherion-kernel/src/fiber.rs",
-    "rust/crates/zytherion-kernel/src/plugin.rs",
-    "rust/crates/zytherion-kernel/tests/kernel_tests.rs",
-    "rust/crates/zytherion-llm/src/adapters.rs",
-    "rust/crates/zytherion-llm/src/assembler.rs",
-    "rust/crates/zytherion-llm/src/error.rs",
-    "rust/crates/zytherion-llm/src/runtime.rs",
-    "rust/crates/zytherion-llm/tests/llm_tests.rs",
-    "rust/crates/zytherion-platform/src/lib.rs",
-    "rust/crates/zytherion-platform/tests/platform_tests.rs",
-    "rust/crates/zytherion-prompt/src/lib.rs",
-    "rust/crates/zytherion-prompt/tests/prompt_tests.rs",
-    "rust/crates/zytherion-security/src/lib.rs",
-    "rust/crates/zytherion-security/tests/security_tests.rs",
-    "rust/crates/zytherion-server/src/lib.rs",
-    "rust/crates/zytherion-server/src/main.rs",
-    "rust/crates/zytherion-server/src/routes_auth.rs",
-    "rust/crates/zytherion-server/src/routes_chat.rs",
-    "rust/crates/zytherion-server/src/routes_workspace.rs",
-    "rust/crates/zytherion-server/src/state.rs",
-    "rust/crates/zytherion-server/tests/server_tests.rs",
-    "rust/crates/zytherion-session/src/persistence.rs",
-    "rust/crates/zytherion-session/src/repair.rs",
-    "rust/crates/zytherion-session/src/store.rs",
-    "rust/crates/zytherion-session/src/surface.rs",
-    "rust/crates/zytherion-session/src/types.rs",
-    "rust/crates/zytherion-session/tests/session_tests.rs",
-    "rust/crates/zytherion-subagent/src/lib.rs",
-    "rust/crates/zytherion-subagent/tests/subagent_tests.rs",
-    "rust/crates/zytherion-tools/src/builtin.rs",
-    "rust/crates/zytherion-tools/src/lib.rs",
-    "rust/crates/zytherion-tools/tests/tools_tests.rs",
-    "rust/crates/zytherion-web/src/api.rs",
-    "rust/crates/zytherion-web/src/pages_account.rs",
-    "rust/crates/zytherion-web/src/pages_auth.rs",
-    "rust/crates/zytherion-web/src/pages_workspace.rs",
-    "scripts/migrate-local-to-mongo.js",
-    "server.js",
-    "src/agents/agentExecutor.js",
-    "src/agents/contextCompactor.js",
-    "src/agents/defaultAgents.js",
-    "src/capabilities/plugins/webSearch.js",
-    "src/capabilities/registry.js",
-    "src/capabilities/toolPipeline.js",
-    "src/config/env.js",
-    "src/db/database.js",
-    "src/db/schemas.js",
-    "src/providers/adapters/anthropicAdapter.js",
-    "src/providers/adapters/geminiAdapter.js",
-    "src/providers/adapters/openAICompatibleHelper.js",
-    "src/providers/baseAdapter.js",
-    "src/providers/inferenceService.js",
-    "src/providers/modelRegistry.js",
-    "src/providers/providerRegistry.js",
-    "src/routes/agentRoutes.js",
-    "src/routes/authRoutes.js",
-    "src/routes/chatRoutes.js",
-    "src/routes/conversationRoutes.js",
-    "src/routes/providerRoutes.js",
-    "src/routes/userRoutes.js",
-    "src/services/orgBootstrap.js",
-    "src/services/usageService.js",
-    "tests/dashboard.test.js",
-    "tests/e2e.test.js",
-    "tests/e2e_rust_gate.test.js",
-    "tests/evals/runEvals.js"
-   ],
-   "tested_by": [
-    "rust/crates/zytherion-agent/tests/agent_tests.rs",
-    "rust/crates/zytherion-agent/tests/eval_parity_tests.rs",
-    "rust/crates/zytherion-db/tests/bson_compat_tests.rs",
-    "rust/crates/zytherion-db/tests/db_tests.rs",
-    "rust/crates/zytherion-kernel/tests/kernel_tests.rs",
-    "rust/crates/zytherion-llm/tests/llm_tests.rs",
-    "rust/crates/zytherion-platform/tests/platform_tests.rs",
-    "rust/crates/zytherion-prompt/tests/prompt_tests.rs",
-    "rust/crates/zytherion-security/tests/security_tests.rs",
-    "rust/crates/zytherion-server/tests/server_tests.rs",
-    "rust/crates/zytherion-session/tests/session_tests.rs",
-    "rust/crates/zytherion-subagent/tests/subagent_tests.rs",
-    "rust/crates/zytherion-tools/tests/tools_tests.rs",
-    "tests/dashboard.test.js",
-    "tests/e2e.test.js",
-    "tests/e2e_rust_gate.test.js",
-    "tests/evals/runEvals.js"
-   ],
-   "configured_by": [
-    "package.json",
-    "rust/Cargo.toml",
-    "rust/crates/zytherion-server/Cargo.toml"
-   ],
-   "co_changed": []
-  },
-  "rust/crates/zytherion-server/src/routes_auth.rs": {
-   "symbols": [
-    "UserSettingsUpdateDto"
-   ],
-   "imports": [
-    "axum::",
-    "chrono::",
-    "serde::Deserialize",
-    "serde_json::",
-    "uuid::Uuid",
-    "zytherion_db::bootstrap::provision_user_workspace",
-    "zytherion_security::",
-    "crate::middleware::",
-    "crate::state::AppState"
-   ],
-   "test": false,
-   "fingerprint": [
-    1796841865576777522,
-    27082
-   ],
-   "content_sha256": "f7e81ff68113209740fc4180d49a4e5ddc0674d755d094f473fc1f61cc19e70f",
-   "line_count": 703,
-   "imported_by": [],
-   "callers": [],
-   "tested_by": [],
-   "configured_by": [
-    "package.json",
-    "rust/Cargo.toml",
-    "rust/crates/zytherion-server/Cargo.toml"
-   ],
-   "co_changed": []
-  },
-  "rust/crates/zytherion-server/src/routes_chat.rs": {
-   "symbols": [
-    "with_id_alias",
-    "agent_spec_from_doc",
-    "api_err_with_code"
-   ],
-   "imports": [
-    "std::collections::",
-    "std::convert::Infallible",
-    "std::time::Instant",
-    "axum::",
-    "chrono::Utc",
-    "futures::stream::Stream",
-    "serde_json::",
-    "tokio::sync::mpsc",
-    "tokio_stream::wrappers::ReceiverStream",
-    "tokio_util::sync::CancellationToken",
-    "zytherion_agent::",
-    "zytherion_db::QueryOptions",
-    "zytherion_llm::",
-    "zytherion_prompt::SystemPromptService",
-    "zytherion_security::",
-    "zytherion_session::",
-    "zytherion_tools::",
-    "crate::middleware::",
-    "crate::state::AppState"
-   ],
-   "test": false,
-   "fingerprint": [
-    1796843113364284262,
-    30600
-   ],
-   "content_sha256": "e59787a4e1eb59ab1ed37a554f4f6e96119acbc4364448b93308590949e6e417",
-   "line_count": 821,
-   "imported_by": [],
-   "callers": [
-    "rust/crates/zytherion-server/src/routes_workspace.rs"
-   ],
-   "tested_by": [],
-   "configured_by": [
-    "package.json",
-    "rust/Cargo.toml",
-    "rust/crates/zytherion-server/Cargo.toml"
-   ],
-   "co_changed": []
-  },
-  "rust/crates/zytherion-server/src/routes_workspace.rs": {
-   "symbols": [
-    "with_id_alias",
-    "with_id_aliases",
-    "mask_api_key_preview",
-    "OrgSettingsUpdateDto",
-    "ProjectUpdateDto",
-    "can_mutate_project",
-    "resolve_provider_key_material",
-    "sanitize_provider_doc",
-    "ProviderUpdateDto",
-    "validate_tool_permissions_obj",
-    "AgentUpdateDto",
-    "ConversationPatchDto"
-   ],
-   "imports": [
-    "std::collections::",
-    "std::time::Duration",
-    "axum::",
-    "chrono::Utc",
-    "serde::Deserialize",
-    "serde_json::",
-    "zytherion_db::QueryOptions",
-    "zytherion_security::",
-    "crate::middleware::",
-    "crate::state::AppState"
-   ],
-   "test": false,
-   "fingerprint": [
-    1796842421263728323,
-    70675
-   ],
-   "content_sha256": "66f61893190716e50d9eabdc826576bece89afda39601dbffa0e4b100ba91a4b",
-   "line_count": 1873,
-   "imported_by": [],
-   "callers": [
-    "rust/crates/zytherion-server/src/routes_chat.rs"
-   ],
-   "tested_by": [],
-   "configured_by": [
-    "package.json",
-    "rust/Cargo.toml",
-    "rust/crates/zytherion-server/Cargo.toml"
-   ],
-   "co_changed": []
-  },
-  "rust/crates/zytherion-server/src/state.rs": {
-   "symbols": [
-    "AppState",
-    "build"
-   ],
-   "imports": [
-    "std::sync::Arc",
-    "std::time::Duration",
-    "zytherion_agent::ReactLoopDriver",
-    "zytherion_db::Database",
-    "zytherion_kernel::Context",
-    "zytherion_llm::LlmRuntime",
-    "zytherion_prompt::SystemPromptService",
-    "zytherion_security::RuntimeConfig",
-    "zytherion_session::SessionStore",
-    "zytherion_tools::builtin::register_builtin_capabilities",
-    "zytherion_tools::ToolRegistry",
-    "crate::middleware::RateLimiter"
-   ],
-   "test": false,
-   "fingerprint": [
-    1796624797769241740,
-    2351
-   ],
-   "content_sha256": "c60e0492de8158b59651ebe4ac3a4f7d0aa368964a3010fab7a2010eccea539e",
-   "line_count": 73,
-   "imported_by": [],
-   "callers": [
-    "rust/crates/zytherion-llm/src/adapters.rs",
-    "rust/crates/zytherion-server/src/lib.rs",
-    "rust/crates/zytherion-server/src/main.rs",
-    "rust/crates/zytherion-server/src/middleware.rs",
-    "rust/crates/zytherion-server/src/routes_auth.rs",
-    "rust/crates/zytherion-server/src/routes_chat.rs",
-    "rust/crates/zytherion-server/src/routes_workspace.rs",
-    "rust/crates/zytherion-server/tests/server_tests.rs",
-    "rust/crates/zytherion-web/src/api.rs"
-   ],
-   "tested_by": [
-    "rust/crates/zytherion-server/tests/server_tests.rs"
-   ],
-   "configured_by": [
-    "package.json",
-    "rust/Cargo.toml",
-    "rust/crates/zytherion-server/Cargo.toml"
-   ],
-   "co_changed": []
-  },
-  "rust/crates/zytherion-server/tests/server_tests.rs": {
-   "symbols": [],
-   "imports": [
-    "std::sync::Arc",
-    "base64::Engine",
-    "reqwest::Client",
-    "serde_json::",
-    "tokio::net::TcpListener",
-    "zytherion_db::Database",
-    "zytherion_llm::",
-    "zytherion_security::RuntimeConfig",
-    "zytherion_server::create_router",
-    "zytherion_server::state::AppState",
-    "std::time::Duration",
-    "zytherion_security::generate_email_verification_token",
-    "zytherion_server::middleware::RateLimiter"
-   ],
-   "test": true,
-   "fingerprint": [
-    1796625253133826056,
-    11525
-   ],
-   "content_sha256": "2ec57ec159a17bfaa2023c93db866067c667212ef53de8387f0bf26b75744360",
-   "line_count": 350,
-   "imported_by": [],
-   "callers": [],
-   "tested_by": [],
-   "configured_by": [
-    "package.json",
-    "rust/Cargo.toml",
-    "rust/crates/zytherion-server/Cargo.toml"
-   ],
-   "co_changed": []
-  },
-  "rust/crates/zytherion-session/src/error.rs": {
-   "symbols": [
-    "SessionError"
-   ],
-   "imports": [
-    "thiserror::Error"
-   ],
-   "test": false,
-   "fingerprint": [
-    1796312017511927028,
-    1125
-   ],
-   "content_sha256": "5d6c4302bf75ae9b83daf36c82f4f6e7564beb4f6f576a776e316185d3a6aa46",
-   "line_count": 40,
-   "imported_by": [],
-   "callers": [
-    "rust/crates/zytherion-agent/src/lib.rs",
-    "rust/crates/zytherion-session/src/lib.rs",
-    "rust/crates/zytherion-session/src/persistence.rs",
-    "rust/crates/zytherion-session/src/store.rs",
-    "rust/crates/zytherion-session/src/surface.rs",
-    "rust/crates/zytherion-session/tests/session_tests.rs"
-   ],
-   "tested_by": [
-    "rust/crates/zytherion-session/tests/session_tests.rs"
-   ],
-   "configured_by": [
-    "package.json",
-    "rust/Cargo.toml",
-    "rust/crates/zytherion-session/Cargo.toml"
-   ],
-   "co_changed": []
-  },
-  "rust/crates/zytherion-session/src/lib.rs": {
-   "symbols": [],
-   "imports": [],
-   "test": false,
-   "fingerprint": [
-    1796312073573476347,
-    1153
-   ],
-   "content_sha256": "b218323750ce3c49d468f6cd1b05bbe5be4159087280a5b763fdf2b22bfe692e",
-   "line_count": 23,
-   "imported_by": [],
-   "callers": [],
-   "tested_by": [],
-   "configured_by": [
-    "package.json",
-    "rust/Cargo.toml",
-    "rust/crates/zytherion-session/Cargo.toml"
-   ],
-   "co_changed": []
-  },
-  "rust/crates/zytherion-session/src/persistence.rs": {
-   "symbols": [
-    "LoadedSessionArtifact",
-    "SessionPersistence",
-    "JsonlSessionPersistence",
-    "new",
-    "session_file",
-    "parse_and_migrate_jsonl",
-    "migrate_v0_to_v1",
-    "migrate_v1_to_v2",
-    "migrate_v2_to_v3",
-    "migrate_v3_to_v4"
-   ],
-   "imports": [
-    "std::path::",
-    "async_trait::async_trait",
-    "serde_json::",
-    "crate::error::SessionError",
-    "crate::types::"
-   ],
-   "test": false,
-   "fingerprint": [
-    1796312070626838277,
-    8915
-   ],
-   "content_sha256": "fc690ef88c6ae10eb9e392de3f2920649bb8c0f0ff3a9a60727601ba9e42cfd9",
-   "line_count": 247,
-   "imported_by": [],
-   "callers": [
-    "frontend/api.js",
-    "frontend/dashboard.js",
-    "frontend/profile.js",
-    "frontend/reset-password.js",
-    "frontend/script.js",
-    "frontend/settings.js",
-    "frontend/ui.js",
-    "rust/crates/zytherion-agent/src/lib.rs",
-    "rust/crates/zytherion-agent/tests/agent_tests.rs",
-    "rust/crates/zytherion-agent/tests/eval_parity_tests.rs",
-    "rust/crates/zytherion-db/examples/atlas_diag.rs",
-    "rust/crates/zytherion-db/src/lib.rs",
-    "rust/crates/zytherion-db/tests/bson_compat_tests.rs",
-    "rust/crates/zytherion-kernel/src/bundle.rs",
-    "rust/crates/zytherion-kernel/src/context.rs",
-    "rust/crates/zytherion-kernel/src/events.rs",
-    "rust/crates/zytherion-kernel/src/fiber.rs",
-    "rust/crates/zytherion-kernel/src/plugin.rs",
-    "rust/crates/zytherion-kernel/tests/kernel_tests.rs",
-    "rust/crates/zytherion-llm/src/adapters.rs",
-    "rust/crates/zytherion-llm/src/assembler.rs",
-    "rust/crates/zytherion-llm/src/error.rs",
-    "rust/crates/zytherion-llm/src/runtime.rs",
-    "rust/crates/zytherion-llm/tests/llm_tests.rs",
-    "rust/crates/zytherion-platform/src/lib.rs",
-    "rust/crates/zytherion-platform/tests/platform_tests.rs",
-    "rust/crates/zytherion-prompt/src/lib.rs",
-    "rust/crates/zytherion-prompt/tests/prompt_tests.rs",
-    "rust/crates/zytherion-security/src/lib.rs",
-    "rust/crates/zytherion-security/tests/security_tests.rs",
-    "rust/crates/zytherion-server/src/lib.rs",
-    "rust/crates/zytherion-server/src/main.rs",
-    "rust/crates/zytherion-server/src/middleware.rs",
-    "rust/crates/zytherion-server/src/routes_auth.rs",
-    "rust/crates/zytherion-server/src/routes_chat.rs",
-    "rust/crates/zytherion-server/src/routes_workspace.rs",
-    "rust/crates/zytherion-server/src/state.rs",
-    "rust/crates/zytherion-server/tests/server_tests.rs",
-    "rust/crates/zytherion-session/src/lib.rs",
-    "rust/crates/zytherion-session/src/repair.rs",
-    "rust/crates/zytherion-session/src/store.rs",
-    "rust/crates/zytherion-session/src/surface.rs",
-    "rust/crates/zytherion-session/src/types.rs",
-    "rust/crates/zytherion-session/tests/session_tests.rs",
-    "rust/crates/zytherion-subagent/src/lib.rs",
-    "rust/crates/zytherion-subagent/tests/subagent_tests.rs",
-    "rust/crates/zytherion-tools/src/builtin.rs",
-    "rust/crates/zytherion-tools/src/lib.rs",
-    "rust/crates/zytherion-tools/tests/tools_tests.rs",
-    "rust/crates/zytherion-web/src/api.rs",
-    "rust/crates/zytherion-web/src/pages_account.rs",
-    "rust/crates/zytherion-web/src/pages_auth.rs",
-    "rust/crates/zytherion-web/src/pages_workspace.rs",
-    "scripts/migrate-local-to-mongo.js",
-    "server.js",
-    "src/agents/agentExecutor.js",
-    "src/agents/contextCompactor.js",
-    "src/agents/defaultAgents.js",
-    "src/capabilities/plugins/webSearch.js",
-    "src/capabilities/registry.js",
-    "src/capabilities/toolPipeline.js",
-    "src/config/env.js",
-    "src/db/database.js",
-    "src/db/schemas.js",
-    "src/providers/adapters/anthropicAdapter.js",
-    "src/providers/adapters/geminiAdapter.js",
-    "src/providers/adapters/openAICompatibleHelper.js",
-    "src/providers/baseAdapter.js",
-    "src/providers/inferenceService.js",
-    "src/providers/modelRegistry.js",
-    "src/providers/providerRegistry.js",
-    "src/routes/agentRoutes.js",
-    "src/routes/authRoutes.js",
-    "src/routes/chatRoutes.js",
-    "src/routes/conversationRoutes.js",
-    "src/routes/userRoutes.js",
-    "src/services/orgBootstrap.js",
-    "src/services/usageService.js",
-    "tests/dashboard.test.js",
-    "tests/e2e.test.js",
-    "tests/e2e_rust_gate.test.js",
-    "tests/evals/runEvals.js"
-   ],
-   "tested_by": [
-    "rust/crates/zytherion-agent/tests/agent_tests.rs",
-    "rust/crates/zytherion-agent/tests/eval_parity_tests.rs",
-    "rust/crates/zytherion-db/tests/bson_compat_tests.rs",
-    "rust/crates/zytherion-kernel/tests/kernel_tests.rs",
-    "rust/crates/zytherion-llm/tests/llm_tests.rs",
-    "rust/crates/zytherion-platform/tests/platform_tests.rs",
-    "rust/crates/zytherion-prompt/tests/prompt_tests.rs",
-    "rust/crates/zytherion-security/tests/security_tests.rs",
-    "rust/crates/zytherion-server/tests/server_tests.rs",
-    "rust/crates/zytherion-session/tests/session_tests.rs",
-    "rust/crates/zytherion-subagent/tests/subagent_tests.rs",
-    "rust/crates/zytherion-tools/tests/tools_tests.rs",
-    "tests/dashboard.test.js",
-    "tests/e2e.test.js",
-    "tests/e2e_rust_gate.test.js",
-    "tests/evals/runEvals.js"
-   ],
-   "configured_by": [
-    "package.json",
-    "rust/Cargo.toml",
-    "rust/crates/zytherion-session/Cargo.toml"
-   ],
-   "co_changed": []
-  },
-  "rust/crates/zytherion-session/src/repair.rs": {
-   "symbols": [
-    "OpenTurnCloseCause",
-    "as_str",
-    "PendingToolCall",
-    "ToolCallRecovery",
-    "new",
-    "observe",
-    "results",
-    "open_turn_closers",
-    "interrupted_turn_closers",
-    "build_fork_seed"
-   ],
-   "imports": [
-    "std::collections::BTreeMap",
-    "serde_json::json",
-    "crate::types::"
-   ],
-   "test": false,
-   "fingerprint": [
-    1796312041941598070,
-    10045
-   ],
-   "content_sha256": "592333b17157587690898238ffffe7b0281aca77268d8cde0a37b854084ea88a",
-   "line_count": 265,
-   "imported_by": [],
-   "callers": [
-    "frontend/api.js",
-    "frontend/dashboard.js",
-    "frontend/profile.js",
-    "frontend/reset-password.js",
-    "frontend/script.js",
-    "frontend/settings.js",
-    "frontend/ui.js",
-    "rust/crates/zytherion-agent/src/lib.rs",
-    "rust/crates/zytherion-agent/tests/agent_tests.rs",
-    "rust/crates/zytherion-agent/tests/eval_parity_tests.rs",
-    "rust/crates/zytherion-db/examples/atlas_diag.rs",
-    "rust/crates/zytherion-db/src/bootstrap.rs",
-    "rust/crates/zytherion-db/src/lib.rs",
-    "rust/crates/zytherion-db/tests/bson_compat_tests.rs",
-    "rust/crates/zytherion-kernel/src/bundle.rs",
-    "rust/crates/zytherion-kernel/src/context.rs",
-    "rust/crates/zytherion-kernel/src/events.rs",
-    "rust/crates/zytherion-kernel/src/fiber.rs",
-    "rust/crates/zytherion-kernel/src/plugin.rs",
-    "rust/crates/zytherion-kernel/tests/kernel_tests.rs",
-    "rust/crates/zytherion-llm/src/adapters.rs",
-    "rust/crates/zytherion-llm/src/assembler.rs",
-    "rust/crates/zytherion-llm/src/catalog.rs",
-    "rust/crates/zytherion-llm/src/error.rs",
-    "rust/crates/zytherion-llm/src/runtime.rs",
-    "rust/crates/zytherion-llm/tests/llm_tests.rs",
-    "rust/crates/zytherion-platform/src/lib.rs",
-    "rust/crates/zytherion-platform/tests/platform_tests.rs",
-    "rust/crates/zytherion-prompt/src/lib.rs",
-    "rust/crates/zytherion-prompt/tests/prompt_tests.rs",
-    "rust/crates/zytherion-security/src/lib.rs",
-    "rust/crates/zytherion-security/tests/security_tests.rs",
-    "rust/crates/zytherion-server/src/lib.rs",
-    "rust/crates/zytherion-server/src/main.rs",
-    "rust/crates/zytherion-server/src/middleware.rs",
-    "rust/crates/zytherion-server/src/routes_auth.rs",
-    "rust/crates/zytherion-server/src/routes_chat.rs",
-    "rust/crates/zytherion-server/src/routes_workspace.rs",
-    "rust/crates/zytherion-server/src/state.rs",
-    "rust/crates/zytherion-server/tests/server_tests.rs",
-    "rust/crates/zytherion-session/src/lib.rs",
-    "rust/crates/zytherion-session/src/persistence.rs",
-    "rust/crates/zytherion-session/src/store.rs",
-    "rust/crates/zytherion-session/src/surface.rs",
-    "rust/crates/zytherion-session/src/types.rs",
-    "rust/crates/zytherion-session/tests/session_tests.rs",
-    "rust/crates/zytherion-subagent/src/lib.rs",
-    "rust/crates/zytherion-subagent/tests/subagent_tests.rs",
-    "rust/crates/zytherion-tools/src/builtin.rs",
-    "rust/crates/zytherion-tools/src/lib.rs",
-    "rust/crates/zytherion-tools/tests/tools_tests.rs",
-    "rust/crates/zytherion-web/src/api.rs",
-    "rust/crates/zytherion-web/src/main.rs",
-    "rust/crates/zytherion-web/src/pages_account.rs",
-    "rust/crates/zytherion-web/src/pages_auth.rs",
-    "rust/crates/zytherion-web/src/pages_workspace.rs",
-    "scripts/migrate-local-to-mongo.js",
-    "server.js",
-    "src/agents/agentExecutor.js",
-    "src/agents/contextCompactor.js",
-    "src/agents/defaultAgents.js",
-    "src/capabilities/plugins/webSearch.js",
-    "src/capabilities/registry.js",
-    "src/capabilities/toolPipeline.js",
-    "src/config/env.js",
-    "src/db/database.js",
-    "src/db/schemas.js",
-    "src/providers/adapters/anthropicAdapter.js",
-    "src/providers/adapters/geminiAdapter.js",
-    "src/providers/adapters/openAICompatibleHelper.js",
-    "src/providers/baseAdapter.js",
-    "src/providers/inferenceService.js",
-    "src/providers/modelRegistry.js",
-    "src/providers/providerRegistry.js",
-    "src/routes/agentRoutes.js",
-    "src/routes/authRoutes.js",
-    "src/routes/chatRoutes.js",
-    "src/routes/conversationRoutes.js",
-    "src/routes/userRoutes.js",
-    "src/services/orgBootstrap.js",
-    "src/services/usageService.js",
-    "tests/dashboard.test.js",
-    "tests/e2e.test.js",
-    "tests/e2e_rust_gate.test.js",
-    "tests/evals/fixtures.js",
-    "tests/evals/runEvals.js"
-   ],
-   "tested_by": [
-    "rust/crates/zytherion-agent/tests/agent_tests.rs",
-    "rust/crates/zytherion-agent/tests/eval_parity_tests.rs",
-    "rust/crates/zytherion-db/tests/bson_compat_tests.rs",
-    "rust/crates/zytherion-kernel/tests/kernel_tests.rs",
-    "rust/crates/zytherion-llm/tests/llm_tests.rs",
-    "rust/crates/zytherion-platform/tests/platform_tests.rs",
-    "rust/crates/zytherion-prompt/tests/prompt_tests.rs",
-    "rust/crates/zytherion-security/tests/security_tests.rs",
-    "rust/crates/zytherion-server/tests/server_tests.rs",
-    "rust/crates/zytherion-session/tests/session_tests.rs",
-    "rust/crates/zytherion-subagent/tests/subagent_tests.rs",
-    "rust/crates/zytherion-tools/tests/tools_tests.rs",
-    "tests/dashboard.test.js",
-    "tests/e2e.test.js",
-    "tests/e2e_rust_gate.test.js",
-    "tests/evals/fixtures.js",
-    "tests/evals/runEvals.js"
-   ],
-   "configured_by": [
-    "package.json",
-    "rust/Cargo.toml",
-    "rust/crates/zytherion-session/Cargo.toml"
-   ],
-   "co_changed": []
-  },
-  "rust/crates/zytherion-session/src/store.rs": {
-   "symbols": [
-    "TurnBoundaryState",
-    "SessionProjections",
-    "SessionInner",
-    "Session",
-    "new",
-    "id",
-    "header"
+    "rust/crates/zytherion-kernel/src/bundle.rs"
