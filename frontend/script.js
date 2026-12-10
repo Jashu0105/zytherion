@@ -167,12 +167,91 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   initStaticIcons();
+  initAdjustableSidebar();
   bindEvents();
   await bootstrapWorkspace();
 });
 
+function initAdjustableSidebar() {
+  const sidebar = dom.sidebar;
+  const resizer = document.getElementById("sidebarResizer");
+  const toggleBtn = document.getElementById("toggleSidebarDesktopBtn");
+  if (!sidebar) return;
+
+  const WIDTH_KEY = "zytherion_sidebar_width";
+  const COLLAPSE_KEY = "zytherion_sidebar_collapsed";
+  const MIN_W = 200;
+  const MAX_W = 440;
+  const DEFAULT_W = 264;
+
+  const applyWidth = (px, persist = false) => {
+    const clamped = Math.min(Math.max(Math.round(px), MIN_W), MAX_W);
+    document.documentElement.style.setProperty("--sidebar-width", `${clamped}px`);
+    if (resizer) resizer.setAttribute("aria-valuenow", String(clamped));
+    if (persist) localStorage.setItem(WIDTH_KEY, String(clamped));
+  };
+
+  const applyCollapsed = (collapsed, persist = false) => {
+    sidebar.classList.toggle("is-collapsed", Boolean(collapsed));
+    if (toggleBtn) toggleBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    if (persist) localStorage.setItem(COLLAPSE_KEY, collapsed ? "1" : "0");
+  };
+
+  const savedWidth = Number(localStorage.getItem(WIDTH_KEY));
+  if (Number.isFinite(savedWidth) && savedWidth >= MIN_W && savedWidth <= MAX_W) {
+    applyWidth(savedWidth, false);
+  }
+  if (localStorage.getItem(COLLAPSE_KEY) === "1" && window.innerWidth > 820) {
+    applyCollapsed(true, false);
+  }
+
+  toggleBtn?.addEventListener("click", () => {
+    const next = !sidebar.classList.contains("is-collapsed");
+    applyCollapsed(next, true);
+  });
+
+  if (resizer) {
+    let dragging = false;
+    const onMove = (ev) => {
+      if (!dragging) return;
+      const clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+      applyWidth(clientX, false);
+    };
+    const onUp = () => {
+      if (!dragging) return;
+      dragging = false;
+      sidebar.classList.remove("is-resizing");
+      resizer.classList.remove("is-dragging");
+      document.removeEventListener("mousemove", onMove);
+      document.removeEventListener("mouseup", onUp);
+      const current = parseInt(getComputedStyle(sidebar).width, 10) || DEFAULT_W;
+      applyWidth(current, true);
+    };
+    resizer.addEventListener("mousedown", (ev) => {
+      if (window.innerWidth <= 820 || sidebar.classList.contains("is-collapsed")) return;
+      ev.preventDefault();
+      dragging = true;
+      sidebar.classList.add("is-resizing");
+      resizer.classList.add("is-dragging");
+      document.addEventListener("mousemove", onMove);
+      document.addEventListener("mouseup", onUp);
+    });
+    resizer.addEventListener("dblclick", () => applyWidth(DEFAULT_W, true));
+    resizer.addEventListener("keydown", (ev) => {
+      const current = parseInt(getComputedStyle(sidebar).width, 10) || DEFAULT_W;
+      if (ev.key === "ArrowLeft") {
+        ev.preventDefault();
+        applyWidth(current - 16, true);
+      } else if (ev.key === "ArrowRight") {
+        ev.preventDefault();
+        applyWidth(current + 16, true);
+      }
+    });
+  }
+}
+
 function initStaticIcons() {
-  ["sidebarSearchIcon", "modelSearchIcon", "agentSearchIcon", "promptSearchIcon"].forEach((id) => {
+  ["sidebarSearchIcon", "modelSearchIcon", "agentSearchIcon"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.innerHTML = UI.iconSvg("search", 14);
   });
@@ -285,7 +364,7 @@ function bindEvents() {
   dom.userInput.addEventListener("input", () => {
     dom.userInput.style.height = "auto";
     dom.userInput.style.height = Math.min(dom.userInput.scrollHeight, 220) + "px";
-    dom.charCount.textContent = `${dom.userInput.value.length}/12000`;
+    if (dom.charCount) dom.charCount.textContent = `${dom.userInput.value.length}/12000`;
   });
 
   dom.userInput.addEventListener("paste", (e) => {
@@ -313,7 +392,7 @@ function bindEvents() {
     }
   });
 
-  document.getElementById("attachFileBtn").addEventListener("click", () => dom.fileInput.click());
+  document.getElementById("attachFileBtn")?.addEventListener("click", () => dom.fileInput.click());
   dom.fileInput.addEventListener("change", handleFileSelection);
 
   // Code-block copy delegation inside chat viewport
@@ -370,7 +449,7 @@ function bindEvents() {
   });
   document.getElementById("saveCustomAgentBtn").addEventListener("click", saveCustomAgentForm);
 
-  document.getElementById("openConsoleBtn").addEventListener("click", async () => {
+  document.getElementById("openConsoleBtn")?.addEventListener("click", async () => {
     openModal("consoleModal");
     await loadConsoleData();
   });
@@ -379,24 +458,26 @@ function bindEvents() {
     btn.addEventListener("click", () => switchConsoleTab(btn.dataset.tab));
   });
 
-  document.getElementById("openContextModalBtn").addEventListener("click", () => {
+  document.getElementById("openContextModalBtn")?.addEventListener("click", () => {
     populateContextModal();
     openModal("contextModal");
   });
-  document.getElementById("ctxHistoryRange").addEventListener("input", (e) => {
-    document.getElementById("ctxHistoryVal").textContent = e.target.value;
+  document.getElementById("ctxHistoryRange")?.addEventListener("input", (e) => {
+    const valEl = document.getElementById("ctxHistoryVal");
+    if (valEl) valEl.textContent = e.target.value;
   });
-  document.getElementById("ctxTempRange").addEventListener("input", (e) => {
-    document.getElementById("ctxTempVal").textContent = e.target.value;
+  document.getElementById("ctxTempRange")?.addEventListener("input", (e) => {
+    const valEl = document.getElementById("ctxTempVal");
+    if (valEl) valEl.textContent = e.target.value;
   });
-  document.getElementById("saveContextSettingsBtn").addEventListener("click", saveContextSettings);
+  document.getElementById("saveContextSettingsBtn")?.addEventListener("click", saveContextSettings);
 
-  document.getElementById("newProjectBtn").addEventListener("click", () => openProjectModal(null));
+  document.getElementById("newProjectBtn")?.addEventListener("click", () => openProjectModal(null));
   dom.manageProjectBtn?.addEventListener("click", () => {
     const proj = state.projects.find((p) => p.id === state.selectedProjectId);
     if (proj) openProjectModal(proj);
   });
-  document.getElementById("saveProjectBtn").addEventListener("click", saveProjectForm);
+  document.getElementById("saveProjectBtn")?.addEventListener("click", saveProjectForm);
   document.getElementById("deleteProjectBtn")?.addEventListener("click", () => {
     const proj = state.projects.find((p) => p.id === state.editingProjectId);
     if (proj) confirmAndDeleteProject(proj);
@@ -404,14 +485,6 @@ function bindEvents() {
   document.getElementById("duplicateProjectBtn")?.addEventListener("click", () => {
     const proj = state.projects.find((p) => p.id === state.editingProjectId);
     if (proj) duplicateProject(proj);
-  });
-
-  document.getElementById("openPromptsBtn").addEventListener("click", () => openPromptsModal());
-  document.getElementById("quickPromptBtn").addEventListener("click", () => openPromptsModal());
-  document.getElementById("saveNewPromptBtn").addEventListener("click", createSavedPrompt);
-  document.getElementById("promptSearchInput")?.addEventListener("input", (e) => {
-    state.promptSearchQuery = e.target.value;
-    renderSavedPrompts();
   });
 
   document.querySelectorAll("[data-close-modal]").forEach((btn) => {
@@ -430,12 +503,11 @@ function bindEvents() {
 
 async function bootstrapWorkspace() {
   try {
-    const [orgRes, settingsRes, modelRes, agentRes, promptRes] = await Promise.all([
+    const [orgRes, settingsRes, modelRes, agentRes] = await Promise.all([
       apiJson("/api/org"),
       apiJson("/api/user/settings"),
       apiJson("/api/models"),
       apiJson("/api/agents"),
-      apiJson("/api/user/prompts"),
     ]);
 
     state.orgData = orgRes;
@@ -450,7 +522,7 @@ async function bootstrapWorkspace() {
     state.availableCategories = modelRes.availableCategories || [];
     state.modelDefaults = modelRes.defaults || {};
     state.agents = agentRes.agents || [];
-    state.savedPrompts = promptRes.prompts || [];
+    state.savedPrompts = [];
 
     applyWorkspaceAdminVisibility();
 
@@ -511,11 +583,12 @@ async function bootstrapWorkspace() {
 
 /* ================= EXPERIENCE & PROJECTS ================= */
 function updateExperienceButtons() {
-  document.getElementById("expPersonalBtn").classList.toggle("active", state.experienceMode === "personal");
-  document.getElementById("expBusinessBtn").classList.toggle("active", state.experienceMode === "business");
+  document.getElementById("expPersonalBtn")?.classList.toggle("active", state.experienceMode === "personal");
+  document.getElementById("expBusinessBtn")?.classList.toggle("active", state.experienceMode === "business");
   const orgName = state.orgData?.organization?.name || "Zytherion Technologies";
-  dom.orgWorkspaceBadge.textContent =
-    state.experienceMode === "business" ? `${orgName} • Business` : `${orgName} • Personal`;
+  if (dom.orgWorkspaceBadge) {
+    dom.orgWorkspaceBadge.textContent = orgName;
+  }
 }
 
 async function setExperienceMode(mode) {
@@ -534,10 +607,9 @@ async function setExperienceMode(mode) {
 }
 
 function renderProjectDropdowns() {
-  const filtered = state.projects.filter((p) => p.experienceMode === state.experienceMode);
   const optionsHtml =
-    `<option value="">All ${state.experienceMode === "business" ? "Business" : "Personal"} Projects</option>` +
-    filtered.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("");
+    `<option value="">All Projects</option>` +
+    state.projects.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("");
   dom.projectFilterSelect.innerHTML = optionsHtml;
   dom.projectFilterSelect.value = state.selectedProjectId;
 
@@ -677,7 +749,7 @@ async function loadConversations(selectFirst = false) {
     const rawQ = dom.convSearchInput?.value.trim() || "";
     const q = encodeURIComponent(rawQ);
     const proj = encodeURIComponent(state.selectedProjectId || "");
-    const url = `/api/conversations?experienceMode=${state.experienceMode}&projectId=${proj}&q=${q}`;
+    const url = `/api/conversations?projectId=${proj}&q=${q}`;
     const data = await apiJson(url);
     state.conversations = data.conversations || [];
 
@@ -714,9 +786,7 @@ function renderConversationList(searchQuery = "") {
       ? `<div class="z-empty-title">No matching conversations</div><div>No titles or messages match "${escapeHtml(
           searchQuery
         )}".</div><button type="button" class="z-btn z-btn-sm" id="clearEmptyConvSearchBtn">Clear Search</button>`
-      : `<div class="z-empty-title">No conversations yet</div><div>Start a new ${escapeHtml(
-          state.experienceMode
-        )} conversation above.</div>`;
+      : `<div class="z-empty-title">No conversations yet</div><div>Start a new conversation with the + control above.</div>`;
     dom.conversationList.appendChild(empty);
     document.getElementById("clearEmptyConvSearchBtn")?.addEventListener("click", () => {
       dom.convSearchInput.value = "";
@@ -1040,26 +1110,18 @@ function renderChatViewport() {
   dom.chatContainer.innerHTML = "";
   if (!state.messages.length) {
     const agent = state.agents.find((a) => a.id === state.selectedAgentId) || state.agents[0];
-    const modeLabel = state.experienceMode === "business" ? "Business Workspace" : "Personal Workspace";
     const orgName = state.orgData?.organization?.name || "Zytherion Technologies";
 
-    const starters =
-      state.experienceMode === "business"
-        ? [
-            { title: "Architecture Audit", prompt: "Analyze a multi-provider AI gateway for reliability, rate limiting, and fallback safety." },
-            { title: "Executive Strategy Memo", prompt: "Draft a concise Q1 product strategy memo for Zytherion Technologies." },
-            { title: "System Checklist", prompt: "Build a production security checklist for API credential management and RBAC." },
-          ]
-        : [
-            { title: "Research & Synthesis", prompt: "Compare direct provider APIs vs unified routing gateways for latency and fallback resilience." },
-            { title: "Code & Debug", prompt: "Write a clean TypeScript async retry helper with exponential backoff and jitter." },
-            { title: "Analytical Breakdown", prompt: "Design a clear metric framework to separate measured token usage from estimated API cost." },
-          ];
+    const starters = [
+      { title: "Public APIs Discovery", prompt: "Search the integrated public-apis directory for free HTTPS APIs with CORS enabled for geocoding or developer tooling." },
+      { title: "Code & Architecture", prompt: "Write a clean TypeScript async retry helper with exponential backoff and jitter." },
+      { title: "Research & Synthesis", prompt: "Compare direct provider APIs vs unified routing gateways for latency and fallback resilience." },
+    ];
 
     const hero = document.createElement("div");
     hero.className = "empty-hero";
     hero.innerHTML = `
-      <h2>${escapeHtml(orgName)} • ${escapeHtml(modeLabel)}</h2>
+      <h2>${escapeHtml(orgName)}</h2>
       <p>Active Agent: <strong>${escapeHtml(agent?.name || "Zytherion Core")}</strong> — ${escapeHtml(
       agent?.description || "Multi-provider AI assistant."
     )}</p>
@@ -1471,7 +1533,7 @@ async function sendChatMessage() {
 
     dom.userInput.value = "";
     dom.userInput.style.height = "40px";
-    dom.charCount.textContent = "0/12000";
+    if (dom.charCount) dom.charCount.textContent = "0/12000";
 
     if (!isRegenerateFromEdit) {
       const emptyHero = dom.chatContainer.querySelector(".empty-hero");
@@ -2133,10 +2195,13 @@ function switchConsoleTab(tab) {
     b.classList.toggle("active", b.dataset.tab === effectiveTab);
   });
   const provTab = document.getElementById("consoleTabProviders");
+  const modTab = document.getElementById("consoleTabModels");
+  const usageTab = document.getElementById("consoleTabUsage");
+  const orgTab = document.getElementById("consoleTabOrganization");
   if (provTab) provTab.hidden = effectiveTab !== "providers";
-  document.getElementById("consoleTabModels").hidden = effectiveTab !== "models";
-  document.getElementById("consoleTabUsage").hidden = effectiveTab !== "usage";
-  document.getElementById("consoleTabOrganization").hidden = effectiveTab !== "organization";
+  if (modTab) modTab.hidden = effectiveTab !== "models";
+  if (usageTab) usageTab.hidden = effectiveTab !== "usage";
+  if (orgTab) orgTab.hidden = effectiveTab !== "organization";
 }
 
 async function loadConsoleData() {

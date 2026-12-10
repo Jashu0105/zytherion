@@ -189,6 +189,7 @@ const BUILTIN_PLUGINS = [
   require("./plugins/projectContext"),
   require("./plugins/workspaceMetrics"),
   require("./plugins/delegateSpecialist"),
+  require("./plugins/publicApisCatalog"),
 ];
 
 for (const plugin of BUILTIN_PLUGINS) {

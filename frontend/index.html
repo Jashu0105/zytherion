@@ -23,16 +23,10 @@
           <div class="brand-tagline">Intelligence. Without Limits.</div>
         </div>
       </div>
-      <button class="z-icon-btn sm mobile-menu-btn" id="closeSidebarBtn" type="button" aria-label="Close sidebar" data-ui-icon="close"></button>
-    </div>
-
-    <div class="experience-switch" role="group" aria-label="Workspace experience mode">
-      <button class="exp-btn active" id="expPersonalBtn" data-mode="personal" type="button">Personal</button>
-      <button class="exp-btn" id="expBusinessBtn" data-mode="business" type="button">Business</button>
-    </div>
-
-    <div class="sidebar-row">
-      <button class="z-btn z-btn-primary sidebar-new-btn" id="newChatBtn" type="button">+ New Conversation</button>
+      <div class="brand-actions">
+        <button class="z-icon-btn sm" id="newChatBtn" type="button" title="New conversation" aria-label="New conversation" data-ui-icon="edit"></button>
+        <button class="z-icon-btn sm mobile-menu-btn" id="closeSidebarBtn" type="button" aria-label="Close sidebar" data-ui-icon="close"></button>
+      </div>
     </div>
 
     <div class="sidebar-row">
@@ -53,13 +47,23 @@
 
     <div class="conversation-list" id="conversationList" role="list"></div>
 
-    <div class="sidebar-footer">
-      <button class="z-btn z-btn-sm" id="openPromptsBtn" type="button">Prompts</button>
-      <button class="z-btn z-btn-sm" id="openConsoleBtn" type="button">Console</button>
-      <a href="settings.html" class="z-btn z-btn-sm">Settings</a>
-      <a href="profile.html" class="z-btn z-btn-sm">Profile</a>
+    <div class="sidebar-footer" aria-label="Account navigation">
+      <a href="settings.html" class="z-icon-btn sidebar-footer-icon" title="Settings" aria-label="Settings" data-ui-icon="settings"></a>
+      <a href="profile.html" class="z-icon-btn sidebar-footer-icon" title="Profile" aria-label="Profile" data-ui-icon="user"></a>
     </div>
   </aside>
+  <div
+    class="sidebar-resizer"
+    id="sidebarResizer"
+    role="separator"
+    aria-orientation="vertical"
+    aria-label="Resize conversation list"
+    aria-controls="sidebar"
+    aria-valuemin="200"
+    aria-valuemax="440"
+    aria-valuenow="264"
+    tabindex="0"
+  ></div>
   <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
   <!-- MAIN WORKSPACE -->
@@ -67,6 +71,7 @@
     <header class="top-bar">
       <div class="top-bar-left">
         <button class="z-icon-btn mobile-menu-btn" id="openSidebarBtn" type="button" aria-label="Open navigation sidebar" data-ui-icon="menu"></button>
+        <button class="z-icon-btn desktop-sidebar-btn" id="toggleSidebarDesktopBtn" type="button" title="Toggle conversation list" aria-label="Toggle conversation list" aria-expanded="true" aria-controls="sidebar" data-ui-icon="sidebar"></button>
 
         <button class="selector-pill" id="openModelModalBtn" type="button" title="Select AI Model">
           <span class="status-dot" id="activeModelDot"></span>
@@ -87,8 +92,6 @@
       <div class="top-bar-right">
         <span class="z-badge" id="orgWorkspaceBadge">Zytherion Technologies</span>
         <a href="dashboard.html" class="z-btn z-btn-sm">Dashboard</a>
-        <button class="z-btn z-btn-sm" id="openContextModalBtn" type="button">Context &amp; Export</button>
-        <a href="settings.html#ai-models" class="z-btn z-btn-sm topbar-settings-link">Settings</a>
       </div>
     </header>
 
@@ -105,7 +108,7 @@
         <div class="input-box-card">
           <textarea
             id="user-input"
-            placeholder="Message Zytherion AI..."
+            placeholder="Ask Zytherion AI anything..."
             rows="1"
             autocomplete="off"
           ></textarea>
@@ -113,21 +116,22 @@
 
           <div class="input-toolbar">
             <div class="input-tools-left">
-              <button class="z-btn z-btn-sm" id="attachFileBtn" type="button">+ Attach File</button>
-              <button class="z-btn z-btn-sm" id="quickPromptBtn" type="button">Saved Prompts</button>
+              <button class="z-icon-btn composer-attach-btn" id="attachFileBtn" type="button" title="Attach files" aria-label="Attach files" data-ui-icon="paperclip"></button>
               <span class="z-badge" id="activeProjectPill" hidden></span>
             </div>
             <div class="input-tools-right">
-              <span class="char-counter" id="char-count">0/12000</span>
               <button class="z-btn z-btn-sm z-btn-danger" id="stop-btn" type="button" hidden>Stop</button>
-              <button class="z-btn z-btn-primary" id="send-btn" type="button">Send</button>
+              <button class="z-btn z-btn-primary composer-send-btn" id="send-btn" type="button" aria-label="Send message">
+                <span class="composer-send-icon" id="sendBtnIcon" data-ui-icon="arrowUp"></span>
+                <span>Send</span>
+              </button>
             </div>
           </div>
         </div>
 
         <div class="workspace-footer">
-          <span id="footerOrgStatus">Zytherion Technologies • Multi-Provider AI Architecture</span>
-          <span>Responses reflect real model output; verify critical outputs.</span>
+          <span id="footerOrgStatus">Zytherion Technologies</span>
+          <span>Verify critical outputs</span>
         </div>
       </div>
     </footer>
@@ -244,96 +248,6 @@
     </div>
   </div>
 
-  <!-- DEVELOPER & ORG CONSOLE MODAL -->
-  <div class="modal-backdrop" id="consoleModal" role="dialog" aria-modal="true" aria-labelledby="consoleModalTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div>
-          <h3 id="consoleModalTitle">Zytherion Developer &amp; Organization Console</h3>
-          <div class="pill-sub" id="consoleOrgTitle">Zytherion Technologies</div>
-        </div>
-        <div class="modal-inline-actions">
-          <a href="settings.html#ai-models" id="consoleFullSettingsLink" class="z-btn z-btn-sm">Full Settings</a>
-          <button class="z-btn z-btn-sm" type="button" data-close-modal="consoleModal">Close</button>
-        </div>
-      </div>
-      <div class="modal-body">
-        <div class="category-tabs" id="consoleTabs">
-          <button class="cat-tab" data-tab="providers" data-admin-only="true" hidden type="button">AI Providers</button>
-          <button class="cat-tab" data-tab="models" type="button">Model Registry</button>
-          <button class="cat-tab" data-tab="usage" type="button">Usage &amp; Costs</button>
-          <button class="cat-tab" data-tab="organization" type="button">Organization &amp; Audit</button>
-        </div>
-
-        <div id="consoleTabProviders" data-admin-only="true" hidden></div>
-        <div id="consoleTabModels" hidden></div>
-        <div id="consoleTabUsage" hidden></div>
-        <div id="consoleTabOrganization" hidden></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- CONTEXT & EXPORT MODAL -->
-  <div class="modal-backdrop" id="contextModal" role="dialog" aria-modal="true" aria-labelledby="contextModalTitle">
-    <div class="modal-card narrow">
-      <div class="modal-header">
-        <h3 id="contextModalTitle">Conversation Context, Files &amp; Export</h3>
-        <button class="z-btn z-btn-sm" type="button" data-close-modal="contextModal">Close</button>
-      </div>
-      <div class="modal-body">
-        <div>
-          <label class="field-label" for="ctxProjectSelect">Assign Project</label>
-          <select class="z-select" id="ctxProjectSelect">
-            <option value="">No Project</option>
-          </select>
-        </div>
-        <div class="form-grid">
-          <div>
-            <label class="field-label" for="ctxHistoryRange">Context History Window (<span id="ctxHistoryVal">16</span> msgs)</label>
-            <input type="range" class="z-range" id="ctxHistoryRange" min="4" max="32" value="16">
-          </div>
-          <div>
-            <label class="field-label" for="ctxTempRange">Temperature (<span id="ctxTempVal">0.6</span>)</label>
-            <input type="range" class="z-range" id="ctxTempRange" min="0" max="1.2" step="0.1" value="0.6">
-          </div>
-        </div>
-        <div class="switch-row-list">
-          <label class="context-switch-row">
-            <span>Enable live web search when needed</span>
-            <span class="z-switch">
-              <input type="checkbox" id="ctxWebSearchToggle" role="switch" checked>
-              <span class="z-switch-track"></span>
-            </span>
-          </label>
-          <label class="context-switch-row">
-            <span>Enable automatic fallback on recoverable failure</span>
-            <span class="z-switch">
-              <input type="checkbox" id="ctxFallbackToggle" role="switch" checked>
-              <span class="z-switch-track"></span>
-            </span>
-          </label>
-        </div>
-        <button class="z-btn z-btn-primary" id="saveContextSettingsBtn" type="button">Apply Context Settings</button>
-
-        <hr class="modal-divider">
-        <div>
-          <label class="field-label">Attached Files in Conversation</label>
-          <div id="convAttachmentsBox" class="pill-sub">Select a conversation to inspect its attached files.</div>
-        </div>
-
-        <hr class="modal-divider">
-        <div>
-          <label class="field-label">Export Current Conversation</label>
-          <div class="modal-inline-actions">
-            <button class="z-btn z-btn-sm" id="exportJsonBtn" type="button">Export JSON</button>
-            <button class="z-btn z-btn-sm" id="exportTxtBtn" type="button">Export TXT</button>
-            <button class="z-btn z-btn-sm" id="exportPdfBtn" type="button">Export PDF</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- PROJECT MODAL -->
   <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
     <div class="modal-card narrow">
@@ -372,29 +286,6 @@
             <button class="z-btn z-btn-primary z-btn-sm" id="saveProjectBtn" type="button">Create Project</button>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SAVED PROMPTS MODAL -->
-  <div class="modal-backdrop" id="promptsModal" role="dialog" aria-modal="true" aria-labelledby="promptsModalTitle">
-    <div class="modal-card narrow">
-      <div class="modal-header">
-        <h3 id="promptsModalTitle">Saved Prompts</h3>
-        <button class="z-btn z-btn-sm" type="button" data-close-modal="promptsModal">Close</button>
-      </div>
-      <div class="modal-body">
-        <div class="z-search-field">
-          <span class="z-search-icon" id="promptSearchIcon"></span>
-          <input type="search" class="z-input" id="promptSearchInput" placeholder="Search saved prompts...">
-          <button type="button" class="z-search-clear" id="clearPromptSearchBtn" aria-label="Clear prompt search" data-ui-icon="close"></button>
-        </div>
-        <div class="prompt-create-box">
-          <input class="z-input" id="newPromptTitle" placeholder="Prompt title">
-          <textarea class="z-textarea" id="newPromptContent" rows="2" placeholder="Prompt template..."></textarea>
-          <button class="z-btn z-btn-primary z-btn-sm" id="saveNewPromptBtn" type="button">Save Prompt</button>
-        </div>
-        <div id="savedPromptsList" class="prompts-stack"></div>
       </div>
     </div>
   </div>

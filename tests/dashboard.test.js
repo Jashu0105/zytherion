@@ -113,7 +113,7 @@ async function runDashboardTests() {
     assert(dashHtml.includes('href="dashboard.css"'), "dashboard.html must load dashboard.css");
     assert(dashHtml.includes('src="dashboard.js"'), "dashboard.html must load dashboard.js");
 
-    for (const view of ["overview", "models", "workflows", "projects", "activity", "settings"]) {
+    for (const view of ["overview", "models", "public-apis", "workflows", "projects", "activity", "settings"]) {
       assert(dashHtml.includes(`data-view="${view}"`), `Missing sidebar nav button for ${view}`);
       assert(dashHtml.includes(`id="view-${view}"`), `Missing section container for ${view}`);
     }
@@ -128,6 +128,11 @@ async function runDashboardTests() {
       "overviewSystemStatus",
       "modelsGrid",
       "modelSortSelect",
+      "publicApiCategorySelect",
+      "publicApiAuthSelect",
+      "publicApiCorsSelect",
+      "publicApisGrid",
+      "publicApiDetailPanel",
       "workflowsGrid",
       "projectsGrid",
       "activityFeedList",
@@ -174,12 +179,48 @@ async function runDashboardTests() {
     assert(dashJs.includes("hashchange"), "dashboard.js must handle hashchange navigation");
     assert(dashJs.includes("confirmDialog"), "dashboard.js sign-out must use confirmDialog");
 
-    // 6. Zero UI emojis across workspace script.js
+    // 6. Workspace minimal UI & Public APIs integration checks
     const scriptJs = fs.readFileSync(path.join(__dirname, "..", "frontend", "script.js"), "utf8");
     new vm.Script(scriptJs, { filename: "frontend/script.js" });
     assert(!/📎|★/.test(scriptJs), "script.js must use monochrome SVG icons instead of decorative emojis");
 
-    // 6. Health endpoint sanity
+    const indexHtml = fs.readFileSync(path.join(__dirname, "..", "frontend", "index.html"), "utf8");
+    const workCss = fs.readFileSync(path.join(__dirname, "..", "frontend", "workspace.css"), "utf8");
+    for (const removedId of [
+      "expPersonalBtn",
+      "expBusinessBtn",
+      "openPromptsBtn",
+      "openConsoleBtn",
+      "openContextModalBtn",
+      "quickPromptBtn",
+      "char-count",
+      "promptsModal",
+      "consoleModal",
+      "contextModal",
+    ]) {
+      assert(!indexHtml.includes(`id="${removedId}"`), `index.html must remove #${removedId}`);
+    }
+    assert(!indexHtml.includes("+ Attach File"), "Attach button must be symbol-only without '+ Attach File' text");
+    assert(indexHtml.includes('id="attachFileBtn"') && indexHtml.includes('data-ui-icon="paperclip"'), "Attach button must use paperclip icon symbol");
+    assert(indexHtml.includes('href="settings.html"') && indexHtml.includes('data-ui-icon="settings"'), "Settings button must use icon symbol");
+    assert(indexHtml.includes('href="profile.html"') && indexHtml.includes('data-ui-icon="user"'), "Profile button must use icon symbol");
+    assert(indexHtml.includes('id="sidebarResizer"') && indexHtml.includes('id="toggleSidebarDesktopBtn"'), "Workspace must support adjustable conversation list");
+    const dockRule = workCss.match(/\.input-dock\s*\{[^}]*\}/);
+    assert(dockRule && !/border-top\s*:/i.test(dockRule[0]), ".input-dock must not render a dividing border-top line");
+
+    const pubCatRes = await dispatchApp(app, "GET", "/api/public-apis/categories");
+    assert.strictEqual(pubCatRes.status, 200);
+    const pubCatData = JSON.parse(pubCatRes.body);
+    assert.strictEqual(pubCatData.source, "https://github.com/public-apis/public-apis");
+    assert(pubCatData.totalEntries >= 2000, "Expected >= 2000 integrated public APIs");
+    assert(pubCatData.categories.length >= 40, "Expected >= 40 public API categories");
+
+    const pubSearchRes = await dispatchApp(app, "GET", "/api/public-apis?q=weather&https=true&limit=5");
+    assert.strictEqual(pubSearchRes.status, 200);
+    const pubSearchData = JSON.parse(pubSearchRes.body);
+    assert(pubSearchData.entries.length > 0 && pubSearchData.entries.every((e) => e.https === true));
+
+    // 7. Health endpoint sanity
     const healthRes = await dispatchApp(app, "GET", "/api/health");
     assert.strictEqual(healthRes.status, 200);
     const healthData = JSON.parse(healthRes.body);

@@ -44,6 +44,11 @@
             <span class="dash-nav-label">AI Models</span>
             <span class="dash-nav-count" id="navModelsCount">--</span>
           </button>
+          <button type="button" class="dash-nav-item" data-view="public-apis">
+            <span class="dash-nav-icon" data-dash-icon="public-apis"></span>
+            <span class="dash-nav-label">Public APIs</span>
+            <span class="dash-nav-count" id="navPublicApisCount">--</span>
+          </button>
           <button type="button" class="dash-nav-item" data-view="workflows">
             <span class="dash-nav-icon" data-dash-icon="workflows"></span>
             <span class="dash-nav-label">Workflows</span>
@@ -282,6 +287,43 @@
               <div class="z-empty">
                 <div class="z-empty-title">Select a model</div>
                 <div>Choose any model row to inspect its connectivity source, capabilities, and limits.</div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- VIEW: PUBLIC APIS -->
+        <section class="dash-view" id="view-public-apis" aria-labelledby="publicApisHeading" hidden>
+          <div class="dash-page-head">
+            <div>
+              <h1 class="dash-title" id="publicApisHeading">Public APIs Catalog</h1>
+              <p class="dash-subtitle">Integrated from github.com/public-apis/public-apis — filter free APIs and build directly in Workspace.</p>
+            </div>
+            <div class="dash-controls-row">
+              <select class="z-select dash-sort-select" id="publicApiCategorySelect" aria-label="Filter public APIs by category">
+                <option value="all">All categories</option>
+              </select>
+              <select class="z-select dash-sort-select" id="publicApiAuthSelect" aria-label="Filter public APIs by authentication">
+                <option value="all">Auth: Any</option>
+                <option value="none">Auth: None</option>
+                <option value="apiKey">Auth: apiKey</option>
+                <option value="OAuth">Auth: OAuth</option>
+              </select>
+              <select class="z-select dash-sort-select" id="publicApiCorsSelect" aria-label="Filter public APIs by CORS">
+                <option value="all">CORS: Any</option>
+                <option value="yes">CORS: Yes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="dash-split-layout">
+            <div class="dash-panel dash-table-panel">
+              <div class="dash-model-table" id="publicApisGrid" role="listbox" aria-label="Public APIs directory"></div>
+            </div>
+            <aside class="dash-detail-drawer" id="publicApiDetailPanel" aria-label="Selected public API details">
+              <div class="z-empty">
+                <div class="z-empty-title">Select a public API</div>
+                <div>Inspect auth requirements, HTTPS &amp; CORS metadata, or open directly in the Workspace.</div>
               </div>
             </aside>
           </div>

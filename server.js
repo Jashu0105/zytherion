@@ -16,6 +16,7 @@ const agentRoutes = require("./src/routes/agentRoutes");
 const conversationRoutes = require("./src/routes/conversationRoutes");
 const chatRoutes = require("./src/routes/chatRoutes");
 const usageRoutes = require("./src/routes/usageRoutes");
+const publicApisRoutes = require("./src/routes/publicApisRoutes");
 
 function createApp() {
   const app = express();
@@ -89,6 +90,7 @@ function createApp() {
   // API routes
   app.use("/api/auth", authRoutes);
   app.use("/api/user", userRoutes);
+  app.use("/api", publicApisRoutes);
   app.use("/api", orgRoutes);
   app.use("/api", providerRoutes);
   app.use("/api", agentRoutes);

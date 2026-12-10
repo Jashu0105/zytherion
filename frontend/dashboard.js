@@ -153,7 +153,7 @@
     { label: "Today", requests: 26, latencyMs: 550 },
   ];
 
-  const VALID_VIEWS = new Set(["overview", "models", "workflows", "projects", "activity", "settings"]);
+  const VALID_VIEWS = new Set(["overview", "models", "public-apis", "workflows", "projects", "activity", "settings"]);
 
   const state = {
     activeView: "overview",
@@ -166,6 +166,20 @@
     selectedModelKey: null,
     selectedWorkflowId: WORKFLOW_BLUEPRINTS[0].id,
     workflowPrefs: loadWorkflowPrefs(),
+    publicApis: {
+      loaded: false,
+      loading: false,
+      error: null,
+      source: "https://github.com/public-apis/public-apis",
+      totalEntries: 0,
+      filteredCount: 0,
+      categories: [],
+      entries: [],
+      category: "all",
+      auth: "all",
+      cors: "all",
+      selectedUrl: null,
+    },
     health: null,
     user: null,
     orgData: null,
@@ -200,6 +214,7 @@
     const iconMap = {
       overview: "overview",
       models: "cpu",
+      "public-apis": "plug",
       workflows: "layers",
       projects: "folder",
       activity: "activity",
@@ -265,6 +280,7 @@
     const labelMap = {
       overview: "Overview",
       models: "AI Models",
+      "public-apis": "Public APIs",
       workflows: "Workflows",
       projects: "Projects",
       activity: "Activity",
@@ -400,9 +416,57 @@
     if (!state.selectedModelKey && state.models.length) {
       state.selectedModelKey = modelKey(state.models[0]);
     }
+    await loadPublicApis(true);
     state.loading = false;
     buildNotifications();
     renderAll();
+  }
+
+  async function loadPublicApis(force = false) {
+    const pub = state.publicApis;
+    if (pub.loading && !force) return;
+    pub.loading = true;
+    pub.error = null;
+    try {
+      const qs = new URLSearchParams({
+        q: state.searchQuery.trim(),
+        category: pub.category,
+        auth: pub.auth,
+        cors: pub.cors,
+        limit: "36",
+      });
+      const res = await apiJson(`/api/public-apis?${qs.toString()}`, { requireAuth: false });
+      pub.loaded = true;
+      pub.source = res.source || pub.source;
+      pub.totalEntries = Number(res.totalEntries) || 0;
+      pub.filteredCount = Number(res.filteredCount) || 0;
+      pub.categories = Array.isArray(res.categories) ? res.categories : [];
+      pub.entries = Array.isArray(res.entries) ? res.entries : [];
+      if (!pub.selectedUrl || !pub.entries.some((e) => e.url === pub.selectedUrl)) {
+        pub.selectedUrl = pub.entries[0]?.url || null;
+      }
+      populatePublicApiCategoryOptions();
+    } catch (err) {
+      pub.error = err.message || "Public APIs catalog endpoint unavailable.";
+    } finally {
+      pub.loading = false;
+      renderHeaderAndBanner();
+      renderPublicApis();
+    }
+  }
+
+  function populatePublicApiCategoryOptions() {
+    const select = document.getElementById("publicApiCategorySelect");
+    if (!select) return;
+    const prev = state.publicApis.category;
+    const opts = [
+      `<option value="all">All categories (${state.publicApis.totalEntries})</option>`,
+      ...state.publicApis.categories.map(
+        (c) => `<option value="${UI.escapeHtml(c.name)}">${UI.escapeHtml(c.name)} (${c.count})</option>`
+      ),
+    ];
+    select.innerHTML = opts.join("");
+    select.value = prev;
   }
 
   function applyDemoFallback() {
@@ -520,10 +584,14 @@
     }
 
     const navModels = document.getElementById("navModelsCount");
+    const navPublicApis = document.getElementById("navPublicApisCount");
     const navWorkflows = document.getElementById("navWorkflowsCount");
     const navProjects = document.getElementById("navProjectsCount");
     const navActivity = document.getElementById("navActivityCount");
     if (navModels) navModels.textContent = String(state.models.length);
+    if (navPublicApis) {
+      navPublicApis.textContent = state.publicApis.totalEntries ? String(state.publicApis.totalEntries) : "--";
+    }
     if (navWorkflows) navWorkflows.textContent = String(WORKFLOW_BLUEPRINTS.length);
     if (navProjects) navProjects.textContent = String(getFilteredProjects().length);
     if (navActivity) navActivity.textContent = String(getActivityEntries().length);
@@ -1107,10 +1175,100 @@
       .join("");
   }
 
+  function renderPublicApis() {
+    const grid = document.getElementById("publicApisGrid");
+    const detail = document.getElementById("publicApiDetailPanel");
+    if (!grid || !detail) return;
+
+    const pub = state.publicApis;
+    if (pub.error && !pub.entries.length) {
+      grid.innerHTML = `<div class="z-empty"><div class="z-empty-title">Public APIs Unavailable</div><div>${UI.escapeHtml(pub.error)}</div></div>`;
+      detail.innerHTML = `<div class="z-empty"><div class="z-empty-title">Source Repository</div><div>${UI.escapeHtml(pub.source)}</div></div>`;
+      return;
+    }
+
+    if (!pub.entries.length) {
+      grid.innerHTML = `<div class="z-empty"><div class="z-empty-title">No matching APIs</div><div>Clear the search bar or relax Category / Auth / CORS filters.</div></div>`;
+      detail.innerHTML = `<div class="z-empty"><div class="z-empty-title">No API selected</div></div>`;
+      return;
+    }
+
+    const header = `
+      <div class="dash-table-head" aria-hidden="true">
+        <span>API</span>
+        <span>Category</span>
+        <span>Auth</span>
+        <span>HTTPS / CORS</span>
+      </div>`;
+
+    const rows = pub.entries
+      .map((item) => {
+        const selected = pub.selectedUrl === item.url;
+        const dotCls = item.https ? "ok" : "warn";
+        return `
+        <button type="button" class="dash-table-row ${selected ? "selected" : ""}" data-api-url="${UI.escapeHtml(item.url)}" role="option" aria-selected="${selected ? "true" : "false"}">
+          <div class="dash-list-main">
+            <span class="dash-row-name">${UI.highlightHtml(item.name, state.searchQuery)}</span>
+            <span class="dash-row-id">${UI.highlightHtml(item.description, state.searchQuery)}</span>
+          </div>
+          <span class="dash-row-cell">${UI.escapeHtml(item.category)}</span>
+          <span class="dash-row-cell mono">${UI.escapeHtml(item.auth)}</span>
+          <span class="dash-row-state"><span class="dash-inline-dot ${dotCls}"></span>${item.https ? "HTTPS" : "HTTP"} · ${UI.escapeHtml(item.cors)}</span>
+        </button>`;
+      })
+      .join("");
+
+    grid.innerHTML = header + rows;
+    grid.querySelectorAll("[data-api-url]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        pub.selectedUrl = btn.dataset.apiUrl;
+        renderPublicApis();
+      });
+    });
+
+    const active = pub.entries.find((e) => e.url === pub.selectedUrl) || pub.entries[0];
+    if (!active) return;
+
+    const workspacePrompt = `Design and implement a clean integration using the ${active.name} public API (${active.url}) in the ${active.category} category. Auth: ${active.auth}, HTTPS: ${active.https ? "Yes" : "No"}, CORS: ${active.cors}. Description: ${active.description}.`;
+    const workspaceHref = `index.html?prompt=${encodeURIComponent(workspacePrompt)}`;
+
+    detail.innerHTML = `
+      <div class="dash-card-head">
+        <h2 class="dash-panel-title">${UI.escapeHtml(active.name)}</h2>
+        <span class="z-badge neutral">${UI.escapeHtml(active.category)}</span>
+      </div>
+      <p class="dash-card-desc">${UI.escapeHtml(active.description)}</p>
+      <div class="dash-detail-section">
+        <div class="dash-detail-label">Endpoint &amp; Specs</div>
+        <div class="dash-row-id">${UI.escapeHtml(active.url)}</div>
+        <div class="dash-tag-row">
+          <span class="dash-tag">Auth: ${UI.escapeHtml(active.auth)}</span>
+          <span class="dash-tag">HTTPS: ${active.https ? "Yes" : "No"}</span>
+          <span class="dash-tag">CORS: ${UI.escapeHtml(active.cors)}</span>
+        </div>
+      </div>
+      <div class="dash-detail-section">
+        <div class="dash-detail-label">Catalog Attribution</div>
+        <div class="dash-card-desc">Showing ${pub.entries.length} of ${pub.filteredCount} matches (${pub.totalEntries} indexed from public-apis/public-apis).</div>
+      </div>
+      <div class="dash-detail-section">
+        <div class="dash-head-actions">
+          <a href="${UI.escapeHtml(workspaceHref)}" class="z-btn z-btn-sm z-btn-primary">Build in Workspace</a>
+          <a href="${UI.escapeHtml(active.url)}" target="_blank" rel="noopener noreferrer" class="z-btn z-btn-sm">Open Docs</a>
+          <button type="button" class="z-btn z-btn-sm" id="copyPublicApiUrlBtn">Copy URL</button>
+        </div>
+      </div>`;
+
+    document.getElementById("copyPublicApiUrlBtn")?.addEventListener("click", (e) => {
+      UI.copyText(active.url, e.currentTarget, "API URL copied");
+    });
+  }
+
   function renderAll() {
     renderHeaderAndBanner();
     renderOverview();
     renderModels();
+    renderPublicApis();
     renderWorkflows();
     renderProjects();
     renderActivity();
@@ -1129,9 +1287,27 @@
     document.getElementById("dashBackdrop")?.addEventListener("click", closeSidebar);
 
     const searchInput = document.getElementById("dashSearchInput");
+    let pubApiSearchTimer = null;
     searchInput?.addEventListener("input", (e) => {
       state.searchQuery = e.target.value;
       renderAll();
+      clearTimeout(pubApiSearchTimer);
+      pubApiSearchTimer = setTimeout(() => {
+        loadPublicApis(true);
+      }, 160);
+    });
+
+    document.getElementById("publicApiCategorySelect")?.addEventListener("change", (e) => {
+      state.publicApis.category = e.target.value || "all";
+      loadPublicApis(true);
+    });
+    document.getElementById("publicApiAuthSelect")?.addEventListener("change", (e) => {
+      state.publicApis.auth = e.target.value || "all";
+      loadPublicApis(true);
+    });
+    document.getElementById("publicApiCorsSelect")?.addEventListener("change", (e) => {
+      state.publicApis.cors = e.target.value || "all";
+      loadPublicApis(true);
     });
     document.getElementById("resetDashSearchBtn")?.addEventListener("click", () => {
       if (searchInput) {

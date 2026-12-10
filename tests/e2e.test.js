@@ -750,7 +750,7 @@ async function runTests() {
 
     const indexHtml = fs.readFileSync(path.join(frontendDir, "index.html"), "utf8");
     assert(indexHtml.includes('id="modelConfigureProvidersLink"') && indexHtml.includes('data-admin-only="true" hidden'), "Model modal Configure Providers link must be admin-only");
-    assert(indexHtml.includes('id="consoleTabProviders" data-admin-only="true" hidden'), "Console AI Providers tab panel must be admin-only");
+    assert(!indexHtml.includes('id="consoleModal"'), "Deprecated Console modal must be removed from index.html");
 
     const profileHtml = fs.readFileSync(path.join(frontendDir, "profile.html"), "utf8");
     assert(profileHtml.includes('id="profileManageProvidersLink"') && profileHtml.includes('data-admin-only="true" hidden'), "Profile Manage API Keys link must be admin-only");
@@ -1062,6 +1062,24 @@ async function runTests() {
     );
     assert.strictEqual(badTypeRes.ok, false);
     assert.strictEqual(badTypeRes.code, "INVALID_TOOL_ARGS");
+
+    const pubApiToolRes = await executeCapability(
+      "public_apis_lookup",
+      { query: "cat", auth: "none", httpsOnly: true, limit: 5 },
+      {
+        organizationId: loginRegPriv.data.user.organizationId,
+        userId: loginRegPriv.data.user.id,
+        agent: permittedAgent,
+        orgSettings: openOrgSettings,
+      }
+    );
+    assert.strictEqual(pubApiToolRes.ok, true);
+    assert(pubApiToolRes.text.includes("https://github.com/public-apis/public-apis"));
+
+    const pubApiHttpRes = await axios.get(`${base}/api/public-apis?category=Animals&https=true&limit=10`);
+    assert.strictEqual(pubApiHttpRes.status, 200);
+    assert.strictEqual(pubApiHttpRes.data.source, "https://github.com/public-apis/public-apis");
+    assert(pubApiHttpRes.data.entries.length > 0 && pubApiHttpRes.data.entries.every((e) => e.category === "Animals" && e.https));
 
     // 16b. Monotonic organization policy enforcement (allowExternalWebSearch: false overrides agent permission) + AuditLog
     const blockedOrgDefs = listPermittedCapabilities({
