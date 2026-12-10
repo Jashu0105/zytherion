@@ -1,78 +1,93 @@
 {
   "task_id": "conversation-c68101ced0501e80d1cee88e",
   "mode": "implement",
-  "objective": "Delete ONLY the two user-approved Rust build-cache directories (/Users/jaswanth/Desktop/private-ai/rust/target and /Users/jaswanth/Desktop/private-ai/rust/crates/zytherion-web/target) while preserving all source code, Cargo manifests/locks, dist/, node_modules/, .git/, .gravitas/, AGENTS.md, databases, backups, .env, and unrelated Git changes.",
+  "objective": "Execute a cohesive Unslop product redesign across Zytherion frontend surfaces (theme tokens, dashboard, workspace, settings, profile, auth), verify with tests/security/screenshots, and deploy the verified commit to GitHub and Vercel.",
   "workspace": "/Users/jaswanth/Desktop/private-ai",
   "allowed_write_scope": [
-    "/Users/jaswanth/Desktop/private-ai/rust/target",
-    "/Users/jaswanth/Desktop/private-ai/rust/crates/zytherion-web/target",
+    "/Users/jaswanth/Desktop/private-ai/frontend",
+    "/Users/jaswanth/Desktop/private-ai/tests/dashboard.test.js",
+    "/Users/jaswanth/Desktop/private-ai/tests/e2e.test.js",
     "/Users/jaswanth/Desktop/private-ai/.gravitas/sessions/conversation-c68101ced0501e80d1cee88e/contract.json"
   ],
   "forbidden_scope": [
-    "/Users/jaswanth/Desktop/private-ai/rust/Cargo.toml",
-    "/Users/jaswanth/Desktop/private-ai/rust/Cargo.lock",
-    "/Users/jaswanth/Desktop/private-ai/rust/crates/zytherion-web/Cargo.toml",
-    "/Users/jaswanth/Desktop/private-ai/rust/crates/zytherion-web/Cargo.lock",
-    "/Users/jaswanth/Desktop/private-ai/rust/crates/zytherion-web/src",
+    "/Users/jaswanth/Desktop/private-ai/rust",
     "/Users/jaswanth/Desktop/private-ai/src",
-    "/Users/jaswanth/Desktop/private-ai/frontend",
-    "/Users/jaswanth/Desktop/private-ai/tests",
+    "/Users/jaswanth/Desktop/private-ai/server.js",
     "/Users/jaswanth/Desktop/private-ai/data",
     "/Users/jaswanth/Desktop/private-ai/backups",
     "/Users/jaswanth/Desktop/private-ai/dist",
     "/Users/jaswanth/Desktop/private-ai/node_modules",
     "/Users/jaswanth/Desktop/private-ai/.git",
     "/Users/jaswanth/Desktop/private-ai/.env",
-    "/Users/jaswanth/Desktop/private-ai/AGENTS.md",
     "/Users/jaswanth/.gemini"
   ],
   "invariants": [
-    "Delete ONLY /Users/jaswanth/Desktop/private-ai/rust/target and /Users/jaswanth/Desktop/private-ai/rust/crates/zytherion-web/target",
-    "Preserve all Rust source files, Cargo.toml/Cargo.lock, dist/, node_modules/, .DS_Store outside target dirs, .git/, .gravitas/, AGENTS.md, data/, backups/, .env, and all Git changes",
-    "Do not rebuild Rust artifacts or delete dist/",
-    "Do not bypass PreToolUse, PostToolUse, or Stop hooks"
+    "Preserve all existing backend endpoints, authentication, authorization, CSP compliance, and user data",
+    "Preserve unrelated Rust migration files, .gitignore, .vscode/launch.json, and .gravitas evidence",
+    "Eliminate Unslop tells: remove radial glow washes, hue gradients, gradient text, neon borders, emojis in UI chrome, uppercase wide tracking, and uniform template stat boxes",
+    "Never print or commit secrets, .env, or sensitive credentials"
   ],
-  "risk": "low",
-  "budget": "balanced",
+  "risk": "medium",
+  "budget": "thorough",
   "advisory": false,
   "provisional": false,
   "session_key": "conversation-c68101ced0501e80d1cee88e",
   "acceptance_criteria": [
     {
       "id": "AC1",
-      "description": "Approved Rust build-cache target directories are removed and Cargo manifests/locks/dist/node_modules remain intact",
+      "description": "All frontend JS files and server.js pass syntax checks with zero inline script/style CSP violations",
       "validators": [
-        "cleanup-verify"
+        "js-syntax"
       ],
       "status": "pending"
     },
     {
       "id": "AC2",
-      "description": "Git status shows no tracked source files were modified or deleted by cleanup",
+      "description": "Redesigned Zytherion dashboard, SVG telemetry visualization, Unslop design tokens, icons, and accessibility pass automated verification",
       "validators": [
-        "git-check"
+        "dashboard-verify"
       ],
       "status": "pending"
     },
     {
       "id": "AC3",
-      "description": "Zytherion AI dashboard and Express verification tests continue to pass",
+      "description": "Git status confirms clean release scope with zero secrets or Rust WIP staged",
       "validators": [
-        "dashboard-verify"
+        "git-check"
       ],
       "status": "pending"
     }
   ],
   "validators": [
     {
-      "id": "cleanup-verify",
+      "id": "js-syntax",
       "command": [
         "node",
-        "-e",
-        "const fs=require('fs'),assert=require('assert');assert(!fs.existsSync('rust/target'));assert(!fs.existsSync('rust/crates/zytherion-web/target'));assert(fs.existsSync('rust/Cargo.toml'));assert(fs.existsSync('rust/Cargo.lock'));assert(fs.existsSync('rust/crates/zytherion-web/Cargo.toml'));assert(fs.existsSync('rust/crates/zytherion-web/Cargo.lock'));assert(fs.existsSync('dist'));assert(fs.existsSync('node_modules'));assert(fs.existsSync('AGENTS.md'));console.log('PASS: cleanup targets removed and protected assets intact');"
+        "--check",
+        "frontend/dashboard.js",
+        "frontend/script.js",
+        "frontend/ui.js",
+        "frontend/api.js",
+        "frontend/settings.js",
+        "frontend/profile.js",
+        "frontend/login.js",
+        "frontend/forgot-password.js",
+        "frontend/reset-password.js",
+        "frontend/theme-init.js",
+        "server.js"
       ],
       "criterion_ids": [
         "AC1"
+      ]
+    },
+    {
+      "id": "dashboard-verify",
+      "command": [
+        "node",
+        "tests/dashboard.test.js"
+      ],
+      "criterion_ids": [
+        "AC2"
       ]
     },
     {
@@ -83,19 +98,9 @@
         "-s"
       ],
       "criterion_ids": [
-        "AC2"
-      ]
-    },
-    {
-      "id": "dashboard-verify",
-      "command": [
-        "node",
-        "tests/dashboard.test.js"
-      ],
-      "criterion_ids": [
         "AC3"
       ]
     }
   ],
-  "rollback_strategy": "Regenerate either target directory via cargo build / trunk build inside rust/ when Rust work resumes."
+  "rollback_strategy": "Revert the redesign release commit cleanly via git revert <commit-hash>."
 }
