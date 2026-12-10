@@ -422,6 +422,41 @@
     renderAll();
   }
 
+  let cachedStaticPublicApis = null;
+
+  function filterStaticPublicApis(catalog, { query, category, auth, cors, limit = 36 }) {
+    const entries = Array.isArray(catalog?.entries) ? catalog.entries : [];
+    const cats = Array.isArray(catalog?.categories) ? catalog.categories : [];
+    const counts = new Map();
+    for (const item of entries) {
+      counts.set(item.category, (counts.get(item.category) || 0) + 1);
+    }
+    const cleanQ = String(query || "").trim().toLowerCase();
+    const cleanCat = String(category || "all").trim().toLowerCase();
+    const cleanAuth = String(auth || "all").trim().toLowerCase();
+    const cleanCors = String(cors || "all").trim().toLowerCase();
+
+    const filtered = entries.filter((entry) => {
+      if (cleanCat !== "all" && entry.category.toLowerCase() !== cleanCat) return false;
+      if (cleanAuth === "none" && entry.auth.toLowerCase() !== "none") return false;
+      if (cleanAuth !== "all" && cleanAuth !== "none" && entry.auth.toLowerCase() !== cleanAuth) return false;
+      if (cleanCors === "yes" && entry.cors !== "Yes") return false;
+      if (cleanQ) {
+        const hay = `${entry.name} ${entry.description} ${entry.category} ${entry.auth}`.toLowerCase();
+        if (!hay.includes(cleanQ)) return false;
+      }
+      return true;
+    });
+
+    return {
+      source: catalog.source || "https://github.com/public-apis/public-apis",
+      totalEntries: entries.length,
+      filteredCount: filtered.length,
+      categories: cats.map((name) => ({ name, count: counts.get(name) || 0 })),
+      entries: filtered.slice(0, limit),
+    };
+  }
+
   async function loadPublicApis(force = false) {
     const pub = state.publicApis;
     if (pub.loading && !force) return;
@@ -435,7 +470,23 @@
         cors: pub.cors,
         limit: "36",
       });
-      const res = await apiJson(`/api/public-apis?${qs.toString()}`, { requireAuth: false });
+      let res;
+      try {
+        res = await apiJson(`/api/public-apis?${qs.toString()}`, { requireAuth: false });
+      } catch {
+        if (!cachedStaticPublicApis) {
+          const staticRes = await fetch("catalog/public-apis.json");
+          if (!staticRes.ok) throw new Error("Failed to load Public APIs catalog.");
+          cachedStaticPublicApis = await staticRes.json();
+        }
+        res = filterStaticPublicApis(cachedStaticPublicApis, {
+          query: state.searchQuery,
+          category: pub.category,
+          auth: pub.auth,
+          cors: pub.cors,
+          limit: 36,
+        });
+      }
       pub.loaded = true;
       pub.source = res.source || pub.source;
       pub.totalEntries = Number(res.totalEntries) || 0;

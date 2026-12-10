@@ -8,6 +8,7 @@ const axios = require("axios");
 const SOURCE_REPO = "https://github.com/public-apis/public-apis";
 const RAW_README_URL = "https://raw.githubusercontent.com/public-apis/public-apis/master/README.md";
 const OUTPUT_PATH = path.join(__dirname, "..", "src", "catalog", "publicApisCatalog.json");
+const FRONTEND_OUTPUT_PATH = path.join(__dirname, "..", "frontend", "catalog", "public-apis.json");
 
 function stripBackticks(value) {
   return String(value || "").replace(/^`+|`+$/g, "").trim();
@@ -79,8 +80,11 @@ async function syncPublicApisCatalog() {
   if (!catalog.entries.length) {
     throw new Error("Parsed 0 entries from public-apis README.md");
   }
+  const serialized = JSON.stringify(catalog);
   fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
-  fs.writeFileSync(OUTPUT_PATH, JSON.stringify(catalog), "utf8");
+  fs.writeFileSync(OUTPUT_PATH, serialized, "utf8");
+  fs.mkdirSync(path.dirname(FRONTEND_OUTPUT_PATH), { recursive: true });
+  fs.writeFileSync(FRONTEND_OUTPUT_PATH, serialized, "utf8");
   return catalog;
 }
 
@@ -101,6 +105,7 @@ module.exports = {
   SOURCE_REPO,
   RAW_README_URL,
   OUTPUT_PATH,
+  FRONTEND_OUTPUT_PATH,
   parsePublicApisMarkdown,
   syncPublicApisCatalog,
 };
