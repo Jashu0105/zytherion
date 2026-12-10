@@ -176,6 +176,9 @@ function initStaticIcons() {
     const el = document.getElementById(id);
     if (el) el.innerHTML = UI.iconSvg("search", 14);
   });
+  document.querySelectorAll("[data-ui-icon]").forEach((el) => {
+    el.innerHTML = UI.iconSvg(el.dataset.uiIcon, 15);
+  });
   if (dom.projectMenuBtn) dom.projectMenuBtn.innerHTML = UI.iconSvg("more", 15);
   UI.wireSearchFields(document);
 }
@@ -477,7 +480,9 @@ async function bootstrapWorkspace() {
     renderProjectDropdowns();
     updateTopBarPills();
 
-    const deepConvId = new URLSearchParams(window.location.search).get("convId");
+    const params = new URLSearchParams(window.location.search);
+    const deepConvId = params.get("convId");
+    const deepPrompt = params.get("prompt");
     if (deepConvId) {
       await loadConversations(false);
       try {
@@ -487,6 +492,14 @@ async function bootstrapWorkspace() {
         if (state.conversations.length > 0) await selectConversation(state.conversations[0].id);
         else renderChatViewport();
       }
+    } else if (deepPrompt) {
+      await loadConversations(false);
+      state.activeConversation = null;
+      state.messages = [];
+      renderChatViewport();
+      dom.userInput.value = deepPrompt;
+      dom.userInput.dispatchEvent(new Event("input"));
+      dom.userInput.focus();
     } else {
       await loadConversations(true);
     }
@@ -1126,7 +1139,7 @@ function appendMessageElement(msg, { isLatest = false } = {}) {
   } else if (msg.attachments?.length) {
     const attMeta = document.createElement("div");
     attMeta.className = "msg-meta-header";
-    attMeta.innerHTML = msg.attachments.map((a) => `<span class="z-badge">📎 ${escapeHtml(a.filename)}</span>`).join("");
+    attMeta.innerHTML = msg.attachments.map((a) => `<span class="z-badge">${UI.iconSvg("paperclip", 12)} ${escapeHtml(a.filename)}</span>`).join("");
     bubble.appendChild(attMeta);
   }
 
@@ -1350,13 +1363,13 @@ function renderAttachmentStrip() {
   state.pendingFiles.forEach((f, idx) => {
     const chip = document.createElement("div");
     chip.className = "att-chip";
-    chip.innerHTML = `<span>📎 ${escapeHtml(f.filename)} (${Math.max(1, Math.round(f.sizeBytes / 1024))}KB)</span>`;
+    chip.innerHTML = `<span>${UI.iconSvg("paperclip", 13)} ${escapeHtml(f.filename)} (${Math.max(1, Math.round(f.sizeBytes / 1024))} KB)</span>`;
 
     const rm = document.createElement("button");
     rm.type = "button";
     rm.className = "z-icon-btn sm";
     rm.setAttribute("aria-label", `Remove ${f.filename}`);
-    rm.textContent = "✕";
+    rm.innerHTML = UI.iconSvg("close", 13);
     rm.addEventListener("click", () => {
       state.pendingFiles.splice(idx, 1);
       renderAttachmentStrip();
@@ -1687,7 +1700,7 @@ function renderModelModal() {
 
   if (autoCard) autoCard.classList.toggle("selected", state.modelSelectionMode === "auto");
   if (setAutoDefaultBtn) {
-    setAutoDefaultBtn.textContent = state.modelDefaults?.autoModelSelection ? "Default ★" : "Set Default";
+    setAutoDefaultBtn.textContent = state.modelDefaults?.autoModelSelection ? "Default active" : "Set Default";
   }
 
   const cats = [{ key: "all", label: "All Models" }, ...state.availableCategories];
@@ -1787,7 +1800,7 @@ function renderModelModal() {
       isSelected ? "Selected" : "Select"
     }</button>
         <button type="button" class="z-btn z-btn-sm" ${!isSelectable ? "disabled" : ""} data-act="default">${
-      isModelDefault(m) ? "Default ★" : "Set Default"
+      isModelDefault(m) ? "Default" : "Set Default"
     }</button>
       </div>
     `;
@@ -2308,7 +2321,7 @@ function renderConsoleModels() {
     <div class="z-search-field" style="margin-bottom:10px;">
       <span class="z-search-icon">${UI.iconSvg("search", 14)}</span>
       <input type="search" class="z-input" id="consoleModelSearchInput" placeholder="Filter registered models...">
-      <button type="button" class="z-search-clear" aria-label="Clear filter">✕</button>
+      <button type="button" class="z-search-clear" aria-label="Clear filter">${UI.iconSvg("close", 13)}</button>
     </div>
     <div id="consoleModelsList"></div>
   `;
@@ -2539,7 +2552,7 @@ function populateContextModal() {
       .map(
         (a) =>
           `<div class="builder-actions-row" style="padding:4px 0;">
-            <span>📎 ${escapeHtml(a.filename)} (${escapeHtml(a.kind)} • ${Math.max(1, Math.round(a.sizeBytes / 1024))}KB)</span>
+            <span>${UI.iconSvg("paperclip", 12)} ${escapeHtml(a.filename)} (${escapeHtml(a.kind)} · ${Math.max(1, Math.round(a.sizeBytes / 1024))} KB)</span>
             <button type="button" class="z-btn z-btn-sm" data-copy-att="${escapeHtml(a.filename)}">Copy Name</button>
           </div>`
       )

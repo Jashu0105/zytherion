@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zytherion AI — Workspace</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="zytherion-theme.css">
   <link rel="stylesheet" href="workspace.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -22,7 +23,7 @@
           <div class="brand-tagline">Intelligence. Without Limits.</div>
         </div>
       </div>
-      <button class="z-icon-btn sm mobile-menu-btn" id="closeSidebarBtn" type="button" aria-label="Close sidebar">✕</button>
+      <button class="z-icon-btn sm mobile-menu-btn" id="closeSidebarBtn" type="button" aria-label="Close sidebar" data-ui-icon="close"></button>
     </div>
 
     <div class="experience-switch" role="group" aria-label="Workspace experience mode">
@@ -38,15 +39,15 @@
       <select class="z-select sidebar-proj-select" id="projectFilterSelect" title="Filter by Project" aria-label="Filter by Project">
         <option value="">All Projects</option>
       </select>
-      <button class="z-icon-btn" id="manageProjectBtn" type="button" title="Edit Selected Project" aria-label="Edit selected project" hidden>✎</button>
+      <button class="z-icon-btn" id="manageProjectBtn" type="button" title="Edit Selected Project" aria-label="Edit selected project" hidden data-ui-icon="edit"></button>
       <button class="z-icon-btn" id="projectMenuBtn" type="button" title="Project actions" aria-label="Project actions" aria-haspopup="menu" aria-expanded="false"></button>
-      <button class="z-btn z-btn-sm" id="newProjectBtn" type="button" title="Create Project" aria-label="Create Project">+</button>
+      <button class="z-icon-btn" id="newProjectBtn" type="button" title="Create Project" aria-label="Create Project" data-ui-icon="plus"></button>
     </div>
 
     <div class="z-search-field">
       <span class="z-search-icon" id="sidebarSearchIcon"></span>
-      <input type="search" class="z-input" id="convSearchInput" placeholder="Search conversations..." aria-label="Search conversations">
-      <button type="button" class="z-search-clear" id="clearConvFilterBtn" aria-label="Clear conversation search">✕</button>
+      <input type="search" class="z-input" id="convSearchInput" placeholder="Search" aria-label="Search conversations">
+      <button type="button" class="z-search-clear" id="clearConvFilterBtn" aria-label="Clear conversation search" data-ui-icon="close"></button>
     </div>
     <div class="pill-sub search-status-line" id="convSearchStatus" aria-live="polite"></div>
 
@@ -65,7 +66,7 @@
   <main class="main-workspace">
     <header class="top-bar">
       <div class="top-bar-left">
-        <button class="z-icon-btn mobile-menu-btn" id="openSidebarBtn" type="button" aria-label="Open navigation sidebar">☰</button>
+        <button class="z-icon-btn mobile-menu-btn" id="openSidebarBtn" type="button" aria-label="Open navigation sidebar" data-ui-icon="menu"></button>
 
         <button class="selector-pill" id="openModelModalBtn" type="button" title="Select AI Model">
           <span class="status-dot" id="activeModelDot"></span>
@@ -147,9 +148,9 @@
           <div class="z-search-field">
             <span class="z-search-icon" id="modelSearchIcon"></span>
             <input type="search" class="z-input" id="modelSearchInput" placeholder="Search models by name or capability...">
-            <button type="button" class="z-search-clear" id="clearModelSearchBtn" aria-label="Clear model search">✕</button>
+            <button type="button" class="z-search-clear" id="clearModelSearchBtn" aria-label="Clear model search" data-ui-icon="close"></button>
           </div>
-          <a href="settings.html#providers" id="modelConfigureProvidersLink" class="z-btn z-btn-sm" data-admin-only="true" hidden>Configure Providers →</a>
+          <a href="settings.html#providers" id="modelConfigureProvidersLink" class="z-btn z-btn-sm" data-admin-only="true" hidden>Configure Providers</a>
         </div>
         <div class="category-tabs" id="modelCategoryTabs"></div>
         <div class="select-card auto-model-card" id="autoModelCard">
@@ -184,7 +185,7 @@
         <div class="z-search-field">
           <span class="z-search-icon" id="agentSearchIcon"></span>
           <input type="search" class="z-input" id="agentSearchInput" placeholder="Search agents by name, category, or capability...">
-          <button type="button" class="z-search-clear" id="clearAgentSearchBtn" aria-label="Clear agent search">✕</button>
+          <button type="button" class="z-search-clear" id="clearAgentSearchBtn" aria-label="Clear agent search" data-ui-icon="close"></button>
         </div>
         <div id="agentBuilderForm" class="builder-panel" hidden>
           <h4 id="agentBuilderTitle" class="builder-panel-title">Custom Agent Builder</h4>
@@ -252,7 +253,7 @@
           <div class="pill-sub" id="consoleOrgTitle">Zytherion Technologies</div>
         </div>
         <div class="modal-inline-actions">
-          <a href="settings.html#ai-models" id="consoleFullSettingsLink" class="z-btn z-btn-sm">Full Settings →</a>
+          <a href="settings.html#ai-models" id="consoleFullSettingsLink" class="z-btn z-btn-sm">Full Settings</a>
           <button class="z-btn z-btn-sm" type="button" data-close-modal="consoleModal">Close</button>
         </div>
       </div>
@@ -386,7 +387,7 @@
         <div class="z-search-field">
           <span class="z-search-icon" id="promptSearchIcon"></span>
           <input type="search" class="z-input" id="promptSearchInput" placeholder="Search saved prompts...">
-          <button type="button" class="z-search-clear" id="clearPromptSearchBtn" aria-label="Clear prompt search">✕</button>
+          <button type="button" class="z-search-clear" id="clearPromptSearchBtn" aria-label="Clear prompt search" data-ui-icon="close"></button>
         </div>
         <div class="prompt-create-box">
           <input class="z-input" id="newPromptTitle" placeholder="Prompt title">

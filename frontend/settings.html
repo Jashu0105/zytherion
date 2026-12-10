@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Settings — Zytherion AI</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="zytherion-theme.css">
   <link rel="stylesheet" href="account-pages.css">
   <script src="theme-init.js"></script>
@@ -20,7 +21,7 @@
         </div>
       </div>
       <nav class="topbar-actions" aria-label="Workspace navigation">
-        <a href="index.html" class="z-btn">← Workspace</a>
+        <a href="index.html" class="z-btn">Workspace</a>
         <a href="dashboard.html" class="z-btn">Dashboard</a>
         <a href="profile.html" class="z-btn">Profile</a>
         <button type="button" class="z-btn z-btn-danger" id="topLogoutBtn">Sign Out</button>
@@ -36,10 +37,10 @@
             type="search"
             class="z-input"
             id="settingsSearchInput"
-            placeholder="Search settings..."
+            placeholder="Search"
             aria-label="Search settings"
           >
-          <button type="button" class="z-search-clear" id="clearSettingsSearchBtn" aria-label="Clear search">✕</button>
+          <button type="button" class="z-search-clear" id="clearSettingsSearchBtn" aria-label="Clear search">Clear</button>
         </div>
         <div class="page-subtitle" id="settingsSearchMeta" aria-live="polite"></div>
 
@@ -351,7 +352,7 @@
                   placeholder="Search conversations by title or message content..."
                   aria-label="Search persisted conversations"
                 >
-                <button type="button" class="z-search-clear" id="clearConvSearchBtn" aria-label="Clear search">✕</button>
+                <button type="button" class="z-search-clear" id="clearConvSearchBtn" aria-label="Clear search">Clear</button>
               </div>
               <button type="button" class="z-btn z-btn-primary" id="runSearchBtn">Search</button>
             </div>
@@ -423,7 +424,7 @@
               <div class="z-search-field setting-control-wide">
                 <span class="z-search-icon" id="auditSearchIcon"></span>
                 <input type="search" class="z-input" id="auditFilterInput" placeholder="Filter audit log...">
-                <button type="button" class="z-search-clear" id="clearAuditFilterBtn" aria-label="Clear filter">✕</button>
+                <button type="button" class="z-search-clear" id="clearAuditFilterBtn" aria-label="Clear filter">Clear</button>
               </div>
             </div>
             <div id="auditLogsList"></div>

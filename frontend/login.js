@@ -14,17 +14,21 @@
 
   tabLoginBtn.addEventListener("click", () => {
     tabLoginBtn.classList.add("active");
+    tabLoginBtn.setAttribute("aria-selected", "true");
     tabRegisterBtn.classList.remove("active");
-    loginForm.style.display = "block";
-    registerForm.style.display = "none";
+    tabRegisterBtn.setAttribute("aria-selected", "false");
+    loginForm.hidden = false;
+    registerForm.hidden = true;
     alertBox.className = "alert-box";
   });
 
   tabRegisterBtn.addEventListener("click", () => {
     tabRegisterBtn.classList.add("active");
+    tabRegisterBtn.setAttribute("aria-selected", "true");
     tabLoginBtn.classList.remove("active");
-    registerForm.style.display = "block";
-    loginForm.style.display = "none";
+    tabLoginBtn.setAttribute("aria-selected", "false");
+    registerForm.hidden = false;
+    loginForm.hidden = true;
     alertBox.className = "alert-box";
   });
 

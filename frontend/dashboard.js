@@ -1,7 +1,6 @@
 // ============================================================================
-// ZYTHERION AI — COMMAND DASHBOARD CONTROLLER
-// Connects to existing Zytherion endpoints when authenticated and clearly labels
-// demo data when unauthenticated or when blueprint-only workflows are shown.
+// ZYTHERION AI — COMMAND DECK CONTROLLER (UNSLOP EDITION)
+// Connects to Express/Render APIs when authenticated; clearly labels demo data.
 // ============================================================================
 (function () {
   "use strict";
@@ -9,94 +8,82 @@
   const { apiJson, ensureValidToken } = window.ZytherionAPI;
   const UI = window.ZytherionUI;
 
-  const DASH_ICON_PATHS = {
-    overview: '<rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect>',
-    models: '<rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3"></path><path d="M15 1v3"></path><path d="M9 20v3"></path><path d="M15 20v3"></path><path d="M20 9h3"></path><path d="M20 14h3"></path><path d="M1 9h3"></path><path d="M1 14h3"></path>',
-    workflows: '<polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line>',
-    projects: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>',
-    activity: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>',
-    bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path>',
-    menu: '<line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>',
-  };
-
-  function dashIcon(name, size = 16) {
-    if (DASH_ICON_PATHS[name]) {
-      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DASH_ICON_PATHS[name]}</svg>`;
-    }
-    return UI.iconSvg(name, size);
-  }
+  const WORKFLOW_PREFS_KEY = "zytherion_workflow_prefs_v1";
 
   const DEMO_MODELS = [
     {
       providerKey: "demo",
       providerName: "Demo Catalog",
-      modelIdentifier: "demo/zytherion-reasoning",
-      displayName: "Reasoning Preview Model",
-      description: "Sample reasoning model entry shown when no authenticated provider session is active.",
-      availabilityStatus: "demo",
+      modelIdentifier: "openai/gpt-4o-mini",
+      displayName: "GPT-4o Mini (Demo Preview)",
+      description: "Fast multimodal routing target. Sign in to query live provider connectivity.",
+      categories: ["general", "fast", "coding"],
+      capabilities: { streaming: true, tools: true, vision: true, reasoning: false },
       contextWindow: 128000,
-      capabilities: { streaming: true, tools: true, reasoning: true },
+      availabilityStatus: "available",
       isDemo: true,
     },
     {
       providerKey: "demo",
       providerName: "Demo Catalog",
-      modelIdentifier: "demo/zytherion-fast",
-      displayName: "Low-Latency Preview Model",
-      description: "Sample fast-response model card for UI inspection before provider authentication.",
-      availabilityStatus: "demo",
-      contextWindow: 32768,
-      capabilities: { streaming: true, tools: false, reasoning: false },
+      modelIdentifier: "google/gemma-4-31b-it:free",
+      displayName: "Google Gemma 4 31B (Demo Preview)",
+      description: "262K-context open-weight model entry. Live status requires an authenticated session.",
+      categories: ["general", "coding", "research"],
+      capabilities: { streaming: true, tools: true, vision: true, reasoning: false },
+      contextWindow: 262144,
+      availabilityStatus: "available",
       isDemo: true,
     },
     {
       providerKey: "demo",
       providerName: "Demo Catalog",
-      modelIdentifier: "demo/zytherion-offline",
-      displayName: "Disconnected Endpoint Sample",
-      description: "Illustrates how unavailable or unconfigured provider models appear in the registry.",
+      modelIdentifier: "anthropic/claude-3-5-sonnet",
+      displayName: "Claude 3.5 Sonnet (Demo Unconfigured)",
+      description: "Shown as unconfigured in demo preview until an organization key is connected.",
+      categories: ["reasoning", "coding", "research"],
+      capabilities: { streaming: true, tools: true, vision: true, reasoning: true },
+      contextWindow: 200000,
       availabilityStatus: "unavailable",
-      contextWindow: 65536,
-      capabilities: { streaming: false, tools: false, reasoning: false },
       isDemo: true,
     },
   ];
 
   const WORKFLOW_BLUEPRINTS = [
     {
-      id: "wf-arch-audit",
-      title: "Architecture Risk Review",
+      id: "wf-arch-review",
+      title: "API & Security Audit",
       category: "Engineering",
       status: "Ready",
-      summary: "Structured pre-change inspection for API contracts, auth boundaries, and blast radius.",
+      summary: "Structured checklist for auditing API boundaries, token handling, and input validation.",
       steps: [
-        "Map entry points, route handlers, and data models in scope.",
-        "Identify auth, CSP, and backward-compatibility invariants.",
-        "Produce a scoped change plan with rollback criteria.",
+        "Inspect request handlers for schema validation and permission checks.",
+        "Trace secret resolution to confirm zero leakage in client payloads.",
+        "Record exact verified checks and unverified integration boundaries.",
       ],
-      prompt: "Run an architecture risk review covering route contracts, auth checks, and rollback boundaries before editing.",
+      prompt: "Audit our Express API endpoints for input validation, RBAC enforcement, and credential masking without leaking secrets.",
     },
     {
       id: "wf-ui-unslop",
       title: "Frontend Craft & Contrast Audit",
       category: "Design",
       status: "Ready",
-      summary: "Redline pass across spacing, contrast, responsive breakpoints, and keyboard accessibility.",
+      summary: "Redline audit across 4px rhythm, contrast ratios, responsive layout, and keyboard focus.",
       steps: [
-        "Verify 4px spacing scale and aligned columns across cards and nav.",
-        "Check Midnight Navy / Deep Navy contrast and restrained accent usage.",
-        "Confirm mobile drawer navigation and zero horizontal overflow.",
+        "Verify 4px spacing scale and aligned columns across tables and navigation.",
+        "Check neutral charcoal-ink surface hierarchy and restrained signal accents.",
+        "Confirm mobile drawer navigation and zero horizontal overflow at 320px.",
       ],
-      prompt: "Audit this frontend screen for spacing rhythm, contrast, keyboard focus states, and mobile overflow.",
+      prompt: "Audit this interface for 4px spacing rhythm, contrast, keyboard focus states, and mobile overflow at 320px.",
     },
     {
       id: "wf-incident-triage",
       title: "Provider Fallback Triage",
       category: "Operations",
       status: "Paused",
-      summary: "Diagnostic template for tracing latency spikes or fallback triggers across model providers.",
+      summary: "Diagnostic template for tracing latency spikes and fallback routing across providers.",
       steps: [
-        "Inspect recent usage summary for error and fallback counts.",
+        "Inspect usage summary for error and fallback counts.",
         "Check provider connection status without exposing stored secrets.",
         "Document root cause and verify recovery on targeted requests.",
       ],
@@ -122,14 +109,14 @@
       id: "demo-proj-core",
       name: "Core Platform Governance",
       experienceMode: "business",
-      description: "Sample project illustrating scoped instructions and knowledge notes.",
+      description: "Sample business project illustrating scoped instructions and knowledge notes.",
       isDemo: true,
     },
     {
       id: "demo-proj-ui",
       name: "Interface Design System",
       experienceMode: "personal",
-      description: "Sample design-system project preview prior to workspace login.",
+      description: "Sample personal design-system project preview prior to workspace login.",
       isDemo: true,
     },
   ];
@@ -139,7 +126,7 @@
       id: "demo-act-1",
       kind: "conversation",
       title: "Sample: Multi-provider latency comparison",
-      detail: "Demo conversation entry • Sign in to view your real conversation history",
+      detail: "Demo conversation entry · Sign in to view real history",
       timestamp: null,
       isDemo: true,
     },
@@ -147,10 +134,23 @@
       id: "demo-act-2",
       kind: "audit",
       title: "Sample: Organization policy snapshot",
-      detail: "Demo audit placeholder • Real logs load for workspace admins after login",
+      detail: "Demo audit placeholder · Real logs load for admins after login",
       timestamp: null,
       isDemo: true,
     },
+  ];
+
+  const DEMO_SERIES = [
+    { label: "D-9", requests: 14, latencyMs: 640 },
+    { label: "D-8", requests: 18, latencyMs: 610 },
+    { label: "D-7", requests: 12, latencyMs: 680 },
+    { label: "D-6", requests: 21, latencyMs: 590 },
+    { label: "D-5", requests: 16, latencyMs: 620 },
+    { label: "D-4", requests: 24, latencyMs: 560 },
+    { label: "D-3", requests: 19, latencyMs: 605 },
+    { label: "D-2", requests: 28, latencyMs: 540 },
+    { label: "D-1", requests: 22, latencyMs: 585 },
+    { label: "Today", requests: 26, latencyMs: 550 },
   ];
 
   const VALID_VIEWS = new Set(["overview", "models", "workflows", "projects", "activity", "settings"]);
@@ -161,6 +161,7 @@
     loading: true,
     searchQuery: "",
     modelFilter: "all",
+    modelSort: "default",
     activityFilter: "all",
     selectedModelKey: null,
     selectedWorkflowId: WORKFLOW_BLUEPRINTS[0].id,
@@ -180,7 +181,7 @@
 
   function loadWorkflowPrefs() {
     try {
-      const raw = localStorage.getItem("zytherion_workflow_prefs");
+      const raw = localStorage.getItem(WORKFLOW_PREFS_KEY);
       return raw ? JSON.parse(raw) : {};
     } catch {
       return {};
@@ -189,27 +190,37 @@
 
   function saveWorkflowPrefs() {
     try {
-      localStorage.setItem("zytherion_workflow_prefs", JSON.stringify(state.workflowPrefs));
+      localStorage.setItem(WORKFLOW_PREFS_KEY, JSON.stringify(state.workflowPrefs));
     } catch {
-      // Ignore storage quota restrictions
+      // Ignore storage quota errors
     }
   }
 
   function initIcons() {
-    document.querySelectorAll("[data-dash-icon]").forEach((el) => {
-      el.innerHTML = dashIcon(el.dataset.dashIcon, 16);
-    });
     const iconMap = {
-      dashSearchIcon: ["search", 14],
-      clearSearchIcon: ["close", 14],
-      dashNotifIcon: ["bell", 16],
-      openSidebarIcon: ["menu", 16],
-      closeSidebarIcon: ["close", 15],
+      overview: "overview",
+      models: "cpu",
+      workflows: "layers",
+      projects: "folder",
+      activity: "activity",
+      settings: "settings",
     };
-    Object.entries(iconMap).forEach(([id, [name, size]]) => {
-      const el = document.getElementById(id);
-      if (el) el.innerHTML = dashIcon(name, size);
+    document.querySelectorAll("[data-dash-icon]").forEach((el) => {
+      const key = iconMap[el.dataset.dashIcon] || "overview";
+      el.innerHTML = UI.iconSvg(key, 16);
     });
+
+    const singleMap = [
+      ["openSidebarIcon", "menu", 16],
+      ["closeSidebarIcon", "close", 16],
+      ["dashSearchIcon", "search", 15],
+      ["clearSearchIcon", "close", 14],
+      ["dashNotifIcon", "bell", 16],
+    ];
+    for (const [id, name, size] of singleMap) {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = UI.iconSvg(name, size);
+    }
     UI.wireSearchFields(document);
   }
 
@@ -226,16 +237,16 @@
   }
 
   function closePopovers() {
-    const notifPanel = document.getElementById("dashNotifPanel");
-    const profileMenu = document.getElementById("dashProfileMenu");
-    if (notifPanel) notifPanel.hidden = true;
-    if (profileMenu) profileMenu.hidden = true;
+    const notif = document.getElementById("dashNotifPanel");
+    const menu = document.getElementById("dashProfileMenu");
+    if (notif) notif.hidden = true;
+    if (menu) menu.hidden = true;
     document.getElementById("dashNotifBtn")?.setAttribute("aria-expanded", "false");
     document.getElementById("dashProfileBtn")?.setAttribute("aria-expanded", "false");
   }
 
-  function switchView(view, updateHash = true) {
-    const next = VALID_VIEWS.has(view) ? view : "overview";
+  function switchView(viewName, updateHash = true) {
+    const next = VALID_VIEWS.has(viewName) ? viewName : "overview";
     state.activeView = next;
 
     document.querySelectorAll("#dashNav .dash-nav-item").forEach((btn) => {
@@ -307,7 +318,7 @@
       items.push({
         id: "demo-mode",
         title: "Demo preview active",
-        detail: "Sign in to load live model registry status, usage metrics, and projects.",
+        detail: "Sign in to load live model registry status, usage telemetry, and projects.",
         unread: true,
       });
     } else {
@@ -315,26 +326,25 @@
       items.push({
         id: "live-models",
         title: `${availCount} live model${availCount === 1 ? "" : "s"} available`,
-        detail: "Model availability reflects your active organization registry.",
-        unread: availCount === 0,
+        detail: "Synced with organization provider registry.",
+        unread: false,
       });
     }
-
     state.notifications = items;
     renderNotifications();
   }
 
   function renderNotifications() {
     const list = document.getElementById("dashNotifList");
-    const badge = document.getElementById("dashNotifCount");
-    const unreadCount = state.notifications.filter((n) => n.unread).length;
-    if (badge) {
-      badge.textContent = String(unreadCount);
-      badge.hidden = unreadCount === 0;
+    const countBadge = document.getElementById("dashNotifCount");
+    const unread = state.notifications.filter((n) => n.unread).length;
+    if (countBadge) {
+      countBadge.textContent = String(unread);
+      countBadge.hidden = unread === 0;
     }
     if (!list) return;
     if (!state.notifications.length) {
-      list.innerHTML = `<div class="dash-notif-item">No notifications.</div>`;
+      list.innerHTML = `<div class="dash-notif-item">No notifications</div>`;
       return;
     }
     list.innerHTML = state.notifications
@@ -415,8 +425,14 @@
     return String(text || "").toLowerCase().includes(q);
   }
 
+  function formatContextLabel(ctx) {
+    if (!ctx) return "Standard";
+    const k = Math.round(Number(ctx) / 1000);
+    return `${k.toLocaleString()}K`;
+  }
+
   function getFilteredModels() {
-    return state.models.filter((m) => {
+    const filtered = state.models.filter((m) => {
       const status = m.isDemo && m.availabilityStatus !== "unavailable" ? "demo" : m.availabilityStatus;
       const matchesFilter =
         state.modelFilter === "all"
@@ -427,6 +443,14 @@
       const matchesQuery = matchesSearch(`${m.displayName} ${m.providerName} ${m.modelIdentifier} ${m.description}`);
       return matchesFilter && matchesQuery;
     });
+
+    if (state.modelSort === "context") {
+      return filtered.slice().sort((a, b) => (Number(b.contextWindow) || 0) - (Number(a.contextWindow) || 0));
+    }
+    if (state.modelSort === "name") {
+      return filtered.slice().sort((a, b) => String(a.displayName || "").localeCompare(String(b.displayName || "")));
+    }
+    return filtered;
   }
 
   function getFilteredWorkflows() {
@@ -456,7 +480,7 @@
       id: c.id,
       kind: "conversation",
       title: c.title || "Untitled conversation",
-      detail: `${c.experienceMode || "personal"} conversation • ${c.pinned ? "Pinned" : "Standard"}`,
+      detail: `${c.experienceMode || "personal"} · ${c.pinned ? "Pinned" : "Thread"}`,
       timestamp: c.updatedAt || c.createdAt || null,
       href: `index.html?convId=${encodeURIComponent(c.id)}`,
       isDemo: false,
@@ -466,7 +490,7 @@
       id: l._id || `audit-${idx}`,
       kind: "audit",
       title: l.summary || l.action || "Audit event",
-      detail: `${l.action || "event"} • ${l.actorEmail || "system"}`,
+      detail: `${l.action || "event"} · ${l.actorEmail || "system"}`,
       timestamp: l.createdAt || null,
       isDemo: false,
     }));
@@ -485,19 +509,24 @@
     const statusMeta = document.getElementById("sidebarStatusMeta");
     const healthOk = state.health?.status === "ok";
 
-    if (dot) {
-      dot.className = `dash-status-dot ${healthOk ? "online" : "offline"}`;
-    }
-    if (statusText) {
-      statusText.textContent = healthOk ? "API Reachable" : "API Offline";
-    }
+    if (dot) dot.className = `dash-status-dot ${healthOk ? "online" : "offline"}`;
+    if (statusText) statusText.textContent = healthOk ? "API online" : "API offline";
     if (statusMeta) {
       statusMeta.textContent = state.authenticated
-        ? "Live authenticated session"
+        ? "live · authenticated"
         : healthOk
-        ? "Demo mode (not signed in)"
-        : "No backend connection";
+        ? "demo · guest preview"
+        : "offline · no connection";
     }
+
+    const navModels = document.getElementById("navModelsCount");
+    const navWorkflows = document.getElementById("navWorkflowsCount");
+    const navProjects = document.getElementById("navProjectsCount");
+    const navActivity = document.getElementById("navActivityCount");
+    if (navModels) navModels.textContent = String(state.models.length);
+    if (navWorkflows) navWorkflows.textContent = String(WORKFLOW_BLUEPRINTS.length);
+    if (navProjects) navProjects.textContent = String(getFilteredProjects().length);
+    if (navActivity) navActivity.textContent = String(getActivityEntries().length);
 
     const avatar = document.getElementById("dashUserAvatar");
     const userName = document.getElementById("dashUserName");
@@ -513,8 +542,8 @@
       const display = state.user.name || state.user.email || "User";
       if (avatar) avatar.textContent = display.trim().charAt(0).toUpperCase() || "Z";
       if (userName) userName.textContent = display;
-      if (userRole) userRole.textContent = `${state.orgData?.membership?.role || "member"} • Live`;
-      if (summary) summary.textContent = `${state.user.email} • ${state.orgData?.organization?.name || "Zytherion Technologies"}`;
+      if (userRole) userRole.textContent = `${state.orgData?.membership?.role || "member"} · live`;
+      if (summary) summary.textContent = `${state.user.email} · ${state.orgData?.organization?.name || "Zytherion Technologies"}`;
       if (signInLink) signInLink.hidden = true;
       if (logoutBtn) logoutBtn.hidden = false;
       if (bannerBadge) {
@@ -522,13 +551,13 @@
         bannerBadge.textContent = "Live Workspace";
       }
       if (bannerText) {
-        bannerText.textContent = "Models, usage statistics, and projects reflect live workspace API responses. Workflow blueprints remain local templates.";
+        bannerText.textContent = "Models, usage telemetry, and projects reflect live API responses. Workflow blueprints remain local templates.";
       }
       if (bannerSignIn) bannerSignIn.hidden = true;
     } else {
       if (avatar) avatar.textContent = "G";
       if (userName) userName.textContent = "Guest Preview";
-      if (userRole) userRole.textContent = "Demo Data";
+      if (userRole) userRole.textContent = "Demo data";
       if (summary) summary.textContent = "Sign in to load live model availability and usage telemetry.";
       if (signInLink) signInLink.hidden = false;
       if (logoutBtn) logoutBtn.hidden = true;
@@ -538,8 +567,8 @@
       }
       if (bannerText) {
         bannerText.textContent = healthOk
-          ? "Server health check succeeded, but you are not signed in. Sample metrics and models below are Demo Data, not live AI connectivity."
-          : "Backend API is unreachable. Showing offline Demo Data placeholders without live AI connectivity.";
+          ? "API health check passed, but no session is active. Metrics and registry samples are Demo Data."
+          : "Backend API unreachable. Showing offline Demo Data placeholders without live connectivity.";
       }
       if (bannerSignIn) bannerSignIn.hidden = false;
     }
@@ -554,11 +583,160 @@
         const pCount = getFilteredProjects().length;
         const aCount = getActivityEntries().length;
         searchBanner.hidden = false;
-        searchSummary.textContent = `Search "${q}": ${mCount} model${mCount === 1 ? "" : "s"}, ${wCount} workflow${wCount === 1 ? "" : "s"}, ${pCount} project${pCount === 1 ? "" : "s"}, ${aCount} activity item${aCount === 1 ? "" : "s"}.`;
+        searchSummary.textContent = `Filter "${q}": ${mCount} model${mCount === 1 ? "" : "s"}, ${wCount} workflow${wCount === 1 ? "" : "s"}, ${pCount} project${pCount === 1 ? "" : "s"}, ${aCount} activity item${aCount === 1 ? "" : "s"}`;
       } else {
         searchBanner.hidden = true;
       }
     }
+  }
+
+  function buildDailyTelemetrySeries() {
+    if (!state.authenticated || !state.usageSummary) {
+      return { isLive: false, points: DEMO_SERIES };
+    }
+    const recs = state.usageSummary.recentRecords || [];
+    if (!recs.length) {
+      return {
+        isLive: true,
+        points: [
+          { label: "D-4", requests: 0, latencyMs: 0 },
+          { label: "D-3", requests: 0, latencyMs: 0 },
+          { label: "D-2", requests: 0, latencyMs: 0 },
+          { label: "D-1", requests: 0, latencyMs: 0 },
+          { label: "Today", requests: 0, latencyMs: 0 },
+        ],
+      };
+    }
+
+    const byDay = new Map();
+    for (const r of recs) {
+      const iso = r.createdAt ? String(r.createdAt).slice(0, 10) : "Current";
+      const prev = byDay.get(iso) || { label: iso.slice(5), requests: 0, latencySum: 0 };
+      prev.requests += 1;
+      prev.latencySum += Number(r.latencyMs) || 0;
+      byDay.set(iso, prev);
+    }
+
+    const sortedKeys = Array.from(byDay.keys()).sort().slice(-10);
+    const points = sortedKeys.map((k) => {
+      const entry = byDay.get(k);
+      return {
+        label: entry.label,
+        requests: entry.requests,
+        latencyMs: entry.requests ? Math.round(entry.latencySum / entry.requests) : 0,
+      };
+    });
+    return { isLive: true, points };
+  }
+
+  function smoothPath(pts) {
+    if (!pts.length) return "";
+    if (pts.length === 1) return `M ${pts[0].x} ${pts[0].y}`;
+    let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i];
+      const p1 = pts[i + 1];
+      const cx = ((p0.x + p1.x) / 2).toFixed(1);
+      d += ` C ${cx} ${p0.y.toFixed(1)}, ${cx} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+    }
+    return d;
+  }
+
+  function renderTelemetryChart() {
+    const container = document.getElementById("overviewChartContainer");
+    const badge = document.getElementById("telemetrySeriesBadge");
+    const sub = document.getElementById("telemetryChartSub");
+    if (!container) return;
+
+    const { isLive, points } = buildDailyTelemetrySeries();
+    if (badge) {
+      badge.className = `z-badge ${isLive ? "available" : "warning"}`;
+      badge.textContent = isLive ? "Live · 30d window" : "Sample baseline";
+    }
+    if (sub) {
+      sub.textContent = isLive
+        ? "Aggregated from organization usage records"
+        : "Sample reference curve · sign in for measured requests";
+    }
+
+    const w = 640;
+    const h = 196;
+    const padL = 36;
+    const padR = 16;
+    const padT = 16;
+    const padB = 28;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+
+    const maxReq = Math.max(10, ...points.map((p) => p.requests));
+    const maxLat = Math.max(400, ...points.map((p) => p.latencyMs));
+
+    const reqCoords = points.map((p, idx) => ({
+      x: padL + (points.length === 1 ? plotW / 2 : (idx / (points.length - 1)) * plotW),
+      y: padT + plotH - (p.requests / maxReq) * plotH,
+      ...p,
+    }));
+
+    const latCoords = points.map((p, idx) => ({
+      x: padL + (points.length === 1 ? plotW / 2 : (idx / (points.length - 1)) * plotW),
+      y: padT + plotH - (p.latencyMs / maxLat) * (plotH * 0.75),
+    }));
+
+    const lineD = smoothPath(reqCoords);
+    const latD = smoothPath(latCoords);
+    const areaD = reqCoords.length
+      ? `${lineD} L ${reqCoords[reqCoords.length - 1].x.toFixed(1)} ${padT + plotH} L ${reqCoords[0].x.toFixed(1)} ${padT + plotH} Z`
+      : "";
+
+    const gridLines = [0, 0.33, 0.66, 1].map((ratio) => {
+      const y = (padT + plotH * ratio).toFixed(1);
+      const val = Math.round(maxReq * (1 - ratio));
+      return `<line class="dash-chart-gridline" x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}"></line>
+              <text class="dash-chart-axis-text" x="0" y="${Number(y) + 3}">${val}</text>`;
+    }).join("");
+
+    const labelStep = points.length > 6 ? 2 : 1;
+    const xLabels = reqCoords
+      .filter((_, idx) => idx % labelStep === 0 || idx === reqCoords.length - 1)
+      .map(
+        (pt) =>
+          `<text class="dash-chart-axis-text" x="${pt.x.toFixed(1)}" y="${h - 6}" text-anchor="middle">${UI.escapeHtml(
+            pt.label
+          )}</text>`
+      )
+      .join("");
+
+    const dots = reqCoords
+      .map(
+        (pt) =>
+          `<circle class="dash-chart-dot" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3"><title>${UI.escapeHtml(
+            `${pt.label}: ${pt.requests} requests, ${pt.latencyMs} ms avg latency`
+          )}</title></circle>`
+      )
+      .join("");
+
+    container.innerHTML = `
+      <svg class="dash-chart-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Request volume and latency trend chart">
+        <defs>
+          <linearGradient id="zytherionAreaFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#37D5F2" stop-opacity="0.18"></stop>
+            <stop offset="100%" stop-color="#37D5F2" stop-opacity="0"></stop>
+          </linearGradient>
+        </defs>
+        ${gridLines}
+        <path d="${areaD}" fill="url(#zytherionAreaFill)"></path>
+        <path class="dash-chart-baseline" d="${latD}"></path>
+        <path class="dash-chart-line" d="${lineD}"></path>
+        ${dots}
+        ${xLabels}
+      </svg>
+      <div class="dash-chart-legend">
+        <div class="dash-legend-items">
+          <span class="dash-legend-item"><span class="dash-legend-swatch"></span>Requests</span>
+          <span class="dash-legend-item"><span class="dash-legend-swatch baseline"></span>Latency profile (peak ${maxLat} ms)</span>
+        </div>
+        <span>${isLive ? "Provider-measured telemetry" : "Sample curve"}</span>
+      </div>`;
   }
 
   function renderOverview() {
@@ -566,63 +744,55 @@
     if (welcome) {
       const orgName = state.orgData?.organization?.name || "Zytherion Technologies";
       welcome.textContent = state.authenticated && state.user
-        ? `${state.user.name || state.user.email} — ${orgName} (${state.experienceMode} view).`
-        : `${orgName} command preview — sign in for live organization telemetry.`;
+        ? `${orgName} · ${state.experienceMode} context · ${state.user.email}`
+        : `${orgName} · Preview mode · Sign in for live organization metrics`;
     }
 
     const statsGrid = document.getElementById("overviewStatsGrid");
     if (statsGrid) {
       if (state.loading) {
-        statsGrid.innerHTML = `<div class="dash-stat-card"><div class="z-skeleton"></div></div>`.repeat(4);
+        statsGrid.innerHTML = `<div class="dash-kpi-cell"><div class="z-skeleton"></div></div>`.repeat(3);
       } else if (state.authenticated && state.usageSummary) {
         const totals = state.usageSummary.totals || {};
         const measured = totals.measuredUsage || {};
         const availModels = state.models.filter((m) => m.availabilityStatus === "available").length;
         statsGrid.innerHTML = `
-          <div class="dash-stat-card">
-            <div class="dash-stat-top"><span class="dash-stat-label">Requests (30d)</span><span class="z-badge available">Live</span></div>
-            <div class="dash-stat-value">${(totals.requests ?? 0).toLocaleString()}</div>
-            <div class="dash-stat-note">${totals.successfulRequests ?? 0} ok • ${totals.errorRequests ?? 0} errors</div>
+          <div class="dash-kpi-cell">
+            <div class="dash-kpi-label">Requests (30d)</div>
+            <div class="dash-kpi-value">${(totals.requests ?? 0).toLocaleString()}</div>
+            <div class="dash-kpi-note">${totals.successfulRequests ?? 0} ok · ${totals.errorRequests ?? 0} errors</div>
           </div>
-          <div class="dash-stat-card">
-            <div class="dash-stat-top"><span class="dash-stat-label">Measured tokens</span><span class="z-badge available">Live</span></div>
-            <div class="dash-stat-value">${(measured.totalTokens ?? 0).toLocaleString()}</div>
-            <div class="dash-stat-note">${(measured.inputTokens ?? 0).toLocaleString()} in / ${(measured.outputTokens ?? 0).toLocaleString()} out</div>
+          <div class="dash-kpi-cell">
+            <div class="dash-kpi-label">Measured tokens</div>
+            <div class="dash-kpi-value">${(measured.totalTokens ?? 0).toLocaleString()}</div>
+            <div class="dash-kpi-note">${(measured.inputTokens ?? 0).toLocaleString()} in / ${(measured.outputTokens ?? 0).toLocaleString()} out</div>
           </div>
-          <div class="dash-stat-card">
-            <div class="dash-stat-top"><span class="dash-stat-label">Average latency</span><span class="z-badge available">Live</span></div>
-            <div class="dash-stat-value">${totals.avgLatencyMs ?? 0} ms</div>
-            <div class="dash-stat-note">Measured end-to-end</div>
-          </div>
-          <div class="dash-stat-card">
-            <div class="dash-stat-top"><span class="dash-stat-label">Available models</span><span class="z-badge available">Live</span></div>
-            <div class="dash-stat-value">${availModels}</div>
-            <div class="dash-stat-note">${state.models.length} registered total</div>
+          <div class="dash-kpi-cell">
+            <div class="dash-kpi-label">Average latency</div>
+            <div class="dash-kpi-value">${totals.avgLatencyMs ?? 0} ms</div>
+            <div class="dash-kpi-note">${availModels} live model${availModels === 1 ? "" : "s"} active</div>
           </div>`;
       } else {
         statsGrid.innerHTML = `
-          <div class="dash-stat-card">
-            <div class="dash-stat-top"><span class="dash-stat-label">Sample requests</span><span class="z-badge warning">Demo</span></div>
-            <div class="dash-stat-value">142</div>
-            <div class="dash-stat-note">Demo placeholder • Sign in for live data</div>
+          <div class="dash-kpi-cell">
+            <div class="dash-kpi-label">Sample requests</div>
+            <div class="dash-kpi-value">142</div>
+            <div class="dash-kpi-note">Demo baseline · 30d reference</div>
           </div>
-          <div class="dash-stat-card">
-            <div class="dash-stat-top"><span class="dash-stat-label">Sample tokens</span><span class="z-badge warning">Demo</span></div>
-            <div class="dash-stat-value">84,210</div>
-            <div class="dash-stat-note">Demo placeholder • Not measured usage</div>
+          <div class="dash-kpi-cell">
+            <div class="dash-kpi-label">Sample tokens</div>
+            <div class="dash-kpi-value">84,210</div>
+            <div class="dash-kpi-note">Not live usage telemetry</div>
           </div>
-          <div class="dash-stat-card">
-            <div class="dash-stat-top"><span class="dash-stat-label">Sample latency</span><span class="z-badge warning">Demo</span></div>
-            <div class="dash-stat-value">610 ms</div>
-            <div class="dash-stat-note">Demo placeholder • Not live telemetry</div>
-          </div>
-          <div class="dash-stat-card">
-            <div class="dash-stat-top"><span class="dash-stat-label">Demo catalog models</span><span class="z-badge warning">Demo</span></div>
-            <div class="dash-stat-value">${DEMO_MODELS.length}</div>
-            <div class="dash-stat-note">No live provider session active</div>
+          <div class="dash-kpi-cell">
+            <div class="dash-kpi-label">Sample latency</div>
+            <div class="dash-kpi-value">610 ms</div>
+            <div class="dash-kpi-note">${DEMO_MODELS.length} catalog entries shown</div>
           </div>`;
       }
     }
+
+    renderTelemetryChart();
 
     const healthBadge = document.getElementById("overviewHealthBadge");
     const sysList = document.getElementById("overviewSystemStatus");
@@ -637,30 +807,31 @@
       sysList.innerHTML = `
         <div class="dash-list-row">
           <div class="dash-list-main">
-            <div class="dash-list-title">Express API Gateway</div>
-            <div class="dash-list-sub">Endpoint /api/health (${UI.escapeHtml(state.health?.tagline || "Intelligence. Without Limits.")})</div>
+            <div class="dash-list-title"><span class="dash-inline-dot ${healthOk ? "ok" : "err"}"></span>Express API Gateway</div>
+            <div class="dash-list-sub">/api/health status</div>
           </div>
-          <span class="z-badge ${healthOk ? "available" : "unavailable"}">${healthOk ? "Connected" : "Unreachable"}</span>
+          <div class="dash-list-meta">${healthOk ? "200 OK" : "offline"}</div>
         </div>
         <div class="dash-list-row">
           <div class="dash-list-main">
-            <div class="dash-list-title">Database Layer</div>
-            <div class="dash-list-sub">Storage mode reported by health check: ${UI.escapeHtml(dbMode)}</div>
+            <div class="dash-list-title"><span class="dash-inline-dot ${healthOk ? "ok" : "err"}"></span>Database Layer</div>
+            <div class="dash-list-sub">Configured persistence</div>
           </div>
-          <span class="z-badge ${healthOk ? "neutral" : "unavailable"}">${healthOk ? UI.escapeHtml(dbMode) : "Unknown"}</span>
+          <div class="dash-list-meta">${healthOk ? UI.escapeHtml(dbMode) : "unknown"}</div>
         </div>
         <div class="dash-list-row">
           <div class="dash-list-main">
-            <div class="dash-list-title">AI Model Connectivity</div>
-            <div class="dash-list-sub">${
-              state.authenticated
-                ? `${availModels} live model(s) verified available in organization registry`
-                : "Not authenticated — live provider credentials are not queried in guest preview"
-            }</div>
+            <div class="dash-list-title"><span class="dash-inline-dot ${state.authenticated ? (availModels > 0 ? "ok" : "warn") : "warn"}"></span>Model Registry</div>
+            <div class="dash-list-sub">${state.authenticated ? "Live provider sync" : "Guest catalog sample"}</div>
           </div>
-          <span class="z-badge ${state.authenticated ? (availModels > 0 ? "available" : "warning") : "warning"}">${
-        state.authenticated ? (availModels > 0 ? "Live Registry" : "No Live Models") : "Demo Only"
-      }</span>
+          <div class="dash-list-meta">${state.authenticated ? `${availModels} live` : "demo"}</div>
+        </div>
+        <div class="dash-list-row">
+          <div class="dash-list-main">
+            <div class="dash-list-title"><span class="dash-inline-dot ok"></span>Active Context</div>
+            <div class="dash-list-sub">Workspace project filter</div>
+          </div>
+          <div class="dash-list-meta">${UI.escapeHtml(state.experienceMode)}</div>
         </div>`;
     }
 
@@ -668,7 +839,7 @@
     if (projBox) {
       const list = getFilteredProjects().slice(0, 4);
       if (!list.length) {
-        projBox.innerHTML = `<div class="z-empty"><div class="z-empty-title">No matching projects</div><div>Create a project in the Chat Workspace or clear your search filter.</div></div>`;
+        projBox.innerHTML = `<div class="z-empty"><div class="z-empty-title">No ${UI.escapeHtml(state.experienceMode)} projects</div><div>Switch experience mode in Settings or create a project in Workspace.</div></div>`;
       } else {
         projBox.innerHTML = list
           .map(
@@ -678,7 +849,9 @@
               <div class="dash-list-title">${UI.highlightHtml(p.name, state.searchQuery)}</div>
               <div class="dash-list-sub">${UI.escapeHtml(p.description || "No description")}</div>
             </div>
-            <span class="z-badge ${p.isDemo ? "warning" : "neutral"}">${p.isDemo ? "Demo" : UI.escapeHtml(p.experienceMode || "personal")}</span>
+            <div class="dash-list-meta">
+              <span class="z-badge ${p.isDemo ? "warning" : "neutral"}">${p.isDemo ? "Demo" : UI.escapeHtml(p.experienceMode || "personal")}</span>
+            </div>
           </div>`
           )
           .join("");
@@ -718,39 +891,38 @@
     if (!list.length) {
       grid.innerHTML = `<div class="z-empty"><div class="z-empty-title">No models match current filter</div><div>Adjust your search query or status tab.</div></div>`;
     } else {
-      grid.innerHTML = list
+      const header = `
+        <div class="dash-table-head" aria-hidden="true">
+          <span>Model</span>
+          <span>Provider</span>
+          <span style="text-align:right;">Context</span>
+          <span style="text-align:right;">State</span>
+        </div>`;
+
+      const rows = list
         .map((m) => {
           const key = modelKey(m);
           const isSelected = state.selectedModelKey === key;
-          const badgeCls = m.isDemo
+          const dotCls = m.availabilityStatus === "available" ? "ok" : m.availabilityStatus === "unavailable" ? "err" : "warn";
+          const stateText = m.isDemo
             ? m.availabilityStatus === "unavailable"
-              ? "unavailable"
-              : "warning"
-            : m.availabilityStatus === "available"
-            ? "available"
-            : m.availabilityStatus === "unverified"
-            ? "unverified"
-            : "unavailable";
-          const badgeLabel = m.isDemo
-            ? m.availabilityStatus === "unavailable"
-              ? "Demo Unavailable"
-              : "Demo Data"
+              ? "demo off"
+              : "demo"
             : m.availabilityStatus || "unknown";
           return `
-          <button type="button" class="dash-item-card is-interactive ${isSelected ? "selected" : ""}" data-model-key="${UI.escapeHtml(key)}">
-            <div class="dash-card-head">
-              <span class="dash-card-title">${UI.highlightHtml(m.displayName, state.searchQuery)}</span>
-              <span class="z-badge ${badgeCls}">${UI.escapeHtml(badgeLabel)}</span>
+          <button type="button" class="dash-table-row ${isSelected ? "selected" : ""}" data-model-key="${UI.escapeHtml(key)}" role="option" aria-selected="${isSelected ? "true" : "false"}">
+            <div class="dash-list-main">
+              <span class="dash-row-name">${UI.highlightHtml(m.displayName, state.searchQuery)}</span>
+              <span class="dash-row-id">${UI.highlightHtml(m.modelIdentifier, state.searchQuery)}</span>
             </div>
-            <p class="dash-card-desc">${UI.highlightHtml(m.description || "Model registered for Zytherion workspace routing.", state.searchQuery)}</p>
-            <div class="dash-card-meta">
-              <span>${UI.escapeHtml(m.providerName || m.providerKey || "Registry")}</span>
-              <span>${m.contextWindow ? `${Number(m.contextWindow).toLocaleString()} ctx` : "Standard ctx"}</span>
-            </div>
+            <span class="dash-row-cell">${UI.escapeHtml(m.providerName || m.providerKey || "Registry")}</span>
+            <span class="dash-row-cell mono">${formatContextLabel(m.contextWindow)}</span>
+            <span class="dash-row-state"><span class="dash-inline-dot ${dotCls}"></span>${UI.escapeHtml(stateText)}</span>
           </button>`;
         })
         .join("");
 
+      grid.innerHTML = header + rows;
       grid.querySelectorAll("[data-model-key]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.selectedModelKey = btn.dataset.modelKey;
@@ -761,7 +933,7 @@
 
     const active = list.find((m) => modelKey(m) === state.selectedModelKey) || state.models.find((m) => modelKey(m) === state.selectedModelKey) || list[0];
     if (!active) {
-      detail.innerHTML = `<div class="z-empty"><div class="z-empty-title">No model selected</div><div>Select a model card when available.</div></div>`;
+      detail.innerHTML = `<div class="z-empty"><div class="z-empty-title">No model selected</div><div>Select a model row when available.</div></div>`;
       return;
     }
 
@@ -780,10 +952,11 @@
       <p class="dash-card-desc">${UI.escapeHtml(active.description || "Configured model entry.")}</p>
       <div class="dash-detail-section">
         <div class="dash-detail-label">Identifier &amp; Connectivity</div>
-        <div class="dash-card-desc">${UI.escapeHtml(active.modelIdentifier)} • ${
+        <div class="dash-row-id">${UI.escapeHtml(active.modelIdentifier)}</div>
+        <div class="dash-card-desc">${
       active.isDemo
-        ? "Static preview entry (not connected to live provider)"
-        : `Status: ${UI.escapeHtml(active.availabilityStatus || "unknown")}`
+        ? "Static preview entry (not connected to a live provider)"
+        : `Status: ${UI.escapeHtml(active.availabilityStatus || "unknown")} · Context: ${formatContextLabel(active.contextWindow)}`
     }</div>
       </div>
       <div class="dash-detail-section">
@@ -804,27 +977,34 @@
 
     const list = getFilteredWorkflows();
     if (!list.length) {
-      grid.innerHTML = `<div class="z-empty"><div class="z-empty-title">No workflows match filter</div><div>Clear the header search to view all workflow blueprints.</div></div>`;
+      grid.innerHTML = `<div class="z-empty"><div class="z-empty-title">No workflows match filter</div><div>Clear the search bar to view all workflow blueprints.</div></div>`;
     } else {
-      grid.innerHTML = list
+      const header = `
+        <div class="dash-table-head dash-wf-head" aria-hidden="true">
+          <span>Blueprint</span>
+          <span>Domain</span>
+          <span style="text-align:right;">Steps</span>
+          <span style="text-align:right;">State</span>
+        </div>`;
+
+      const rows = list
         .map((wf) => {
           const isSelected = state.selectedWorkflowId === wf.id;
-          const statusCls = wf.effectiveStatus === "Ready" ? "available" : "neutral";
+          const dotCls = wf.effectiveStatus === "Ready" ? "ok" : "warn";
           return `
-          <button type="button" class="dash-item-card is-interactive ${isSelected ? "selected" : ""}" data-workflow-id="${UI.escapeHtml(wf.id)}">
-            <div class="dash-card-head">
-              <span class="dash-card-title">${UI.highlightHtml(wf.title, state.searchQuery)}</span>
-              <span class="z-badge ${statusCls}">${UI.escapeHtml(wf.effectiveStatus)}</span>
+          <button type="button" class="dash-table-row dash-wf-row ${isSelected ? "selected" : ""}" data-workflow-id="${UI.escapeHtml(wf.id)}" role="option" aria-selected="${isSelected ? "true" : "false"}">
+            <div class="dash-list-main">
+              <span class="dash-row-name">${UI.highlightHtml(wf.title, state.searchQuery)}</span>
+              <span class="dash-row-id">local demo · ${UI.highlightHtml(wf.summary, state.searchQuery)}</span>
             </div>
-            <p class="dash-card-desc">${UI.highlightHtml(wf.summary, state.searchQuery)}</p>
-            <div class="dash-card-meta">
-              <span>${UI.escapeHtml(wf.category)} • Local Demo</span>
-              <span>${wf.steps.length} steps</span>
-            </div>
+            <span class="dash-row-cell">${UI.escapeHtml(wf.category)}</span>
+            <span class="dash-row-cell mono">${wf.steps.length}</span>
+            <span class="dash-row-state"><span class="dash-inline-dot ${dotCls}"></span>${UI.escapeHtml(wf.effectiveStatus)}</span>
           </button>`;
         })
         .join("");
 
+      grid.innerHTML = header + rows;
       grid.querySelectorAll("[data-workflow-id]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.selectedWorkflowId = btn.dataset.workflowId;
@@ -840,6 +1020,7 @@
     }
     const effStatus = state.workflowPrefs[active.id] || active.status;
     const nextStatus = effStatus === "Ready" ? "Paused" : "Ready";
+    const launchHref = `index.html?prompt=${encodeURIComponent(active.prompt)}`;
 
     detail.innerHTML = `
       <div class="dash-card-head">
@@ -852,11 +1033,11 @@
         <ol class="dash-steps-list">${active.steps.map((s) => `<li>${UI.escapeHtml(s)}</li>`).join("")}</ol>
       </div>
       <div class="dash-detail-section">
-        <div class="dash-detail-label">Actions (Local Preference / Prompt Copy)</div>
+        <div class="dash-detail-label">Actions</div>
         <div class="dash-head-actions">
+          <a href="${UI.escapeHtml(launchHref)}" class="z-btn z-btn-sm z-btn-primary">Launch in Workspace</a>
+          <button type="button" class="z-btn z-btn-sm" id="copyWorkflowPromptBtn">Copy Prompt</button>
           <button type="button" class="z-btn z-btn-sm" id="toggleWorkflowStatusBtn">Mark ${UI.escapeHtml(nextStatus)}</button>
-          <button type="button" class="z-btn z-btn-sm z-btn-primary" id="copyWorkflowPromptBtn">Copy Prompt</button>
-          <a href="index.html" class="z-btn z-btn-sm">Open Workspace</a>
         </div>
       </div>`;
 
@@ -877,7 +1058,7 @@
     if (!grid) return;
     const list = getFilteredProjects();
     if (!list.length) {
-      grid.innerHTML = `<div class="z-empty"><div class="z-empty-title">No projects found</div><div>Create projects inside the Chat Workspace or adjust your search filter.</div></div>`;
+      grid.innerHTML = `<div class="z-empty"><div class="z-empty-title">No projects in ${UI.escapeHtml(state.experienceMode)} mode</div><div>Switch experience mode in Settings or create projects in the Chat Workspace.</div></div>`;
       return;
     }
     grid.innerHTML = list
@@ -972,6 +1153,11 @@
       });
     });
 
+    document.getElementById("modelSortSelect")?.addEventListener("change", (e) => {
+      state.modelSort = e.target.value || "default";
+      renderModels();
+    });
+
     document.querySelectorAll("#activityTypeTabs .cat-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
         state.activityFilter = tab.dataset.activityFilter;
@@ -1061,6 +1247,12 @@
     });
 
     document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        searchInput?.focus();
+        searchInput?.select();
+        return;
+      }
       if (e.key === "Escape") {
         closeSidebar();
         closePopovers();

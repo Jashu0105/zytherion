@@ -3,66 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Command Dashboard — Zytherion AI</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Command Deck — Zytherion AI</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="zytherion-theme.css">
   <link rel="stylesheet" href="dashboard.css">
   <script src="theme-init.js"></script>
 </head>
 <body>
   <div class="dash-shell">
-    <!-- SIDEBAR NAVIGATION -->
+    <!-- SIDEBAR RAIL -->
     <aside class="dash-sidebar" id="dashSidebar" aria-label="Dashboard navigation">
       <div class="dash-brand">
         <a href="dashboard.html" class="dash-brand-link">
-          <img src="logo.jpeg" alt="Zytherion AI">
-          <div>
-            <div class="dash-brand-name">Zytherion AI</div>
-            <div class="dash-brand-tagline">Intelligence. Without Limits.</div>
-          </div>
+          <span class="z-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 7h14L5 17h14"></path>
+              <circle cx="19" cy="7" r="1.5"></circle>
+            </svg>
+          </span>
+          <span class="dash-brand-copy">
+            <span class="dash-brand-name">Zytherion AI</span>
+            <span class="dash-brand-tagline">Command deck</span>
+          </span>
         </a>
         <button type="button" class="z-icon-btn sm dash-mobile-only" id="closeDashSidebarBtn" aria-label="Close navigation menu">
           <span id="closeSidebarIcon"></span>
         </button>
       </div>
 
-      <nav class="dash-nav" id="dashNav" aria-label="Dashboard sections">
-        <button type="button" class="dash-nav-item active" data-view="overview" aria-current="page">
-          <span class="dash-nav-icon" data-dash-icon="overview"></span>
-          <span>Overview</span>
-        </button>
-        <button type="button" class="dash-nav-item" data-view="models">
-          <span class="dash-nav-icon" data-dash-icon="models"></span>
-          <span>AI Models</span>
-        </button>
-        <button type="button" class="dash-nav-item" data-view="workflows">
-          <span class="dash-nav-icon" data-dash-icon="workflows"></span>
-          <span>Workflows</span>
-        </button>
-        <button type="button" class="dash-nav-item" data-view="projects">
-          <span class="dash-nav-icon" data-dash-icon="projects"></span>
-          <span>Projects</span>
-        </button>
-        <button type="button" class="dash-nav-item" data-view="activity">
-          <span class="dash-nav-icon" data-dash-icon="activity"></span>
-          <span>Activity</span>
-        </button>
-        <button type="button" class="dash-nav-item" data-view="settings">
-          <span class="dash-nav-icon" data-dash-icon="settings"></span>
-          <span>Settings</span>
-        </button>
-      </nav>
+      <div class="dash-nav-groups" id="dashNav" aria-label="Dashboard sections">
+        <div class="dash-nav-group-label">Workspace</div>
+        <nav class="dash-nav">
+          <button type="button" class="dash-nav-item active" data-view="overview" aria-current="page">
+            <span class="dash-nav-icon" data-dash-icon="overview"></span>
+            <span class="dash-nav-label">Overview</span>
+          </button>
+          <button type="button" class="dash-nav-item" data-view="models">
+            <span class="dash-nav-icon" data-dash-icon="models"></span>
+            <span class="dash-nav-label">AI Models</span>
+            <span class="dash-nav-count" id="navModelsCount">--</span>
+          </button>
+          <button type="button" class="dash-nav-item" data-view="workflows">
+            <span class="dash-nav-icon" data-dash-icon="workflows"></span>
+            <span class="dash-nav-label">Workflows</span>
+            <span class="dash-nav-count" id="navWorkflowsCount">4</span>
+          </button>
+          <button type="button" class="dash-nav-item" data-view="projects">
+            <span class="dash-nav-icon" data-dash-icon="projects"></span>
+            <span class="dash-nav-label">Projects</span>
+            <span class="dash-nav-count" id="navProjectsCount">--</span>
+          </button>
+          <button type="button" class="dash-nav-item" data-view="activity">
+            <span class="dash-nav-icon" data-dash-icon="activity"></span>
+            <span class="dash-nav-label">Activity</span>
+            <span class="dash-nav-count" id="navActivityCount">--</span>
+          </button>
+        </nav>
 
-      <div class="dash-sidebar-status" id="sidebarConnectivityCard">
-        <div class="dash-status-row">
-          <span class="dash-status-dot" id="sidebarStatusDot" aria-hidden="true"></span>
-          <span class="dash-status-label" id="sidebarStatusText">Checking workspace</span>
-        </div>
-        <div class="dash-status-meta" id="sidebarStatusMeta">Verifying backend health</div>
+        <div class="dash-nav-group-label">Configuration</div>
+        <nav class="dash-nav">
+          <button type="button" class="dash-nav-item" data-view="settings">
+            <span class="dash-nav-icon" data-dash-icon="settings"></span>
+            <span class="dash-nav-label">Settings</span>
+          </button>
+        </nav>
       </div>
 
-      <div class="dash-sidebar-footer">
-        <a href="index.html" class="z-btn z-btn-primary dash-full-btn">Open Chat Workspace</a>
+      <div class="dash-sidebar-bottom">
+        <div class="dash-sidebar-status" id="sidebarConnectivityCard">
+          <div class="dash-status-row">
+            <span class="dash-status-dot" id="sidebarStatusDot" aria-hidden="true"></span>
+            <span class="dash-status-label" id="sidebarStatusText">Checking workspace</span>
+          </div>
+          <div class="dash-status-meta" id="sidebarStatusMeta">Verifying backend health</div>
+        </div>
+        <a href="index.html" class="z-btn z-btn-primary dash-full-btn">Open Workspace</a>
       </div>
     </aside>
     <div class="dash-backdrop" id="dashBackdrop"></div>
@@ -88,9 +104,10 @@
               type="search"
               class="z-input"
               id="dashSearchInput"
-              placeholder="Search models, workflows, projects, activity"
+              placeholder="Search"
               aria-label="Search dashboard"
             >
+            <span class="z-kbd dash-search-kbd" id="dashSearchKbd" aria-hidden="true">⌘K</span>
             <button type="button" class="z-search-clear" id="clearDashSearchBtn" aria-label="Clear search">
               <span id="clearSearchIcon"></span>
             </button>
@@ -132,11 +149,11 @@
               <span class="dash-avatar" id="dashUserAvatar" aria-hidden="true">G</span>
               <span class="dash-profile-meta">
                 <span class="dash-profile-name" id="dashUserName">Guest Preview</span>
-                <span class="dash-profile-role" id="dashUserRole">Unauthenticated</span>
+                <span class="dash-profile-role" id="dashUserRole">Demo data</span>
               </span>
             </button>
             <div class="dash-popover dash-profile-menu" id="dashProfileMenu" role="menu" hidden>
-              <div class="dash-profile-summary" id="dashProfileSummary">Sign in to load live workspace data.</div>
+              <div class="dash-profile-summary" id="dashProfileSummary">Sign in to load live workspace telemetry.</div>
               <a href="profile.html" class="z-menu-item" role="menuitem">Profile</a>
               <a href="settings.html" class="z-menu-item" role="menuitem">Full Settings</a>
               <a href="index.html" class="z-menu-item" role="menuitem">Chat Workspace</a>
@@ -150,10 +167,10 @@
       <div class="dash-mode-banner" id="dashModeBanner" role="status">
         <div class="dash-mode-banner-copy">
           <span class="z-badge warning" id="dashDataModeBadge">Demo Data</span>
-          <span id="dashDataModeText">Inspecting workspace connectivity. Sample metrics are labeled as demo data until authenticated.</span>
+          <span id="dashDataModeText">Inspecting workspace connectivity. Sample metrics are labeled until authenticated.</span>
         </div>
         <div class="dash-mode-banner-actions">
-          <button type="button" class="z-btn z-btn-sm" id="dashRefreshBtn">Refresh Status</button>
+          <button type="button" class="z-btn z-btn-sm" id="dashRefreshBtn">Refresh</button>
           <a href="login.html" class="z-btn z-btn-sm z-btn-primary" id="dashBannerSignIn">Sign In</a>
         </div>
       </div>
@@ -169,7 +186,7 @@
           <div class="dash-page-head">
             <div>
               <h1 class="dash-title" id="overviewHeading">Command Overview</h1>
-              <p class="dash-subtitle" id="overviewWelcomeText">Zytherion Technologies workspace summary and system readiness.</p>
+              <p class="dash-subtitle" id="overviewWelcomeText">Zytherion Technologies · Intelligence. Without Limits.</p>
             </div>
             <div class="dash-head-actions">
               <button type="button" class="z-btn z-btn-sm" data-switch-view="models">Inspect Models</button>
@@ -177,46 +194,61 @@
             </div>
           </div>
 
-          <div class="dash-stats-grid" id="overviewStatsGrid">
-            <div class="dash-stat-card"><div class="z-skeleton"></div></div>
-            <div class="dash-stat-card"><div class="z-skeleton"></div></div>
-            <div class="dash-stat-card"><div class="z-skeleton"></div></div>
-            <div class="dash-stat-card"><div class="z-skeleton"></div></div>
-          </div>
-
-          <div class="dash-overview-grid">
-            <div class="dash-panel">
+          <!-- ASYMMETRIC TELEMETRY BAND -->
+          <div class="dash-telemetry-grid">
+            <section class="dash-panel dash-telemetry-panel" aria-labelledby="telemetryChartTitle">
               <div class="dash-panel-head">
                 <div>
-                  <h2 class="dash-panel-title">AI System Status</h2>
-                  <p class="dash-panel-sub">Verified backend health and provider readiness</p>
+                  <h2 class="dash-panel-title" id="telemetryChartTitle">Routing Telemetry</h2>
+                  <p class="dash-panel-sub" id="telemetryChartSub">Measured request volume and response latency</p>
+                </div>
+                <span class="z-badge warning" id="telemetrySeriesBadge">Sample baseline</span>
+              </div>
+
+              <div class="dash-kpi-strip" id="overviewStatsGrid">
+                <div class="dash-kpi-cell"><div class="z-skeleton"></div></div>
+                <div class="dash-kpi-cell"><div class="z-skeleton"></div></div>
+                <div class="dash-kpi-cell"><div class="z-skeleton"></div></div>
+              </div>
+
+              <div class="dash-chart-frame" id="overviewChartContainer"></div>
+            </section>
+
+            <section class="dash-panel" aria-labelledby="systemReadinessTitle">
+              <div class="dash-panel-head">
+                <div>
+                  <h2 class="dash-panel-title" id="systemReadinessTitle">System Readiness</h2>
+                  <p class="dash-panel-sub">Verified backend health and registry</p>
                 </div>
                 <span class="z-badge" id="overviewHealthBadge">Checking</span>
               </div>
-              <div class="dash-status-list" id="overviewSystemStatus"></div>
-            </div>
+              <div class="dash-ledger" id="overviewSystemStatus"></div>
+            </section>
+          </div>
 
-            <div class="dash-panel">
+          <!-- LOWER SPLIT -->
+          <div class="dash-lower-grid">
+            <section class="dash-panel" aria-labelledby="overviewProjectsTitle">
               <div class="dash-panel-head">
                 <div>
-                  <h2 class="dash-panel-title">Active Projects</h2>
-                  <p class="dash-panel-sub">Scoped workspace contexts</p>
+                  <h2 class="dash-panel-title" id="overviewProjectsTitle">Active Projects</h2>
+                  <p class="dash-panel-sub">Scoped instructions by workspace mode</p>
                 </div>
                 <button type="button" class="z-btn z-btn-sm z-btn-ghost" data-switch-view="projects">View all</button>
               </div>
-              <div class="dash-compact-list" id="overviewProjectsList"></div>
-            </div>
-          </div>
+              <div class="dash-ledger" id="overviewProjectsList"></div>
+            </section>
 
-          <div class="dash-panel">
-            <div class="dash-panel-head">
-              <div>
-                <h2 class="dash-panel-title">Recent Activity</h2>
-                <p class="dash-panel-sub">Latest workspace conversations and administrative events</p>
+            <section class="dash-panel" aria-labelledby="overviewActivityTitle">
+              <div class="dash-panel-head">
+                <div>
+                  <h2 class="dash-panel-title" id="overviewActivityTitle">Recent Activity</h2>
+                  <p class="dash-panel-sub">Conversations and audit trail</p>
+                </div>
+                <button type="button" class="z-btn z-btn-sm z-btn-ghost" data-switch-view="activity">Open Activity</button>
               </div>
-              <button type="button" class="z-btn z-btn-sm z-btn-ghost" data-switch-view="activity">Open Activity</button>
-            </div>
-            <div class="dash-compact-list" id="overviewActivityList"></div>
+              <div class="dash-ledger" id="overviewActivityList"></div>
+            </section>
           </div>
         </section>
 
@@ -225,22 +257,31 @@
           <div class="dash-page-head">
             <div>
               <h1 class="dash-title" id="modelsHeading">AI Models</h1>
-              <p class="dash-subtitle">Registry status, capabilities, and explicit live-vs-demo provenance.</p>
+              <p class="dash-subtitle">Routing availability, context window, and live-vs-demo provenance.</p>
             </div>
-            <div class="dash-filter-tabs" id="modelStatusTabs" role="tablist" aria-label="Filter models by status">
-              <button type="button" class="cat-tab active" data-model-filter="all" role="tab" aria-selected="true">All</button>
-              <button type="button" class="cat-tab" data-model-filter="available" role="tab" aria-selected="false">Available</button>
-              <button type="button" class="cat-tab" data-model-filter="demo" role="tab" aria-selected="false">Demo Catalog</button>
-              <button type="button" class="cat-tab" data-model-filter="unavailable" role="tab" aria-selected="false">Unavailable</button>
+            <div class="dash-controls-row">
+              <div class="dash-filter-tabs" id="modelStatusTabs" role="tablist" aria-label="Filter models by status">
+                <button type="button" class="cat-tab active" data-model-filter="all" role="tab" aria-selected="true">All</button>
+                <button type="button" class="cat-tab" data-model-filter="available" role="tab" aria-selected="false">Available</button>
+                <button type="button" class="cat-tab" data-model-filter="demo" role="tab" aria-selected="false">Demo Catalog</button>
+                <button type="button" class="cat-tab" data-model-filter="unavailable" role="tab" aria-selected="false">Unavailable</button>
+              </div>
+              <select class="z-select dash-sort-select" id="modelSortSelect" aria-label="Sort models">
+                <option value="default">Sort: Registry order</option>
+                <option value="context">Sort: Context window</option>
+                <option value="name">Sort: Name A–Z</option>
+              </select>
             </div>
           </div>
 
-          <div class="dash-model-layout">
-            <div class="dash-card-grid" id="modelsGrid"></div>
+          <div class="dash-split-layout">
+            <div class="dash-panel dash-table-panel">
+              <div class="dash-model-table" id="modelsGrid" role="listbox" aria-label="AI Models registry"></div>
+            </div>
             <aside class="dash-detail-drawer" id="modelDetailPanel" aria-label="Selected model details">
               <div class="z-empty">
                 <div class="z-empty-title">Select a model</div>
-                <div>Choose any model card to inspect its connectivity source, capabilities, and context limits.</div>
+                <div>Choose any model row to inspect its connectivity source, capabilities, and limits.</div>
               </div>
             </aside>
           </div>
@@ -251,17 +292,19 @@
           <div class="dash-page-head">
             <div>
               <h1 class="dash-title" id="workflowsHeading">Workflows</h1>
-              <p class="dash-subtitle">Structured prompt blueprints (local demo templates; executed manually inside Chat Workspace).</p>
+              <p class="dash-subtitle">Structured local blueprints executed manually inside the Chat Workspace.</p>
             </div>
             <span class="z-badge warning">Local Demo Blueprints</span>
           </div>
 
-          <div class="dash-model-layout">
-            <div class="dash-card-grid" id="workflowsGrid"></div>
+          <div class="dash-split-layout">
+            <div class="dash-panel dash-table-panel">
+              <div class="dash-model-table" id="workflowsGrid" role="listbox" aria-label="Workflow blueprints"></div>
+            </div>
             <aside class="dash-detail-drawer" id="workflowDetailPanel" aria-label="Selected workflow details">
               <div class="z-empty">
                 <div class="z-empty-title">Select a workflow</div>
-                <div>Inspect step sequences, copy the structured prompt, or toggle local active status.</div>
+                <div>Inspect step sequences, copy the prompt, or launch in Chat Workspace.</div>
               </div>
             </aside>
           </div>
@@ -272,7 +315,7 @@
           <div class="dash-page-head">
             <div>
               <h1 class="dash-title" id="projectsHeading">Projects</h1>
-              <p class="dash-subtitle">Organize system instructions and knowledge notes by personal or business workspace.</p>
+              <p class="dash-subtitle">Shared system instructions and knowledge context per workspace mode.</p>
             </div>
             <a href="index.html" class="z-btn z-btn-sm z-btn-primary">Manage in Workspace</a>
           </div>
@@ -285,7 +328,7 @@
           <div class="dash-page-head">
             <div>
               <h1 class="dash-title" id="activityHeading">Activity</h1>
-              <p class="dash-subtitle">Conversation timeline and organization audit events.</p>
+              <p class="dash-subtitle">Conversation history and administrative audit events.</p>
             </div>
             <div class="dash-filter-tabs" id="activityTypeTabs" role="tablist" aria-label="Filter activity type">
               <button type="button" class="cat-tab active" data-activity-filter="all" role="tab" aria-selected="true">All</button>
@@ -295,7 +338,7 @@
           </div>
 
           <div class="dash-panel">
-            <div class="dash-activity-list" id="activityFeedList"></div>
+            <div class="dash-ledger" id="activityFeedList"></div>
           </div>
         </section>
 
@@ -304,7 +347,7 @@
           <div class="dash-page-head">
             <div>
               <h1 class="dash-title" id="settingsHeading">Dashboard Settings</h1>
-              <p class="dash-subtitle">Local interface preferences and links to full account and provider controls.</p>
+              <p class="dash-subtitle">Interface preferences and links to account and provider configuration.</p>
             </div>
             <a href="settings.html" class="z-btn z-btn-sm z-btn-primary">Open Full Settings</a>
           </div>
@@ -316,7 +359,7 @@
                 <div class="dash-setting-row">
                   <div>
                     <div class="dash-setting-name">Color theme</div>
-                    <div class="dash-setting-desc">Synced with local workspace theme storage (dark Midnight Navy or light).</div>
+                    <div class="dash-setting-desc">Synced across Workspace, Dashboard, and Account screens.</div>
                   </div>
                   <div class="dash-segmented" role="group" aria-label="Color theme">
                     <button type="button" class="dash-seg-btn" id="themeDarkBtn" data-theme-choice="dark">Dark</button>
@@ -337,11 +380,11 @@
             </div>
 
             <div class="dash-panel">
-              <h2 class="dash-panel-title">Security &amp; Governance Links</h2>
+              <h2 class="dash-panel-title">Security &amp; Governance</h2>
               <div class="dash-links-stack">
                 <a href="settings.html#ai-models" class="dash-link-card">
                   <span>AI Models &amp; Routing</span>
-                  <span class="dash-link-meta">Configure defaults</span>
+                  <span class="dash-link-meta">Defaults &amp; keys</span>
                 </a>
                 <a href="settings.html#account" class="dash-link-card">
                   <span>Account &amp; Security</span>

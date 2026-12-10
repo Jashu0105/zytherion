@@ -84,7 +84,13 @@ async function runDashboardTests() {
       "/",
       "/settings.html",
       "/profile.html",
+      "/login.html",
+      "/forgot-password.html",
+      "/reset-password.html",
       "/zytherion-theme.css",
+      "/workspace.css",
+      "/account-pages.css",
+      "/auth-pages.css",
     ]) {
       const res = await dispatchApp(app, "GET", asset);
       assert.strictEqual(res.status, 200, `Expected 200 for ${asset}`);
@@ -99,7 +105,7 @@ async function runDashboardTests() {
       }
     }
 
-    // 2. Dashboard HTML structure, brand, 6 nav views, header controls
+    // 2. Dashboard HTML structure, brand, 6 nav views, header & telemetry controls
     const dashHtml = fs.readFileSync(path.join(__dirname, "..", "frontend", "dashboard.html"), "utf8");
     assert(dashHtml.includes("Zytherion AI"), "dashboard.html must include Zytherion AI brand");
     assert(dashHtml.includes("Intelligence. Without Limits."), "dashboard.html must include Zytherion tagline");
@@ -118,8 +124,10 @@ async function runDashboardTests() {
       "dashProfileBtn",
       "dashProfileMenu",
       "overviewStatsGrid",
+      "overviewChartContainer",
       "overviewSystemStatus",
       "modelsGrid",
+      "modelSortSelect",
       "workflowsGrid",
       "projectsGrid",
       "activityFeedList",
@@ -127,34 +135,49 @@ async function runDashboardTests() {
       assert(dashHtml.includes(`id="${controlId}"`), `Missing required dashboard control #${controlId}`);
     }
 
-    // 3. Cross-page navigation links
-    for (const page of ["index.html", "settings.html", "profile.html"]) {
+    // 3. Cross-page navigation links & clean auth HTML without inline style attrs
+    for (const page of ["index.html", "settings.html", "profile.html", "login.html"]) {
       const html = fs.readFileSync(path.join(__dirname, "..", "frontend", page), "utf8");
       assert(html.includes('href="dashboard.html"'), `${page} must link to dashboard.html`);
     }
+    for (const authPage of ["login.html", "forgot-password.html", "reset-password.html"]) {
+      const html = fs.readFileSync(path.join(__dirname, "..", "frontend", authPage), "utf8");
+      assert(!/\sstyle="/i.test(html), `${authPage} should avoid inline style attributes`);
+    }
 
-    // 4. Zytherion design tokens & Unslop CSS discipline
+    // 4. Refined Zytherion Charcoal-Ink Unslop design tokens & anti-slop discipline
     const themeCss = fs.readFileSync(path.join(__dirname, "..", "frontend", "zytherion-theme.css"), "utf8");
     const dashCss = fs.readFileSync(path.join(__dirname, "..", "frontend", "dashboard.css"), "utf8");
-    for (const color of ["#080D19", "#101A2C", "#3478F6", "#37D5F2", "#F5F7FC"]) {
-      assert(themeCss.includes(color), `zytherion-theme.css missing brand color ${color}`);
+    for (const color of ["#090B10", "#0D1017", "#131722", "#3478F6", "#37D5F2", "#F1F4FA"]) {
+      assert(themeCss.includes(color), `zytherion-theme.css missing refined token color ${color}`);
+    }
+    for (const cssName of ["zytherion-theme.css", "dashboard.css", "workspace.css", "account-pages.css", "auth-pages.css"]) {
+      const css = fs.readFileSync(path.join(__dirname, "..", "frontend", cssName), "utf8");
+      assert(!/radial-gradient/i.test(css), `${cssName} must avoid radial-gradient background washes`);
+      assert(!/transition:\s*all\b/i.test(css), `${cssName} must avoid transition: all`);
+      assert(!/animate-pulse|animate-ping/i.test(css), `${cssName} must avoid pulsing animations`);
     }
     assert(dashCss.includes("overflow-x: hidden"), "dashboard.css must prevent horizontal overflow");
     assert(dashCss.includes("tabular-nums"), "dashboard.css must use tabular-nums for telemetry");
     assert(dashCss.includes("@media (max-width: 1100px)"), "dashboard.css missing tablet breakpoint");
     assert(dashCss.includes("@media (max-width: 820px)"), "dashboard.css missing mobile breakpoint");
-    assert(!/transition:\s*all\b/i.test(dashCss), "dashboard.css must avoid transition: all");
-    assert(!/animate-pulse|animate-ping/i.test(dashCss), "dashboard.css must avoid pulsing animations");
 
-    // 5. Dashboard JS syntax & honest live-vs-demo distinction
+    // 5. Dashboard JS syntax, SVG telemetry chart & honest live-vs-demo distinction
     const dashJs = fs.readFileSync(path.join(__dirname, "..", "frontend", "dashboard.js"), "utf8");
     new vm.Script(dashJs, { filename: "frontend/dashboard.js" });
     assert(dashJs.includes("/api/health"), "dashboard.js must query /api/health");
     assert(dashJs.includes("Demo Data"), "dashboard.js must explicitly label Demo Data");
     assert(dashJs.includes("Local Demo"), "dashboard.js must label workflow blueprints as Local Demo");
+    assert(dashJs.includes("dash-chart-svg"), "dashboard.js must render the SVG telemetry chart");
+    assert(dashJs.includes("Launch in Workspace"), "dashboard.js must wire workflow launch to workspace");
     assert(!dashJs.includes("/api/auth/logout"), "dashboard.js must not call non-existent /api/auth/logout endpoint");
     assert(dashJs.includes("hashchange"), "dashboard.js must handle hashchange navigation");
     assert(dashJs.includes("confirmDialog"), "dashboard.js sign-out must use confirmDialog");
+
+    // 6. Zero UI emojis across workspace script.js
+    const scriptJs = fs.readFileSync(path.join(__dirname, "..", "frontend", "script.js"), "utf8");
+    new vm.Script(scriptJs, { filename: "frontend/script.js" });
+    assert(!/📎|★/.test(scriptJs), "script.js must use monochrome SVG icons instead of decorative emojis");
 
     // 6. Health endpoint sanity
     const healthRes = await dispatchApp(app, "GET", "/api/health");

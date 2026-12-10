@@ -4,75 +4,98 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign In — Zytherion AI</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="zytherion-theme.css">
   <link rel="stylesheet" href="auth-pages.css">
   <script src="theme-init.js"></script>
 </head>
 <body>
-  <div class="auth-shell">
-    <div class="brand-head">
-      <img src="logo.jpeg" alt="Zytherion Logo">
-      <div>
-        <h1>Zytherion AI</h1>
-        <p>Intelligence. Without Limits. • Zytherion Technologies</p>
+  <main class="auth-split">
+    <section class="auth-brief" aria-label="Zytherion AI overview">
+      <div class="auth-brief-mark">
+        <span class="z-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 7h14L5 17h14"></path>
+            <circle cx="19" cy="7" r="1.5"></circle>
+          </svg>
+        </span>
+        <span>Zytherion AI</span>
       </div>
+      <h2>Multi-provider routing and command workspace</h2>
+      <p>Inspect live model availability, manage encrypted provider credentials, and run multi-agent conversations from one unified console.</p>
+      <ul class="auth-facts">
+        <li><span class="auth-facts-code">Routing</span><span>OpenRouter, OpenAI, Anthropic, Gemini, and custom servers</span></li>
+        <li><span class="auth-facts-code">Telemetry</span><span>Provider-reported token counts and latency tracking</span></li>
+        <li><span class="auth-facts-code">Security</span><span>AES-256-GCM key storage and role-scoped workspace access</span></li>
+      </ul>
+      <a href="dashboard.html" class="z-btn z-btn-sm auth-preview-link">Inspect Dashboard Preview</a>
+    </section>
+
+    <div class="auth-shell">
+      <div class="brand-head">
+        <img src="logo.jpeg" alt="Zytherion AI mark">
+        <div>
+          <h1>Zytherion Technologies</h1>
+          <p>Intelligence. Without Limits.</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <button class="auth-tab active" id="tabLoginBtn" type="button" role="tab" aria-selected="true">Sign In</button>
+        <button class="auth-tab" id="tabRegisterBtn" type="button" role="tab" aria-selected="false">Create Account</button>
+      </div>
+
+      <div id="alertBox" class="alert-box" role="alert"></div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Email address</label>
+          <input class="z-input" type="email" id="loginEmail" placeholder="developer@zytherion.ai" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <div class="z-password-field">
+            <input class="z-input" type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password">
+            <button type="button" class="z-icon-btn sm z-password-toggle" data-toggle-password="loginPassword" aria-label="Toggle password visibility"></button>
+          </div>
+        </div>
+        <button class="z-btn z-btn-primary auth-submit-btn" id="loginSubmitBtn" type="submit">Sign In to Workspace</button>
+        <div class="auth-links">
+          <a href="forgot-password.html">Forgot password?</a>
+          <a href="dashboard.html">Guest dashboard</a>
+        </div>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="registerForm" hidden>
+        <div class="field">
+          <label for="regName">Full name</label>
+          <input class="z-input" type="text" id="regName" placeholder="Developer Name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="regEmail">Email address</label>
+          <input class="z-input" type="email" id="regEmail" placeholder="developer@zytherion.ai" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="regPassword">Password</label>
+          <div class="z-password-field">
+            <input class="z-input" type="password" id="regPassword" placeholder="Min 8 chars, uppercase, number, symbol" required autocomplete="new-password">
+            <button type="button" class="z-icon-btn sm z-password-toggle" data-toggle-password="regPassword" aria-label="Toggle password visibility"></button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="regConfirmPassword">Confirm password</label>
+          <div class="z-password-field">
+            <input class="z-input" type="password" id="regConfirmPassword" placeholder="Confirm password" required autocomplete="new-password">
+            <button type="button" class="z-icon-btn sm z-password-toggle" data-toggle-password="regConfirmPassword" aria-label="Toggle password visibility"></button>
+          </div>
+        </div>
+        <button class="z-btn z-btn-primary auth-submit-btn" id="regSubmitBtn" type="submit">Create Account</button>
+      </form>
     </div>
-
-    <div class="auth-tabs">
-      <button class="auth-tab active" id="tabLoginBtn" type="button">Sign In</button>
-      <button class="auth-tab" id="tabRegisterBtn" type="button">Create Account</button>
-    </div>
-
-    <div id="alertBox" class="alert-box"></div>
-
-    <!-- LOGIN FORM -->
-    <form id="loginForm">
-      <div class="field">
-        <label>Email Address</label>
-        <input class="z-input" type="email" id="loginEmail" placeholder="developer@zytherion.ai" required autocomplete="email">
-      </div>
-      <div class="field">
-        <label for="loginPassword">Password</label>
-        <div class="z-password-field">
-          <input class="z-input" type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password">
-          <button type="button" class="z-icon-btn sm z-password-toggle" data-toggle-password="loginPassword"></button>
-        </div>
-      </div>
-      <button class="z-btn z-btn-primary" id="loginSubmitBtn" type="submit" style="width:100%; padding:11px;">Sign In to Workspace</button>
-      <div class="auth-links">
-        <a href="forgot-password.html">Forgot password?</a>
-        <span>Personal & Business Workspace</span>
-      </div>
-    </form>
-
-    <!-- REGISTER FORM -->
-    <form id="registerForm" style="display:none;">
-      <div class="field">
-        <label>Full Name</label>
-        <input class="z-input" type="text" id="regName" placeholder="Developer Name">
-      </div>
-      <div class="field">
-        <label>Email Address</label>
-        <input class="z-input" type="email" id="regEmail" placeholder="developer@zytherion.ai" required autocomplete="email">
-      </div>
-      <div class="field">
-        <label for="regPassword">Password</label>
-        <div class="z-password-field">
-          <input class="z-input" type="password" id="regPassword" placeholder="Min 8 chars, uppercase, number, symbol" required autocomplete="new-password">
-          <button type="button" class="z-icon-btn sm z-password-toggle" data-toggle-password="regPassword"></button>
-        </div>
-      </div>
-      <div class="field">
-        <label for="regConfirmPassword">Confirm Password</label>
-        <div class="z-password-field">
-          <input class="z-input" type="password" id="regConfirmPassword" placeholder="Confirm password" required autocomplete="new-password">
-          <button type="button" class="z-icon-btn sm z-password-toggle" data-toggle-password="regConfirmPassword"></button>
-        </div>
-      </div>
-      <button class="z-btn z-btn-primary" id="regSubmitBtn" type="submit" style="width:100%; padding:11px;">Create Developer Account</button>
-    </form>
-  </div>
+  </main>
 
   <script src="api.js"></script>
   <script src="ui.js"></script>

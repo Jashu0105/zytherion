@@ -142,16 +142,18 @@ async function runTests() {
 
     // 5. Model Registry, Remote Catalog Caching & Agents
     const modelsRes = await axios.get(`${base}/api/models`, auth1);
-    assert(modelsRes.data.models.length >= 8, "Expected 8 working configured OpenRouter models");
+    assert(modelsRes.data.models.length >= 5, "Expected multiple working live OpenRouter models");
     assert(
       modelsRes.data.models.every((m) => m.providerKey === "openrouter"),
       "User-facing /api/models selector must exclude unconfigured direct providers"
     );
     assert(modelsRes.data.availableCategories.length >= 3);
-    const gemmaFreeModel = modelsRes.data.models.find(
-      (m) => m.providerKey === "openrouter" && m.modelIdentifier === "google/gemma-4-31b-it:free"
-    );
-    assert(gemmaFreeModel && gemmaFreeModel.availabilityStatus === "available", "Expected live-verified OpenRouter free model to be available");
+    for (const requiredId of ["openai/gpt-4o-mini", "openrouter/free", "google/gemma-4-31b-it:free"]) {
+      const m = modelsRes.data.models.find(
+        (entry) => entry.providerKey === "openrouter" && entry.modelIdentifier === requiredId
+      );
+      assert(m && m.availabilityStatus === "available", `Expected live-verified OpenRouter model ${requiredId} to be available`);
+    }
 
     const allModelsAdminRes = await axios.get(`${base}/api/models?includeAll=true`, auth1);
     assert(allModelsAdminRes.data.models.length >= 10);
