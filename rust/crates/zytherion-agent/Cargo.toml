@@ -1,0 +1,27 @@
+[package]
+name = "zytherion-agent"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+chrono.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+zytherion-kernel = { path = "../zytherion-kernel" }
+zytherion-session = { path = "../zytherion-session" }
+zytherion-prompt = { path = "../zytherion-prompt" }
+zytherion-llm = { path = "../zytherion-llm" }
+zytherion-tools = { path = "../zytherion-tools" }
+zytherion-subagent = { path = "../zytherion-subagent" }
+
+[dev-dependencies]
+async-trait.workspace = true
+reqwest.workspace = true

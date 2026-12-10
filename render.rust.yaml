@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: zytherion-rust-backend
+    runtime: rust
+    buildCommand: CARGO_BUILD_JOBS=2 cargo build --release --manifest-path rust/Cargo.toml -p zytherion-server
+    startCommand: ./rust/target/release/zytherion-server serve
+    healthCheckPath: /api/health
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: RUST_LOG
+        value: info
+      - key: RUST_BACKTRACE
+        value: "0"
+      - key: CARGO_BUILD_JOBS
+        value: "2"
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: REFRESH_TOKEN_SECRET
+        sync: false
+      - key: CREDENTIAL_ENCRYPTION_KEY
+        sync: false
+      - key: LEGACY_CREDENTIAL_KEYS
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: SERPER_API_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_USER_ID
+        sync: false
+      - key: FRONTEND_URL
+        value: https://zytherion-topaz.vercel.app

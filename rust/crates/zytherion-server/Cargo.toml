@@ -1,0 +1,39 @@
+[package]
+name = "zytherion-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+axum.workspace = true
+base64.workspace = true
+bytes.workspace = true
+chrono.workspace = true
+clap.workspace = true
+dotenvy.workspace = true
+futures.workspace = true
+http.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-stream.workspace = true
+tokio-util.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+zytherion-agent = { path = "../zytherion-agent" }
+zytherion-db = { path = "../zytherion-db" }
+zytherion-kernel = { path = "../zytherion-kernel" }
+zytherion-llm = { path = "../zytherion-llm" }
+zytherion-platform = { path = "../zytherion-platform" }
+zytherion-prompt = { path = "../zytherion-prompt" }
+zytherion-security = { path = "../zytherion-security" }
+zytherion-session = { path = "../zytherion-session" }
+zytherion-tools = { path = "../zytherion-tools" }
+
+[dev-dependencies]
+base64.workspace = true

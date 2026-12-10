@@ -1,0 +1,12 @@
+{
+  "mode": "implement",
+  "objective": "Workspace session",
+  "acceptance_criteria": [],
+  "allowed_write_scope": [
+    "/Users/jaswanth/Desktop/private-ai"
+  ],
+  "budget": "balanced",
+  "advisory": true,
+  "provisional": true,
+  "session_key": "conversation-b4baea2e624a2df51e3fa4ed"
+}

@@ -1,0 +1,66 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/zytherion-kernel",
+  "crates/zytherion-session",
+  "crates/zytherion-prompt",
+  "crates/zytherion-llm",
+  "crates/zytherion-tools",
+  "crates/zytherion-subagent",
+  "crates/zytherion-agent",
+  "crates/zytherion-platform",
+  "crates/zytherion-security",
+  "crates/zytherion-db",
+  "crates/zytherion-server",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Zytherion Technologies"]
+
+[workspace.dependencies]
+anyhow = "1"
+async-trait = "0.1"
+axum = "0.8"
+base64 = "0.22"
+bcrypt = "0.16"
+bson = "2"
+bytes = "1"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive", "env"] }
+dotenvy = "0.15"
+eventsource-stream = "0.2"
+futures = "0.3"
+hex = "0.4"
+hmac = "0.12"
+http = "1"
+jsonwebtoken = "9"
+jsonschema = "0.29"
+mongodb = "3"
+aes-gcm = "0.10"
+rand = "0.8"
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+sha2 = "0.10"
+subtle = "2.6"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tokio-stream = "0.1"
+tokio-util = "0.7"
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "fs", "limit", "set-header", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+urlencoding = "2"
+uuid = { version = "1", features = ["v4"] }
+
+[profile.release]
+opt-level = "z"
+lto = "thin"
+codegen-units = 4
+strip = true

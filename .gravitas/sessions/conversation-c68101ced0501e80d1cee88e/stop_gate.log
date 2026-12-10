@@ -1,0 +1,52 @@
+{"timestamp": "2026-12-10T02:27:48.246885+00:00", "decision": "allow-unverified", "reason": "Provisional workspace-scoped session has no task-specific acceptance criteria; stopping as UNVERIFIED, not as verified completion"}
+{"timestamp": "2026-12-10T02:37:57.422960+00:00", "decision": "allow-unverified", "reason": "Provisional workspace-scoped session has no task-specific acceptance criteria; stopping as UNVERIFIED, not as verified completion"}
+{"timestamp": "2026-12-10T02:42:38.596213+00:00", "decision": "allow-unverified", "reason": "Provisional workspace-scoped session has no task-specific acceptance criteria; stopping as UNVERIFIED, not as verified completion"}
+{"timestamp": "2026-12-10T02:52:29.297187+00:00", "decision": "allow-unverified", "reason": "Provisional workspace-scoped session has no task-specific acceptance criteria; stopping as UNVERIFIED, not as verified completion"}
+{"timestamp": "2026-12-10T03:37:37.923690+00:00", "decision": "continue", "reason": "Completion gate: host reports idle; reconciled uncertain native operations. Run the required validators again."}
+{"timestamp": "2026-12-10T03:38:06.413740+00:00", "decision": "continue", "reason": "Completion gate: 4 acceptance criteria have no verification evidence: \"Dashboard implements sidebar navigation (Overview, AI Models, Workflows, Projects, Activity, Settings), header (brand, search, notifications, profile), overview, AI models (demo vs live distinction), workflows, and responsive layouts aligned with Zytherion tokens and Unslop standards. [run a contract-declared validator covering this criterion through gravitas validator and bind it with --criterion-id (validators: dashboard-verify)]\"; \"Dashboard client script passes Node syntax validation with zero syntax errors. [run a contract-declared validator covering this criterion through gravitas validator and bind it with --criterion-id (validators: js-syntax)]\"; \"Dashboard assets serve cleanly via Express with strict CSP compliance and existing workspace/account page links preserved. [run a contract-declared validator covering this criterion through gravitas validator and bind it with --criterion-id (validators: dashboard-verify)]\" and more. Run the required validators and record evidence before stopping."}
+{"timestamp": "2026-12-10T03:38:30.155746+00:00", "decision": "continue", "reason": "Completion gate: 4 acceptance criteria have no verification evidence: \"Dashboard implements sidebar navigation (Overview, AI Models, Workflows, Projects, Activity, Settings), header (brand, search, notifications, profile), overview, AI models (demo vs live distinction), workflows, and responsive layouts aligned with Zytherion tokens and Unslop standards. [run a contract-declared validator covering this criterion through gravitas validator and bind it with --criterion-id (validators: dashboard-verify)]\"; \"Dashboard client script passes Node syntax validation with zero syntax errors. [run a contract-declared validator covering this criterion through gravitas validator and bind it with --criterion-id (validators: js-syntax)]\"; \"Dashboard assets serve cleanly via Express with strict CSP compliance and existing workspace/account page links preserved. [run a contract-declared validator covering this criterion through gravitas validator and bind it with --criterion-id (validators: dashboard-verify)]\" and more. Run the required validators and record evidence before stopping."}
+{"timestamp": "2026-12-10T03:38:59.769259+00:00", "decision": "allow-unverified", "reason": "Completion gate circuit breaker: 3+ verification cycles. Terminating as UNVERIFIED, not as completion: AC1 (PENDING); AC2 (PENDING); AC3 (PENDING); AC4 (PENDING)"}
+{"timestamp": "2026-12-10T03:56:41.830914+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T03:58:08.018663+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T03:59:26.187524+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T03:59:53.150480+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T04:00:20.773519+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T04:00:47.874786+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T04:01:21.150485+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T04:01:59.368866+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T04:02:34.821375+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T04:02:59.989026+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T04:03:23.924149+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T04:08:55.574114+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T04:09:18.505516+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T04:09:39.815561+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T04:10:02.480872+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T04:10:23.039500+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T04:10:46.108537+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T04:11:09.687257+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T04:11:34.397450+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T04:12:00.229900+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T04:12:22.569660+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T04:12:46.092622+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:04:52.684028+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:05:57.257679+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:06:16.889516+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:06:39.527835+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:06:59.283363+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:07:21.409451+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:08:08.552746+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:08:28.884729+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:08:50.533932+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:09:11.286948+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:09:31.770882+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:12:49.102857+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:13:29.531818+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:13:55.704153+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:14:14.916865+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:14:33.444423+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:14:52.525646+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:15:11.458218+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:15:31.561396+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:15:51.761733+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:16:11.301351+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}
+{"timestamp": "2026-12-10T06:16:30.414058+00:00", "decision": "continue", "reason": "Completion gate: Antigravity reports active background work."}

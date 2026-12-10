@@ -1,0 +1,101 @@
+{
+  "task_id": "conversation-c68101ced0501e80d1cee88e",
+  "mode": "implement",
+  "objective": "Delete ONLY the two user-approved Rust build-cache directories (/Users/jaswanth/Desktop/private-ai/rust/target and /Users/jaswanth/Desktop/private-ai/rust/crates/zytherion-web/target) while preserving all source code, Cargo manifests/locks, dist/, node_modules/, .git/, .gravitas/, AGENTS.md, databases, backups, .env, and unrelated Git changes.",
+  "workspace": "/Users/jaswanth/Desktop/private-ai",
+  "allowed_write_scope": [
+    "/Users/jaswanth/Desktop/private-ai/rust/target",
+    "/Users/jaswanth/Desktop/private-ai/rust/crates/zytherion-web/target",
+    "/Users/jaswanth/Desktop/private-ai/.gravitas/sessions/conversation-c68101ced0501e80d1cee88e/contract.json"
+  ],
+  "forbidden_scope": [
+    "/Users/jaswanth/Desktop/private-ai/rust/Cargo.toml",
+    "/Users/jaswanth/Desktop/private-ai/rust/Cargo.lock",
+    "/Users/jaswanth/Desktop/private-ai/rust/crates/zytherion-web/Cargo.toml",
+    "/Users/jaswanth/Desktop/private-ai/rust/crates/zytherion-web/Cargo.lock",
+    "/Users/jaswanth/Desktop/private-ai/rust/crates/zytherion-web/src",
+    "/Users/jaswanth/Desktop/private-ai/src",
+    "/Users/jaswanth/Desktop/private-ai/frontend",
+    "/Users/jaswanth/Desktop/private-ai/tests",
+    "/Users/jaswanth/Desktop/private-ai/data",
+    "/Users/jaswanth/Desktop/private-ai/backups",
+    "/Users/jaswanth/Desktop/private-ai/dist",
+    "/Users/jaswanth/Desktop/private-ai/node_modules",
+    "/Users/jaswanth/Desktop/private-ai/.git",
+    "/Users/jaswanth/Desktop/private-ai/.env",
+    "/Users/jaswanth/Desktop/private-ai/AGENTS.md",
+    "/Users/jaswanth/.gemini"
+  ],
+  "invariants": [
+    "Delete ONLY /Users/jaswanth/Desktop/private-ai/rust/target and /Users/jaswanth/Desktop/private-ai/rust/crates/zytherion-web/target",
+    "Preserve all Rust source files, Cargo.toml/Cargo.lock, dist/, node_modules/, .DS_Store outside target dirs, .git/, .gravitas/, AGENTS.md, data/, backups/, .env, and all Git changes",
+    "Do not rebuild Rust artifacts or delete dist/",
+    "Do not bypass PreToolUse, PostToolUse, or Stop hooks"
+  ],
+  "risk": "low",
+  "budget": "balanced",
+  "advisory": false,
+  "provisional": false,
+  "session_key": "conversation-c68101ced0501e80d1cee88e",
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "description": "Approved Rust build-cache target directories are removed and Cargo manifests/locks/dist/node_modules remain intact",
+      "validators": [
+        "cleanup-verify"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AC2",
+      "description": "Git status shows no tracked source files were modified or deleted by cleanup",
+      "validators": [
+        "git-check"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AC3",
+      "description": "Zytherion AI dashboard and Express verification tests continue to pass",
+      "validators": [
+        "dashboard-verify"
+      ],
+      "status": "pending"
+    }
+  ],
+  "validators": [
+    {
+      "id": "cleanup-verify",
+      "command": [
+        "node",
+        "-e",
+        "const fs=require('fs'),assert=require('assert');assert(!fs.existsSync('rust/target'));assert(!fs.existsSync('rust/crates/zytherion-web/target'));assert(fs.existsSync('rust/Cargo.toml'));assert(fs.existsSync('rust/Cargo.lock'));assert(fs.existsSync('rust/crates/zytherion-web/Cargo.toml'));assert(fs.existsSync('rust/crates/zytherion-web/Cargo.lock'));assert(fs.existsSync('dist'));assert(fs.existsSync('node_modules'));assert(fs.existsSync('AGENTS.md'));console.log('PASS: cleanup targets removed and protected assets intact');"
+      ],
+      "criterion_ids": [
+        "AC1"
+      ]
+    },
+    {
+      "id": "git-check",
+      "command": [
+        "git",
+        "status",
+        "-s"
+      ],
+      "criterion_ids": [
+        "AC2"
+      ]
+    },
+    {
+      "id": "dashboard-verify",
+      "command": [
+        "node",
+        "tests/dashboard.test.js"
+      ],
+      "criterion_ids": [
+        "AC3"
+      ]
+    }
+  ],
+  "rollback_strategy": "Regenerate either target directory via cargo build / trunk build inside rust/ when Rust work resumes."
+}
