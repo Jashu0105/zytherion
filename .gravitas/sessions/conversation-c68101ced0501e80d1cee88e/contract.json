@@ -1,18 +1,23 @@
 {
   "task_id": "conversation-c68101ced0501e80d1cee88e",
   "mode": "implement",
-  "objective": "Execute a cohesive Unslop product redesign across Zytherion frontend surfaces (theme tokens, dashboard, workspace, settings, profile, auth), verify with tests/security/screenshots, and deploy the verified commit to GitHub and Vercel.",
+  "objective": "Integrate https://github.com/public-apis/public-apis catalog, API, and agent tool; simplify Zytherion Workspace controls (remove Personal/Business toggle, Prompts, Console, Context & Export, Saved Prompts, char counter, composer divider line); convert Settings, Profile, and Attach File to symbol-only controls via Unslop; make conversation list resizable; and verify end-to-end.",
   "workspace": "/Users/jaswanth/Desktop/private-ai",
   "allowed_write_scope": [
     "/Users/jaswanth/Desktop/private-ai/frontend",
+    "/Users/jaswanth/Desktop/private-ai/src/catalog",
+    "/Users/jaswanth/Desktop/private-ai/src/services/publicApisService.js",
+    "/Users/jaswanth/Desktop/private-ai/src/routes/publicApisRoutes.js",
+    "/Users/jaswanth/Desktop/private-ai/src/capabilities/plugins/publicApisCatalog.js",
+    "/Users/jaswanth/Desktop/private-ai/src/capabilities/registry.js",
+    "/Users/jaswanth/Desktop/private-ai/server.js",
+    "/Users/jaswanth/Desktop/private-ai/scripts/sync-public-apis.js",
     "/Users/jaswanth/Desktop/private-ai/tests/dashboard.test.js",
     "/Users/jaswanth/Desktop/private-ai/tests/e2e.test.js",
     "/Users/jaswanth/Desktop/private-ai/.gravitas/sessions/conversation-c68101ced0501e80d1cee88e/contract.json"
   ],
   "forbidden_scope": [
     "/Users/jaswanth/Desktop/private-ai/rust",
-    "/Users/jaswanth/Desktop/private-ai/src",
-    "/Users/jaswanth/Desktop/private-ai/server.js",
     "/Users/jaswanth/Desktop/private-ai/data",
     "/Users/jaswanth/Desktop/private-ai/backups",
     "/Users/jaswanth/Desktop/private-ai/dist",
@@ -74,7 +79,12 @@
         "frontend/forgot-password.js",
         "frontend/reset-password.js",
         "frontend/theme-init.js",
-        "server.js"
+        "server.js",
+        "src/services/publicApisService.js",
+        "src/routes/publicApisRoutes.js",
+        "src/capabilities/plugins/publicApisCatalog.js",
+        "src/capabilities/registry.js",
+        "scripts/sync-public-apis.js"
       ],
       "criterion_ids": [
         "AC1"

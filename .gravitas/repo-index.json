@@ -176,6 +176,7 @@
     "formatMarkdown",
     "openModal",
     "closeModal",
+    "initAdjustableSidebar",
     "initStaticIcons",
     "openSidebar",
     "closeSidebar",
@@ -217,11 +218,11 @@
    "imports": [],
    "test": false,
    "fingerprint": [
-    1796886657152300168,
-    107606
+    1796893592984179569,
+    109396
    ],
-   "content_sha256": "ef149ff0fc55cee34c616a2d2aa12487c18cadc3183d422b9420c3d7bdd08c23",
-   "line_count": 2794,
+   "content_sha256": "56d84e0b6027d30570e6121204f7a91ecdb9a33902335fcbee749a62c20a0d22",
+   "line_count": 2859,
    "imported_by": [],
    "callers": [
     "frontend/dashboard.js",
@@ -244,15 +245,15 @@
    ],
    "co_changed": [
     "frontend/index.html",
+    "tests/e2e.test.js",
     "frontend/login.html",
     "frontend/settings.html",
-    "tests/e2e.test.js",
+    "frontend/ui.js",
+    "frontend/workspace.css",
+    "server.js",
     "frontend/account-pages.css",
     "frontend/auth-pages.css",
-    "frontend/forgot-password.html",
-    "frontend/login.js",
-    "frontend/profile.html",
-    "frontend/reset-password.html"
+    "frontend/dashboard.html"
    ]
   },
   "frontend/settings.js": {
@@ -364,11 +365,11 @@
    "imports": [],
    "test": false,
    "fingerprint": [
-    1796886503100227236,
-    19873
+    1796892734794507383,
+    20094
    ],
-   "content_sha256": "4482f8a05b0f199c5796391e8c0b67e97432738444bfcd50517496b649d36de1",
-   "line_count": 483,
+   "content_sha256": "9386cb48dd130dd52165df3d523bb4fdf0426b2c34c79ae7f5a92414eef491b7",
+   "line_count": 485,
    "imported_by": [],
    "callers": [
     "frontend/dashboard.js",
@@ -386,16 +387,16 @@
     "package.json"
    ],
    "co_changed": [
+    "frontend/index.html",
+    "frontend/script.js",
+    "frontend/workspace.css",
+    "tests/e2e.test.js",
     "frontend/account-pages.css",
     "frontend/auth-pages.css",
+    "frontend/dashboard.html",
+    "frontend/dashboard.js",
     "frontend/forgot-password.html",
-    "frontend/index.html",
-    "frontend/login.html",
-    "frontend/login.js",
-    "frontend/profile.html",
-    "frontend/reset-password.html",
-    "frontend/script.js",
-    "frontend/settings.html"
+    "frontend/login.html"
    ]
   },
   "rust/crates/zytherion-agent/src/lib.rs": {
@@ -495,10 +496,12 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
     "src/agents/defaultAgents.js",
+    "src/capabilities/plugins/publicApisCatalog.js",
     "src/capabilities/plugins/webSearch.js",
     "src/capabilities/plugins/workspaceMetrics.js",
     "src/capabilities/registry.js",
@@ -520,6 +523,7 @@
     "src/routes/providerRoutes.js",
     "src/routes/userRoutes.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -683,6 +687,7 @@
     "rust/crates/zytherion-web/src/pages_account.rs",
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
+    "scripts/sync-public-apis.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
     "src/agents/defaultAgents.js",
@@ -690,6 +695,7 @@
     "src/capabilities/plugins/attachmentReader.js",
     "src/capabilities/plugins/delegateSpecialist.js",
     "src/capabilities/plugins/projectContext.js",
+    "src/capabilities/plugins/publicApisCatalog.js",
     "src/capabilities/plugins/webSearch.js",
     "src/capabilities/plugins/workspaceMetrics.js",
     "src/capabilities/registry.js",
@@ -708,10 +714,12 @@
     "src/routes/conversationRoutes.js",
     "src/routes/orgRoutes.js",
     "src/routes/providerRoutes.js",
+    "src/routes/publicApisRoutes.js",
     "src/routes/usageRoutes.js",
     "src/routes/userRoutes.js",
     "src/security/auth.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
     "tests/e2e_rust_gate.test.js",
@@ -1093,6 +1101,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -1116,6 +1125,7 @@
     "src/routes/conversationRoutes.js",
     "src/routes/userRoutes.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -1273,6 +1283,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -1300,11 +1311,13 @@
     "src/routes/conversationRoutes.js",
     "src/routes/orgRoutes.js",
     "src/routes/providerRoutes.js",
+    "src/routes/publicApisRoutes.js",
     "src/routes/usageRoutes.js",
     "src/routes/userRoutes.js",
     "src/security/auth.js",
     "src/security/crypto.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -1484,6 +1497,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -1507,6 +1521,7 @@
     "src/routes/conversationRoutes.js",
     "src/routes/userRoutes.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -1639,6 +1654,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -1647,6 +1663,7 @@
     "src/capabilities/plugins/attachmentReader.js",
     "src/capabilities/plugins/delegateSpecialist.js",
     "src/capabilities/plugins/projectContext.js",
+    "src/capabilities/plugins/publicApisCatalog.js",
     "src/capabilities/plugins/webSearch.js",
     "src/capabilities/plugins/workspaceMetrics.js",
     "src/capabilities/registry.js",
@@ -1671,6 +1688,7 @@
     "src/routes/userRoutes.js",
     "src/security/auth.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -1836,12 +1854,14 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
     "src/agents/defaultAgents.js",
     "src/agents/tools.js",
     "src/capabilities/plugins/delegateSpecialist.js",
+    "src/capabilities/plugins/publicApisCatalog.js",
     "src/capabilities/plugins/webSearch.js",
     "src/capabilities/registry.js",
     "src/capabilities/toolPipeline.js",
@@ -1864,12 +1884,14 @@
     "src/routes/conversationRoutes.js",
     "src/routes/orgRoutes.js",
     "src/routes/providerRoutes.js",
+    "src/routes/publicApisRoutes.js",
     "src/routes/usageRoutes.js",
     "src/routes/userRoutes.js",
     "src/security/auth.js",
     "src/security/crypto.js",
     "src/services/credentialMigration.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -2057,10 +2079,12 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
     "src/agents/defaultAgents.js",
+    "src/capabilities/plugins/publicApisCatalog.js",
     "src/capabilities/plugins/webSearch.js",
     "src/capabilities/plugins/workspaceMetrics.js",
     "src/capabilities/registry.js",
@@ -2085,6 +2109,7 @@
     "src/routes/providerRoutes.js",
     "src/routes/userRoutes.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -2205,6 +2230,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -2230,6 +2256,7 @@
     "src/routes/userRoutes.js",
     "src/security/passwordPolicy.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -2401,6 +2428,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -2424,6 +2452,7 @@
     "src/routes/conversationRoutes.js",
     "src/routes/userRoutes.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -2586,6 +2615,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -2610,6 +2640,7 @@
     "src/routes/userRoutes.js",
     "src/security/auth.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "src/utils/email.js",
     "tests/dashboard.test.js",
@@ -2845,6 +2876,7 @@
     "scripts/migrate-local-to-mongo.js",
     "src/agents/agentExecutor.js",
     "src/agents/defaultAgents.js",
+    "src/capabilities/plugins/publicApisCatalog.js",
     "src/capabilities/plugins/workspaceMetrics.js",
     "src/capabilities/toolPipeline.js",
     "src/config/env.js",
@@ -2861,6 +2893,7 @@
     "src/routes/providerRoutes.js",
     "src/security/crypto.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
     "tests/e2e_rust_gate.test.js",
@@ -3024,6 +3057,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -3047,6 +3081,7 @@
     "src/routes/conversationRoutes.js",
     "src/routes/userRoutes.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -3445,6 +3480,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -3469,6 +3505,7 @@
     "src/routes/providerRoutes.js",
     "src/routes/userRoutes.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -3931,6 +3968,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -3954,6 +3992,7 @@
     "src/routes/conversationRoutes.js",
     "src/routes/userRoutes.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -4080,6 +4119,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -4103,6 +4143,7 @@
     "src/routes/conversationRoutes.js",
     "src/routes/userRoutes.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -4247,6 +4288,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -4254,6 +4296,7 @@
     "src/capabilities/plugins/attachmentReader.js",
     "src/capabilities/plugins/delegateSpecialist.js",
     "src/capabilities/plugins/projectContext.js",
+    "src/capabilities/plugins/publicApisCatalog.js",
     "src/capabilities/plugins/webSearch.js",
     "src/capabilities/plugins/workspaceMetrics.js",
     "src/capabilities/registry.js",
@@ -4277,10 +4320,12 @@
     "src/routes/conversationRoutes.js",
     "src/routes/orgRoutes.js",
     "src/routes/providerRoutes.js",
+    "src/routes/publicApisRoutes.js",
     "src/routes/usageRoutes.js",
     "src/routes/userRoutes.js",
     "src/security/auth.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -4411,6 +4456,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -4437,6 +4483,7 @@
     "src/routes/orgRoutes.js",
     "src/routes/userRoutes.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -4574,6 +4621,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -4600,6 +4648,7 @@
     "src/routes/conversationRoutes.js",
     "src/routes/userRoutes.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "src/utils/email.js",
     "tests/dashboard.test.js",
@@ -4707,11 +4756,11 @@
     "topological_order"
    ],
    "imports": [
-    "std::collections::",
-    "std::sync::",
     "chrono::Utc",
     "serde::",
-    "serde_json::",
+    "serde_json::json",
+    "std::collections::",
+    "std::sync::",
     "thiserror::Error",
     "tokio::sync::Mutex",
     "uuid::Uuid",
@@ -4719,11 +4768,11 @@
    ],
    "test": false,
    "fingerprint": [
-    1796312620156464596,
-    11463
+    1796895477313694779,
+    12129
    ],
-   "content_sha256": "0f4d84e3b25f895acbd148b6fbf33227647cc590bfce3886e334fb8555b8d7fe",
-   "line_count": 350,
+   "content_sha256": "a162eba8399708d116850fbf3fa3008059022420c8b3e87b81b988209f31442a",
+   "line_count": 410,
    "imported_by": [],
    "callers": [
     "frontend/api.js",
@@ -4780,6 +4829,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -4787,6 +4837,7 @@
     "src/capabilities/plugins/attachmentReader.js",
     "src/capabilities/plugins/delegateSpecialist.js",
     "src/capabilities/plugins/projectContext.js",
+    "src/capabilities/plugins/publicApisCatalog.js",
     "src/capabilities/plugins/webSearch.js",
     "src/capabilities/registry.js",
     "src/capabilities/toolPipeline.js",
@@ -4808,6 +4859,7 @@
     "src/routes/providerRoutes.js",
     "src/routes/userRoutes.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -4965,6 +5017,7 @@
     "rust/crates/zytherion-web/src/pages_account.rs",
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
+    "scripts/sync-public-apis.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
     "src/agents/defaultAgents.js",
@@ -4972,6 +5025,7 @@
     "src/capabilities/plugins/attachmentReader.js",
     "src/capabilities/plugins/delegateSpecialist.js",
     "src/capabilities/plugins/projectContext.js",
+    "src/capabilities/plugins/publicApisCatalog.js",
     "src/capabilities/plugins/webSearch.js",
     "src/capabilities/plugins/workspaceMetrics.js",
     "src/capabilities/registry.js",
@@ -4990,10 +5044,12 @@
     "src/routes/conversationRoutes.js",
     "src/routes/orgRoutes.js",
     "src/routes/providerRoutes.js",
+    "src/routes/publicApisRoutes.js",
     "src/routes/usageRoutes.js",
     "src/routes/userRoutes.js",
     "src/security/auth.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
     "tests/e2e_rust_gate.test.js",
@@ -5148,6 +5204,7 @@
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
@@ -5156,6 +5213,7 @@
     "src/capabilities/plugins/attachmentReader.js",
     "src/capabilities/plugins/delegateSpecialist.js",
     "src/capabilities/plugins/projectContext.js",
+    "src/capabilities/plugins/publicApisCatalog.js",
     "src/capabilities/plugins/webSearch.js",
     "src/capabilities/plugins/workspaceMetrics.js",
     "src/capabilities/registry.js",
@@ -5176,10 +5234,12 @@
     "src/routes/conversationRoutes.js",
     "src/routes/orgRoutes.js",
     "src/routes/providerRoutes.js",
+    "src/routes/publicApisRoutes.js",
     "src/routes/usageRoutes.js",
     "src/routes/userRoutes.js",
     "src/security/auth.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "src/services/usageService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
@@ -5300,6 +5360,7 @@
     "rust/crates/zytherion-web/src/pages_account.rs",
     "rust/crates/zytherion-web/src/pages_auth.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
+    "scripts/sync-public-apis.js",
     "src/agents/agentExecutor.js",
     "src/agents/contextCompactor.js",
     "src/agents/defaultAgents.js",
@@ -5307,6 +5368,7 @@
     "src/capabilities/plugins/attachmentReader.js",
     "src/capabilities/plugins/delegateSpecialist.js",
     "src/capabilities/plugins/projectContext.js",
+    "src/capabilities/plugins/publicApisCatalog.js",
     "src/capabilities/plugins/webSearch.js",
     "src/capabilities/plugins/workspaceMetrics.js",
     "src/capabilities/registry.js",
@@ -5325,10 +5387,12 @@
     "src/routes/conversationRoutes.js",
     "src/routes/orgRoutes.js",
     "src/routes/providerRoutes.js",
+    "src/routes/publicApisRoutes.js",
     "src/routes/usageRoutes.js",
     "src/routes/userRoutes.js",
     "src/security/auth.js",
     "src/services/orgBootstrap.js",
+    "src/services/publicApisService.js",
     "tests/dashboard.test.js",
     "tests/e2e.test.js",
     "tests/e2e_rust_gate.test.js",
@@ -5484,6 +5548,7 @@
     "rust/crates/zytherion-web/src/pages_account.rs",
     "rust/crates/zytherion-web/src/pages_workspace.rs",
     "scripts/migrate-local-to-mongo.js",
+    "scripts/sync-public-apis.js",
     "server.js",
     "tests/evals/runEvals.js"
    ],
@@ -5701,15 +5766,16 @@
     "./src/routes/agentRoutes",
     "./src/routes/conversationRoutes",
     "./src/routes/chatRoutes",
-    "./src/routes/usageRoutes"
+    "./src/routes/usageRoutes",
+    "./src/routes/publicApisRoutes"
    ],
    "test": false,
    "fingerprint": [
-    1796203981144541991,
-    4667
+    1796893134008216466,
+    4771
    ],
-   "content_sha256": "eda94b83882b3672e5a9e5e257ea1ff321968170eb0c1b7b6b2615b2b8b565b8",
-   "line_count": 154,
+   "content_sha256": "25cc0f16e79620f12b65b72a8428714cff52f29c6ae3d0f1407488b67cd853e3",
+   "line_count": 156,
    "imported_by": [
     "tests/dashboard.test.js",
     "tests/e2e.test.js"
@@ -5729,14 +5795,14 @@
    "co_changed": [
     "package-lock.json",
     "frontend/index.html",
+    "frontend/script.js",
     "package.json",
     "frontend/login.html",
     "frontend/profile.html",
     "frontend/reset-password.html",
-    "frontend/script.js",
     "frontend/settings.html",
     "frontend/style.css",
-    ".gitignore"
+    "frontend/ui.js"
    ]
   },
   "src/agents/agentExecutor.js": {
@@ -6112,15 +6178,16 @@
     "./plugins/attachmentReader",
     "./plugins/projectContext",
     "./plugins/workspaceMetrics",
-    "./plugins/delegateSpecialist"
+    "./plugins/delegateSpecialist",
+    "./plugins/publicApisCatalog"
    ],
    "test": false,
    "fingerprint": [
-    1796289184243346159,
-    6727
+    1796892570164747881,
+    6769
    ],
-   "content_sha256": "b402a6cd8168529f8aec82331b5d43e852e1102304222156e007f2011bbbf5a6",
-   "line_count": 211,
+   "content_sha256": "6cdbe09b985b4009ecbc08c644bda8d692e401fd17424fd117ed52e95926de6d",
+   "line_count": 212,
    "imported_by": [
     "src/agents/agentExecutor.js",
     "src/agents/tools.js",
@@ -6142,16 +6209,16 @@
     "package.json"
    ],
    "co_changed": [
+    "frontend/index.html",
+    "frontend/script.js",
+    "frontend/ui.js",
+    "frontend/workspace.css",
+    "server.js",
+    "tests/e2e.test.js",
     ".gitignore",
     "docs/ARCHITECTURE_EVOLUTION.md",
     "frontend/account-pages.css",
-    "frontend/api.js",
-    "frontend/auth-pages.css",
-    "frontend/forgot-password.html",
-    "frontend/forgot-password.js",
-    "frontend/index.html",
-    "frontend/login.html",
-    "frontend/login.js"
+    "frontend/api.js"
    ]
   },
   "src/capabilities/toolPipeline.js": {
@@ -7618,11 +7685,11 @@
    ],
    "test": true,
    "fingerprint": [
-    1796887062128289984,
-    97345
+    1796893288334559392,
+    98181
    ],
-   "content_sha256": "696e596d08ec4ca5bfb79f12fec75a73281f972e5dec02482c5177d2a0b30fd2",
-   "line_count": 2115,
+   "content_sha256": "dca435e0530de4be45392b03f2d31474bda4d2d21a677f96ebac618019b98a48",
+   "line_count": 2133,
    "imported_by": [],
    "callers": [],
    "tested_by": [],
@@ -7631,15 +7698,15 @@
    ],
    "co_changed": [
     "frontend/script.js",
+    "frontend/index.html",
+    "frontend/ui.js",
+    "frontend/workspace.css",
     "src/providers/modelRegistry.js",
     "frontend/account-pages.css",
     "frontend/auth-pages.css",
-    "frontend/forgot-password.html",
-    "frontend/index.html",
-    "frontend/login.html",
-    "frontend/login.js",
-    "frontend/profile.html",
-    "frontend/reset-password.html"
+    "frontend/dashboard.html",
+    "frontend/dashboard.js",
+    "frontend/forgot-password.html"
    ]
   },
   "tests/e2e_rust_gate.test.js": {
@@ -7778,6 +7845,8 @@
     "applyExperienceChoice",
     "buildNotifications",
     "renderNotifications",
+    "filterStaticPublicApis",
+    "populatePublicApiCategoryOptions",
     "applyDemoFallback",
     "modelKey",
     "matchesSearch",
@@ -7795,17 +7864,18 @@
     "renderWorkflows",
     "renderProjects",
     "renderActivity",
+    "renderPublicApis",
     "renderAll",
     "bindEvents"
    ],
    "imports": [],
    "test": false,
    "fingerprint": [
-    1796886908085979672,
-    51509
+    1796894743999199503,
+    61205
    ],
-   "content_sha256": "65b62b7a76eb5ae17974f55723fb02ef6592421338ffb310cca39e9a21dc0f80",
-   "line_count": 1274,
+   "content_sha256": "35bd9eb4887f56d658b13e218e57313721d2619786544b778603f057fbbde9e9",
+   "line_count": 1501,
    "imported_by": [],
    "callers": [
     "frontend/script.js",
@@ -7819,16 +7889,16 @@
     "package.json"
    ],
    "co_changed": [
-    "frontend/dashboard.css",
     "frontend/dashboard.html",
     "frontend/index.html",
-    "frontend/profile.html",
-    "frontend/settings.html",
     "tests/dashboard.test.js",
-    "AGENTS.md",
-    "frontend/account-pages.css",
-    "frontend/auth-pages.css",
-    "frontend/forgot-password.html"
+    "frontend/dashboard.css",
+    "frontend/profile.html",
+    "frontend/script.js",
+    "frontend/settings.html",
+    "frontend/ui.js",
+    "frontend/workspace.css",
+    "scripts/sync-public-apis.js"
    ]
   },
   "tests/dashboard.test.js": {
@@ -7848,11 +7918,11 @@
    ],
    "test": true,
    "fingerprint": [
-    1796886908519619182,
-    9141
+    1796893014907792447,
+    11556
    ],
-   "content_sha256": "a75e31953dcd1d7c56c07a1cdc09573b93ffe6899207ab594d767eed35de9b39",
-   "line_count": 198,
+   "content_sha256": "eebd7d24b2a9569e9da8f90c295f8c19b5f1f04cee7f516864100c9122cb4fbe",
+   "line_count": 239,
    "imported_by": [],
    "callers": [],
    "tested_by": [],
@@ -7860,16 +7930,166 @@
     "package.json"
    ],
    "co_changed": [
-    "frontend/dashboard.css",
     "frontend/dashboard.html",
     "frontend/dashboard.js",
     "frontend/index.html",
+    "frontend/dashboard.css",
     "frontend/profile.html",
+    "frontend/script.js",
     "frontend/settings.html",
-    "AGENTS.md",
-    "frontend/account-pages.css",
-    "frontend/auth-pages.css",
-    "frontend/forgot-password.html"
+    "frontend/ui.js",
+    "frontend/workspace.css",
+    "tests/e2e.test.js"
+   ]
+  },
+  "scripts/sync-public-apis.js": {
+   "symbols": [
+    "stripBackticks",
+    "normalizeAuth",
+    "parsePublicApisMarkdown"
+   ],
+   "imports": [
+    "fs",
+    "path",
+    "axios"
+   ],
+   "test": false,
+   "fingerprint": [
+    1796894743585413503,
+    3279
+   ],
+   "content_sha256": "48c98dfedc5930f2d40c608faf44ce5e0cfbf440922b26ddc9895d9a5ba553af",
+   "line_count": 111,
+   "imported_by": [],
+   "callers": [],
+   "tested_by": [],
+   "configured_by": [
+    "package.json"
+   ],
+   "co_changed": [
+    "frontend/dashboard.js",
+    "src/catalog/publicApisCatalog.json",
+    "frontend/catalog/public-apis.json",
+    "frontend/dashboard.html",
+    "frontend/index.html",
+    "frontend/script.js",
+    "frontend/ui.js",
+    "frontend/workspace.css",
+    "server.js",
+    "src/capabilities/plugins/publicApisCatalog.js"
+   ]
+  },
+  "src/routes/publicApisRoutes.js": {
+   "symbols": [],
+   "imports": [
+    "express",
+    "../services/publicApisService"
+   ],
+   "test": false,
+   "fingerprint": [
+    1796892569290010254,
+    1206
+   ],
+   "content_sha256": "f4857800f4583df9226213100f648eddd68fe7ec837d935797c27e11b37be861",
+   "line_count": 41,
+   "imported_by": [
+    "server.js"
+   ],
+   "callers": [
+    "server.js"
+   ],
+   "tested_by": [],
+   "configured_by": [
+    "package.json"
+   ],
+   "co_changed": [
+    "frontend/dashboard.html",
+    "frontend/dashboard.js",
+    "frontend/index.html",
+    "frontend/script.js",
+    "frontend/ui.js",
+    "frontend/workspace.css",
+    "scripts/sync-public-apis.js",
+    "server.js",
+    "src/capabilities/plugins/publicApisCatalog.js",
+    "src/capabilities/registry.js"
+   ]
+  },
+  "src/services/publicApisService.js": {
+   "symbols": [
+    "loadPublicApisCatalog",
+    "getCategoryStats",
+    "queryPublicApis"
+   ],
+   "imports": [
+    "fs",
+    "path"
+   ],
+   "test": false,
+   "fingerprint": [
+    1796893800736033969,
+    3288
+   ],
+   "content_sha256": "c00c3493af7276b74fb65928deb71df27d0f66f6a7bab6b587c8d29c7ff657e3",
+   "line_count": 115,
+   "imported_by": [
+    "src/capabilities/plugins/publicApisCatalog.js",
+    "src/routes/publicApisRoutes.js"
+   ],
+   "callers": [
+    "src/capabilities/plugins/publicApisCatalog.js",
+    "src/routes/publicApisRoutes.js"
+   ],
+   "tested_by": [],
+   "configured_by": [
+    "package.json"
+   ],
+   "co_changed": [
+    "frontend/dashboard.html",
+    "frontend/dashboard.js",
+    "frontend/index.html",
+    "frontend/script.js",
+    "frontend/ui.js",
+    "frontend/workspace.css",
+    "scripts/sync-public-apis.js",
+    "server.js",
+    "src/capabilities/plugins/publicApisCatalog.js",
+    "src/capabilities/registry.js"
+   ]
+  },
+  "src/capabilities/plugins/publicApisCatalog.js": {
+   "symbols": [],
+   "imports": [
+    "../../services/publicApisService"
+   ],
+   "test": false,
+   "fingerprint": [
+    1796892569777861732,
+    2909
+   ],
+   "content_sha256": "d9919ef8c61fa6939694d886c6bec4379f2538b0bd43847aa7124048486acc6c",
+   "line_count": 93,
+   "imported_by": [
+    "src/capabilities/registry.js"
+   ],
+   "callers": [
+    "src/capabilities/registry.js"
+   ],
+   "tested_by": [],
+   "configured_by": [
+    "package.json"
+   ],
+   "co_changed": [
+    "frontend/dashboard.html",
+    "frontend/dashboard.js",
+    "frontend/index.html",
+    "frontend/script.js",
+    "frontend/ui.js",
+    "frontend/workspace.css",
+    "scripts/sync-public-apis.js",
+    "server.js",
+    "src/capabilities/registry.js",
+    "src/catalog/publicApisCatalog.json"
    ]
   }
  },

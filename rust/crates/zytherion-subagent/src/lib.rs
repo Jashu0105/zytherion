@@ -4,11 +4,11 @@
 //! Multi-Agent Team board (`team/*`), Background Jobs ring buffer (`ctx.jobs`),
 //! Schedule & Plan state, and Programmatic Tool-Calling Workflow DAG orchestrator.
 
-use std::collections::{BTreeMap, HashMap, VecDeque};
-use std::sync::{Arc, RwLock};
 use chrono::Utc;
 use serde::{Deserialize, Serialize};
-use serde_json::{json, Value};
+use serde_json::json;
+use std::collections::{BTreeMap, HashMap, VecDeque};
+use std::sync::{Arc, RwLock};
 use thiserror::Error;
 use tokio::sync::Mutex;
 use uuid::Uuid;
@@ -39,7 +39,10 @@ pub enum SubagentError {
 }
 
 /// Validates strictly increasing `delegationDepth` and caps nested `delegate_specialist` calls.
-pub fn validate_delegation_depth(parent_depth: u32, requested_child_depth: u32) -> Result<u32, SubagentError> {
+pub fn validate_delegation_depth(
+    parent_depth: u32,
+    requested_child_depth: u32,
+) -> Result<u32, SubagentError> {
     if requested_child_depth <= parent_depth {
         return Err(SubagentError::NonMonotoneDepth {
             parent: parent_depth,
@@ -65,7 +68,10 @@ impl ActivationPool {
         Self::default()
     }
 
-    pub async fn try_acquire_child_lock(&self, session_id: &str) -> Result<tokio::sync::OwnedMutexGuard<()>, SubagentError> {
+    pub async fn try_acquire_child_lock(
+        &self,
+        session_id: &str,
+    ) -> Result<tokio::sync::OwnedMutexGuard<()>, SubagentError> {
         let lock = {
             let mut g = self.locks.write().unwrap();
             g.entry(session_id.to_string())
@@ -133,10 +139,21 @@ impl AgentTeamRegistry {
                 g.members.push(mid.clone());
             }
         }
-        ctx.events().emit("team/member", json!({ "member": mid, "action": "join" }), Some(ctx), None);
+        ctx.events().emit(
+            "team/member",
+            json!({ "member": mid, "action": "join" }),
+            Some(ctx),
+            None,
+        );
     }
 
-    pub fn add_task(&self, ctx: &Context, id: impl Into<String>, title: impl Into<String>, assigned_to: Option<String>) {
+    pub fn add_task(
+        &self,
+        ctx: &Context,
+        id: impl Into<String>,
+        title: impl Into<String>,
+        assigned_to: Option<String>,
+    ) {
         let id = id.into();
         let task = TeamTask {
             id: id.clone(),
@@ -146,10 +163,17 @@ impl AgentTeamRegistry {
             notes: String::new(),
         };
         self.inner.write().unwrap().tasks.insert(id, task.clone());
-        ctx.events().emit("team/task", json!({ "task": task }), Some(ctx), None);
+        ctx.events()
+            .emit("team/task", json!({ "task": task }), Some(ctx), None);
     }
 
-    pub fn update_task(&self, ctx: &Context, id: &str, status: TeamTaskStatus, notes: impl Into<String>) -> Result<TeamTask, SubagentError> {
+    pub fn update_task(
+        &self,
+        ctx: &Context,
+        id: &str,
+        status: TeamTaskStatus,
+        notes: impl Into<String>,
+    ) -> Result<TeamTask, SubagentError> {
         let updated = {
             let mut g = self.inner.write().unwrap();
             let t = g
@@ -160,7 +184,8 @@ impl AgentTeamRegistry {
             t.notes = notes.into();
             t.clone()
         };
-        ctx.events().emit("team/task", json!({ "task": updated }), Some(ctx), None);
+        ctx.events()
+            .emit("team/task", json!({ "task": updated }), Some(ctx), None);
         Ok(updated)
     }
 
@@ -180,7 +205,12 @@ impl AgentTeamRegistry {
             .entry(to.into())
             .or_default()
             .push_back(msg.clone());
-        ctx.events().emit("team/message/queued", json!({ "message": msg }), Some(ctx), None);
+        ctx.events().emit(
+            "team/message/queued",
+            json!({ "message": msg }),
+            Some(ctx),
+            None,
+        );
         msg
     }
 
@@ -196,7 +226,12 @@ impl AgentTeamRegistry {
             }
         }
         for m in &out {
-            ctx.events().emit("team/message/delivered", json!({ "message": m }), Some(ctx), None);
+            ctx.events().emit(
+                "team/message/delivered",
+                json!({ "message": m }),
+                Some(ctx),
+                None,
+            );
         }
         out
     }
@@ -245,7 +280,12 @@ impl JobRegistry {
             read_cursor: 0,
         };
         self.inner.write().unwrap().insert(id.clone(), rec);
-        ctx.events().emit("job/registered", json!({ "jobId": id, "label": label }), Some(ctx), None);
+        ctx.events().emit(
+            "job/registered",
+            json!({ "jobId": id, "label": label }),
+            Some(ctx),
+            None,
+        );
         id
     }
 
@@ -279,7 +319,12 @@ impl JobRegistry {
         Ok(String::from_utf8_lossy(&bytes).into_owned())
     }
 
-    pub fn settle(&self, ctx: &Context, job_id: &str, status: JobStatus) -> Result<(), SubagentError> {
+    pub fn settle(
+        &self,
+        ctx: &Context,
+        job_id: &str,
+        status: JobStatus,
+    ) -> Result<(), SubagentError> {
         {
             let mut g = self.inner.write().unwrap();
             let rec = g
@@ -289,7 +334,12 @@ impl JobRegistry {
                 rec.status = status;
             }
         }
-        ctx.events().emit("job/settled", json!({ "jobId": job_id, "status": status }), Some(ctx), None);
+        ctx.events().emit(
+            "job/settled",
+            json!({ "jobId": job_id, "status": status }),
+            Some(ctx),
+            None,
+        );
         Ok(())
     }
 }
@@ -307,8 +357,11 @@ pub struct WorkflowStage {
 pub struct WorkflowOrchestrator;
 
 impl WorkflowOrchestrator {
-    pub fn topological_order(stages: &[WorkflowStage]) -> Result<Vec<WorkflowStage>, SubagentError> {
-        let by_id: HashMap<&str, &WorkflowStage> = stages.iter().map(|s| (s.id.as_str(), s)).collect();
+    pub fn topological_order(
+        stages: &[WorkflowStage],
+    ) -> Result<Vec<WorkflowStage>, SubagentError> {
+        let by_id: HashMap<&str, &WorkflowStage> =
+            stages.iter().map(|s| (s.id.as_str(), s)).collect();
         let mut indegree: HashMap<&str, usize> = HashMap::new();
         let mut dependents: HashMap<&str, Vec<&str>> = HashMap::new();
 
@@ -316,10 +369,15 @@ impl WorkflowOrchestrator {
             indegree.entry(s.id.as_str()).or_insert(0);
             for dep in &s.depends_on {
                 if !by_id.contains_key(dep.as_str()) {
-                    return Err(SubagentError::WorkflowError(format!("unknown dependency '{dep}'")));
+                    return Err(SubagentError::WorkflowError(format!(
+                        "unknown dependency '{dep}'"
+                    )));
                 }
                 *indegree.entry(s.id.as_str()).or_insert(0) += 1;
-                dependents.entry(dep.as_str()).or_default().push(s.id.as_str());
+                dependents
+                    .entry(dep.as_str())
+                    .or_default()
+                    .push(s.id.as_str());
             }
         }
 
@@ -343,7 +401,9 @@ impl WorkflowOrchestrator {
         }
 
         if order.len() != stages.len() {
-            return Err(SubagentError::WorkflowError("cycle detected in workflow stages".into()));
+            return Err(SubagentError::WorkflowError(
+                "cycle detected in workflow stages".into(),
+            ));
         }
         Ok(order)
     }
